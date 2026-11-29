@@ -1,0 +1,4 @@
+Derivada do seno pela definição
+
+A derivada do seno pode ser obtida diretamente pelo limite do quociente incremental. A transformação da diferença de senos em produto permite aplicar o limite sen(u)/u→1. Com os ângulos em radianos, o resultado é cos(x).
+

@@ -1,0 +1,24 @@
+\Exercise{ex:10_limite_trigonometrico}{Um limite trigonométrico}
+Para $a\in\R$, calcule, com os ângulos em radianos,
+\[
+ L=\lim_{x\to a}\frac{\sen x-\sen a}{x-a}.
+\]
+Use a transformação em produto:
+\[
+ \sen x-\sen a
+ =2\sen\left(\frac{x-a}{2}\right)
+     \cos\left(\frac{x+a}{2}\right).
+\]
+Substituindo no quociente,
+\[
+ L=\lim_{x\to a}
+ \left[\frac{\sen((x-a)/2)}{(x-a)/2}
+       \cos\left(\frac{x+a}{2}\right)\right].
+\]
+Ponha $u=(x-a)/2$. Quando $x\to a$, temos $u\to0$, e
+\[
+ \lim_{u\to0}\frac{\sen u}{u}=1.
+\]
+Pela continuidade do cosseno,
+\Answer{L=\cos a.}
+\clearpage

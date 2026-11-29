@@ -1,0 +1,4 @@
+Um limite com diferença de senos
+
+A transformação da diferença de senos em produto revela o limite fundamental sen(u)/u→1. O fator restante tende a cos(a), que é o valor do limite proposto. Os ângulos devem ser medidos em radianos.
+

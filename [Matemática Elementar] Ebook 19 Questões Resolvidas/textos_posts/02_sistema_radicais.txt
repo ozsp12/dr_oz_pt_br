@@ -1,0 +1,4 @@
+Sistema com radicais
+
+As próprias equações mostram que √x e √y são inteiros. Com essa observação, o sistema se reduz a um produto de fatores inteiros igual a 4. A análise dos pares possíveis fornece x=9 e y=4.
+

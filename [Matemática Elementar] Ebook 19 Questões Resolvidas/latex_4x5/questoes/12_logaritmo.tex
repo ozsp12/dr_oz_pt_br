@@ -1,0 +1,24 @@
+\Exercise{ex:07_derivada_logaritmo}{Derivada do logaritmo}
+Calcule pela definição a derivada de
+\[
+ f(x)=\ln x,\qquad x>0.
+\]
+O quociente incremental é
+\[
+ f'(x)=\lim_{h\to0}\frac{\ln(x+h)-\ln x}{h}.
+\]
+Usando a propriedade do logaritmo,
+\[
+ f'(x)=\lim_{h\to0}\frac1h\ln\left(1+\frac hx\right).
+\]
+Ponha $u=h/x$, de modo que $h=xu$. Assim,
+\[
+ f'(x)=\frac1x\lim_{u\to0}\frac{\ln(1+u)}{u}.
+\]
+Do limite fundamental $\lim_{u\to0}(1+u)^{1/u}=e$ e da continuidade do logaritmo,
+\[
+ \lim_{u\to0}\frac{\ln(1+u)}{u}=\ln e=1.
+\]
+Portanto,
+\Answer{(\ln x)'=\frac1x,\qquad x>0.}
+\clearpage

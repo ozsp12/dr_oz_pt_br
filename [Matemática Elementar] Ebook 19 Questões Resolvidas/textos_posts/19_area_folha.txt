@@ -1,0 +1,4 @@
+Área da folha inscrita no quadrado
+
+A diagonal divide a folha em duas regiões de mesma área. Cada metade corresponde à diferença entre um setor circular de 90° e um triângulo retângulo. Para um quadrado de lado a, a área total é a²(π−2)/2.
+

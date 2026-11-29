@@ -1,0 +1,108 @@
+\usepackage[paperwidth=160mm,paperheight=200mm,
+ left=14mm,right=14mm,top=12mm,bottom=22mm]{geometry}
+\usepackage{fix-cm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\definecolor{grafite}{gray}{0.22}
+\usepackage{tikz}
+\usetikzlibrary{calc,patterns,decorations.pathmorphing}
+\usepackage{etoolbox}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks,bookmarksopen=true,
+ pdftitle={Matemática Elementar: Questões comentadas sobre álgebra, geometria e cálculo},
+ pdfauthor={Osvaldo L. Santos Pereira},
+ pdfsubject={Questões comentadas sobre álgebra, geometria e cálculo}]{hyperref}
+\urlstyle{same}
+\pdfmapfile{+cm.map}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+symbols.map}
+
+\newcommand{\Autor}{Osvaldo L. Santos Pereira}
+\newcommand{\Titulo}{Matemática Elementar}
+\newcommand{\Subtitulo}{Questões comentadas sobre álgebra, geometria e cálculo}
+\newcommand{\Orcid}{0000-0003-2231-517X}
+\newcommand{\Email}{olsp@if.ufrj.br}
+\newcommand{\Contato}{%
+ ORCID: \href{https://orcid.org/0000-0003-2231-517X}{\Orcid}\par
+ \href{https://orcid.org/0000-0003-2231-517X}{https://orcid.org/\Orcid}\par
+ E-mail: \href{mailto:olsp@if.ufrj.br}{\Email}\par}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\frenchspacing
+\AtBeginDocument{%
+ \fontsize{12}{15}\selectfont\color{grafite}%
+ \setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}%
+ \setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}%
+ \setlength{\abovedisplayshortskip}{5pt plus 1pt}%
+ \setlength{\belowdisplayshortskip}{5pt plus 1pt}%
+}
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\tg}{tg}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\newif\ifExibirFolio
+\ExibirFoliotrue
+\AddToHook{shipout/foreground}{%
+ \begin{tikzpicture}[remember picture,overlay,draw=grafite,text=grafite]
+  \pgfmathsetseed{1729}
+  \draw[line width=.36pt,decorate,
+    decoration={random steps,segment length=7pt,amplitude=.10pt}]
+    ([xshift=7mm,yshift=14mm]current page.south west) --
+    ([xshift=-7mm,yshift=14mm]current page.south east);
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{10.5}{13}\selectfont]
+    at ([xshift=7mm,yshift=6mm]current page.south west) {\Autor};
+  \ifExibirFolio
+  \node[anchor=base east,inner sep=0pt,font=\fontsize{10.5}{13}\selectfont]
+    at ([xshift=-7mm,yshift=6mm]current page.south east) {\thepage};
+  \fi
+ \end{tikzpicture}%
+}
+
+\newcommand{\BookTitle}[1]{%
+ {\fontsize{20}{24}\selectfont\bfseries #1\par}\vspace{8pt}}
+\newcommand{\PageAnchor}[2]{\phantomsection\label{#1}\pdfbookmark[0]{#2}{bookmark-#1}}
+\newcommand{\Exercise}[2]{%
+ \phantomsection\label{#1}\pdfbookmark[1]{#2}{bookmark-#1}%
+ \BookTitle{#2}}
+\newcommand{\Answer}[1]{%
+ \[\begin{tikzpicture}[baseline=(answer.base)]
+ \node[draw=grafite,line width=.45pt,inner xsep=10pt,inner ysep=7pt]
+   (answer) {$\displaystyle #1$};
+ \end{tikzpicture}\]}
+\newcommand{\Topic}[3]{%
+ \par\vspace{7pt}
+ {\fontsize{12.2}{15.3}\selectfont\bfseries
+  \hyperref[#1]{#2}\hfill\hyperref[#1]{\pageref*{#1}}\par}%
+ {\fontsize{11.2}{14}\selectfont\raggedright #3\par}}
+\newcommand{\SectionStart}[3]{%
+ \PageAnchor{secao:#1}{#1. #2}%
+ {\fontsize{14}{18}\selectfont Seção #1\par}\vspace{3pt}%
+ \BookTitle{#2}%
+ #3\par\vspace{4pt}}
+\newcommand{\Reading}[1]{\par\vspace{9pt}Leituras de apoio: \citep{#1}.}
+
+\newcommand{\TocRow}[3][0mm]{%
+ \noindent\hspace*{#1}\hyperref[#2]{#3}\nobreak
+ \leaders\hbox{\kern2pt.\kern2pt}\hfill
+ \nobreak\hyperref[#2]{\pageref*{#2}}\par}
+\renewcommand{\bibsection}{%
+ \PageAnchor{referencias}{Referências}\BookTitle{Referências}%
+ \fontsize{10.5}{13.8}\selectfont}
+\setlength{\bibsep}{12pt}
+\renewcommand{\bibfont}{\fontsize{10.5}{13.8}\selectfont\setlength{\parskip}{0pt}}
+\newcommand{\BookBibNote}[1]{\par #1}
+\newcommand{\BookBibliographyBreak}{%
+ \newpage
+ \hspace*{-\leftmargin}\parbox{\textwidth}{\BookTitle{Referências -- continuação}}\par}

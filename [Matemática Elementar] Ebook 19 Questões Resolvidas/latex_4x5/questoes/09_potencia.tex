@@ -1,0 +1,26 @@
+\Exercise{ex:06_derivada_potencia}{Derivada de uma potência}
+Calcule pela definição a derivada de
+\[
+ f(x)=x^n,\qquad n\in\N^*,\quad x\in\R.
+\]
+O quociente incremental fornece
+\[
+ f'(x)=\lim_{h\to0}\frac{(x+h)^n-x^n}{h}.
+\]
+Use a diferença de potências:
+\[
+ t^n-a^n=(t-a)\sum_{k=0}^{n-1}t^{n-1-k}a^k.
+\]
+Com $t=x+h$ e $a=x$, para $h\ne0$,
+\[
+ \frac{(x+h)^n-x^n}{h}
+ =\sum_{k=0}^{n-1}(x+h)^{n-1-k}x^k.
+\]
+No limite, há $n$ termos iguais:
+\[
+ f'(x)=\sum_{k=0}^{n-1}x^{n-1}=n x^{n-1}.
+\]
+Logo,
+\Answer{f'(x)=n x^{n-1}.}
+Para $n=1$, a derivada é $1$, inclusive em $x=0$.
+\clearpage

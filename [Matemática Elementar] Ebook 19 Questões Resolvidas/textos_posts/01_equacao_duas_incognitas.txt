@@ -1,0 +1,4 @@
+Uma equação, duas incógnitas
+
+A substituição p=x+1 e q=y−1 transforma a equação em uma soma de termos não negativos. Como essa soma é zero, cada termo deve se anular. A única solução real é x=−1 e y=1.
+

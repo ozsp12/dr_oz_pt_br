@@ -1,0 +1,4 @@
+As três raízes da equação cúbica
+
+A fatoração da equação x²−x³=12 fornece uma raiz real e duas raízes complexas conjugadas. As soluções são −2, (3+i√15)/2 e (3−i√15)/2. O mesmo polinômio permite discutir como o conjunto numérico modifica a resposta.
+

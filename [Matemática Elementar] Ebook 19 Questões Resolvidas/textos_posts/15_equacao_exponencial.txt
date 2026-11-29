@@ -1,0 +1,4 @@
+Uma substituição na equação exponencial
+
+Como 9 e 27 são potências de 3, a substituição t=3^x transforma a equação em um polinômio cúbico. Sua fatoração fornece t=2 como única possibilidade real. Portanto, a solução é x=log₃(2).
+

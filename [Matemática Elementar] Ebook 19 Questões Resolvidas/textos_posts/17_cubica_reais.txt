@@ -1,0 +1,4 @@
+A única raiz real de uma equação cúbica
+
+A equação x²−x³=12 equivale a (x+2)(x²−3x+6)=0. O segundo fator é sempre positivo nos reais, pois pode ser escrito como (x−3/2)²+15/4. Logo, x=−2 é a única solução real.
+

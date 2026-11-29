@@ -1,0 +1,25 @@
+\Exercise{ex:05_derivada_cosseno}{Derivada do cosseno}
+Calcule pela definição, com $x$ medido em radianos:
+\[
+ f(x)=\cos x,\qquad
+ f'(x)=\lim_{h\to0}\frac{\cos(x+h)-\cos x}{h}.
+\]
+Use a identidade
+\[
+ \cos(x+h)-\cos x
+ =-2\sen\left(x+\frac h2\right)\sen\left(\frac h2\right).
+\]
+Então,
+\[
+ f'(x)=-\lim_{h\to0}
+ \left[\sen\left(x+\frac h2\right)
+       \frac{\sen(h/2)}{h/2}\right].
+\]
+Como $\lim_{u\to0}\sen u/u=1$ e o seno é contínuo,
+\[
+ f'(x)=-\sen x\cdot1.
+\]
+Portanto,
+\Answer{(\cos x)'=-\sen x.}
+O sinal negativo provém da identidade para a diferença de cossenos.
+\clearpage

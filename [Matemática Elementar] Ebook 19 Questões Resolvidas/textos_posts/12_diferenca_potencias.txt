@@ -1,0 +1,4 @@
+A identidade da diferença de potências
+
+Multiplicar uma soma finita por x e por a produz duas expressões cujos termos intermediários se cancelam na subtração. Desse cancelamento resulta a fatoração de xⁿ−aⁿ. A identidade vale para todo inteiro n≥1, inclusive quando x=a.
+

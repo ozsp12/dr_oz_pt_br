@@ -1,0 +1,4 @@
+Soma de quadrados sem encontrar x e y
+
+A soma dos inversos permite obter xy a partir de x+y=a e 1/x+1/y=b. A identidade x²+y²=(x+y)²−2xy fornece a²−2a/b, para b≠0. Se b=0, os dados não determinam um único valor para a soma dos quadrados.
+

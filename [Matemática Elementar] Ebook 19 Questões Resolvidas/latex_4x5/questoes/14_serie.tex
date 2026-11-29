@@ -1,0 +1,24 @@
+\Exercise{ex:03_serie_geometrica}{Uma série geométrica}
+Sejam $a\ne0$ e $D=(-1,0)\cup(0,1)$. Defina
+\[
+ f(x)=\sum_{k=1}^{\infty}a x^{k-1},\qquad x\in D.
+\]
+Para $m\in D$, calcule
+\[
+ I=\frac{f(m)+f(-m)}{f(m)f(-m)}.
+\]
+A série converge para $|x|<1$ e sua soma é
+\[
+ f(x)=a\sum_{n=0}^{\infty}x^n=\frac{a}{1-x}.
+\]
+Como $a\ne0$, os denominadores são não nulos. Separando a fração,
+\[
+ \begin{aligned}
+ I&=\frac1{f(-m)}+\frac1{f(m)}\\[3pt]
+  &=\frac{1+m}{a}+\frac{1-m}{a}.
+ \end{aligned}
+\]
+Portanto,
+\Answer{I=\frac2a.}
+O resultado independe de $m$.
+\clearpage

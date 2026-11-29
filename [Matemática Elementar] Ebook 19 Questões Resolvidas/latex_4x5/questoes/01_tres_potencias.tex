@@ -1,0 +1,26 @@
+\Exercise{ex:16_tres_potencias_dois}{Três potências de 2}
+Encontre $x,y,z\in\Z$, com $x,y,z\geq0$, tais que
+\[
+ 2^x+2^y+2^z=148.
+\]
+Decompondo o número em potências de dois,
+\[
+ \begin{aligned}
+ 148&=128+16+4\\
+    &=2^7+2^4+2^2.
+ \end{aligned}
+\]
+Sua representação binária é
+\[
+ 148=(10010100)_2.
+\]
+Há três algarismos iguais a $1$. Se dois expoentes fossem iguais, ocorreria um transporte:
+\[
+ 2^n+2^n=2^{n+1}.
+\]
+Cada transporte reduz o número de parcelas. Restariam, no máximo, dois algarismos iguais a $1$, em desacordo com a escrita binária de $148$.
+
+Logo, os expoentes são distintos e
+\Answer{\{x,y,z\}=\{7,4,2\}.}
+Todas as permutações de $(7,4,2)$ são soluções.
+\clearpage

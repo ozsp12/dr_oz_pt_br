@@ -1,0 +1,4 @@
+Por que a derivada de xⁿ é nxⁿ⁻¹?
+
+A fatoração da diferença de potências permite simplificar o quociente incremental de xⁿ. Quando o incremento tende a zero, restam n termos iguais a xⁿ⁻¹. Assim se obtém a regra da potência para todo inteiro n≥1.
+

@@ -1,0 +1,26 @@
+\Exercise{ex:02_sistema_radicais}{Sistema com radicais}
+Determine $x,y\in\Z$ tais que
+\[
+ \begin{cases}
+ \sqrt{x}+y=7,\\
+ x+\sqrt{y}=11.
+ \end{cases}
+\]
+Faça $p=\sqrt{x}=7-y$ e $q=\sqrt{y}=11-x$. Logo, $p$ e $q$ são inteiros não negativos e
+\[
+ p+q^2=7,\qquad p^2+q=11.
+\]
+Subtraindo as equações e fatorando,
+\[
+ (p-q)(p+q-1)=4.
+\]
+O fator $p+q-1$ é positivo: $p+q\leq1$ não satisfaz as equações. Portanto, os dois fatores são inteiros positivos.
+
+Os pares de fatores $(2,2)$ e $(4,1)$ conduzem a valores não inteiros de $p,q$. Resta o par $(1,4)$:
+\[
+ p-q=1,\qquad p+q-1=4.
+\]
+Daí, $p=3$ e $q=2$, de modo que
+\Answer{x=9,\qquad y=4.}
+Verificação: $3+4=7$ e $9+2=11$.
+\clearpage

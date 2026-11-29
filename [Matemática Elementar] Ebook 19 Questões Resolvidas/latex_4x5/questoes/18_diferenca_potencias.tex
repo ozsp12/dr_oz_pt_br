@@ -1,0 +1,22 @@
+\Exercise{ex:12_diferenca_potencias}{Diferença de potências}
+Demonstre a fatoração de $x^n-a^n$, com $n\in\N^*$.
+
+Para $n=1$, a identidade é imediata. Para $n\geq2$, defina
+\[
+ S=x^{n-1}+ax^{n-2}+\cdots+a^{n-1}.
+\]
+Multiplicando a soma por $x$ e por $a$,
+\[
+ \begin{aligned}
+ xS&=x^n+ax^{n-1}+\cdots+a^{n-1}x,\\
+ aS&=ax^{n-1}+a^2x^{n-2}+\cdots+a^n.
+ \end{aligned}
+\]
+Na diferença, os termos intermediários se cancelam:
+\[
+ (x-a)S=x^n-a^n.
+\]
+Portanto,
+\Answer{x^n-a^n=(x-a)\sum_{k=0}^{n-1}x^{n-1-k}a^k.}
+A identidade também vale quando $x=a$: os dois lados são zero. Nenhuma divisão por $x-a$ foi empregada.
+\clearpage

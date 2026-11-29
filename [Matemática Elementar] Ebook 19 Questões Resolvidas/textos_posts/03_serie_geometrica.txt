@@ -1,0 +1,4 @@
+Uma série geométrica
+
+Para |x|<1, a série geométrica fornece f(x)=a/(1−x). Ao substituir essa expressão no quociente proposto, os termos que dependem de m se cancelam. O resultado é 2/a, com a≠0 e m no domínio indicado.
+

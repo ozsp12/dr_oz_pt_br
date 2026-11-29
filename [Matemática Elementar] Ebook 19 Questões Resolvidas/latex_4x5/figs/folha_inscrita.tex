@@ -1,0 +1,22 @@
+% ABCD quadrado de lado a. Arcos AC com centros B e D.
+\begin{tikzpicture}[scale=1.5,draw=grafite,text=grafite,line join=round]
+ \coordinate (A) at (0,0); \coordinate (B) at (0,2.8);
+ \coordinate (C) at (2.8,2.8); \coordinate (D) at (2.8,0);
+ \begin{scope}
+  \clip (B) circle[radius=2.8];
+  \clip (D) circle[radius=2.8];
+  \fill[pattern=north east lines,pattern color=grafite!55] (A) rectangle (C);
+ \end{scope}
+ \draw[line width=.45pt] (A)--(B)--(C)--(D)--cycle;
+ \draw[line width=.65pt] (A) arc[start angle=-90,end angle=0,radius=2.8];
+ \draw[line width=.65pt] (A) arc[start angle=180,end angle=90,radius=2.8];
+ \draw[line width=.35pt,dash pattern=on 2.4pt off 2pt] (A)--(C);
+ \node[below left,inner sep=2pt] at (A) {$A$};
+ \node[above left,inner sep=2pt] at (B) {$B$};
+ \node[above right,inner sep=2pt] at (C) {$C$};
+ \node[below right,inner sep=2pt] at (D) {$D$};
+ \node[below,inner sep=3pt] at (1.4,0) {$a$};
+ % As circunferências usadas no recorte não ampliam a área final da figura.
+ \pgfresetboundingbox
+ \path[use as bounding box] (-.4,-.4) rectangle (3.2,3.2);
+\end{tikzpicture}

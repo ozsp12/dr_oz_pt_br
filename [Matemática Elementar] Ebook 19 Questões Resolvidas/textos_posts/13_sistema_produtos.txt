@@ -1,0 +1,4 @@
+Encontrando uma soma a partir de produtos
+
+Multiplicar xy=a, yz=b e xz=c fornece (xyz)²=abc. Para a,b,c reais não nulos e abc>0, essa relação determina a soma x+y+z como ±(ab+ac+bc)/√(abc). O sinal acompanha a escolha de xyz.
+

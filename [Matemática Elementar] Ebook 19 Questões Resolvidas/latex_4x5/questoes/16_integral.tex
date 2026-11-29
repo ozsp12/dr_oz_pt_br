@@ -1,0 +1,25 @@
+\Exercise{ex:09_integral_tangente_quadrado}{Integral da tangente ao quadrado}
+Calcule
+\[
+ I=\int\tg^2x\,\dd x.
+\]
+Da identidade trigonométrica
+\[
+ 1+\tg^2x=\sec^2x,
+\]
+segue que $\tg^2x=\sec^2x-1$. Logo,
+\[
+ \begin{aligned}
+ I&=\int(\sec^2x-1)\,\dd x\\[3pt]
+  &=\int\sec^2x\,\dd x-\int1\,\dd x.
+ \end{aligned}
+\]
+Portanto,
+\Answer{I=\tg x-x+C.}
+Aqui, $C$ é a constante de integração. A expressão vale em cada intervalo em que $\cos x\ne0$.
+
+Verificação:
+\[
+ \frac{\dd}{\dd x}(\tg x-x+C)=\sec^2x-1=\tg^2x.
+\]
+\clearpage

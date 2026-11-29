@@ -1,0 +1,4 @@
+Derivada do cosseno pela definição
+
+Uma identidade trigonométrica transforma a diferença de cossenos em um produto de senos. O limite fundamental sen(u)/u→1 conclui a dedução pela definição de derivada. Para ângulos em radianos, a derivada de cos(x) é −sen(x).
+

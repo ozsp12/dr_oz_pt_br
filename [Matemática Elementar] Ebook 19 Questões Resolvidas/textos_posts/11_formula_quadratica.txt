@@ -1,0 +1,4 @@
+Dedução da fórmula quadrática
+
+A fórmula quadrática decorre de completar um quadrado perfeito. A equação se transforma em (2ax+b)²=b²−4ac, com a≠0. O discriminante determina a existência e a multiplicidade das raízes reais.
+

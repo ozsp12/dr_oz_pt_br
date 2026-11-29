@@ -1,0 +1,4 @@
+Três potências de 2 somando 148
+
+A escrita binária de 148 contém três algarismos 1: 148=2⁷+2⁴+2². Com três parcelas e expoentes inteiros não negativos, repetições provocariam transportes e reduziriam esse total de algarismos 1. As soluções são as permutações de (7,4,2).
+

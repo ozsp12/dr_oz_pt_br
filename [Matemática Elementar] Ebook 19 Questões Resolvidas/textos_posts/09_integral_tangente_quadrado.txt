@@ -1,0 +1,4 @@
+Integral da tangente ao quadrado
+
+A identidade tg²(x)=sec²(x)−1 separa a integral em duas parcelas conhecidas. O resultado é tg(x)−x+C, em qualquer intervalo onde cos(x)≠0. A constante C representa a família de primitivas nesse intervalo.
+

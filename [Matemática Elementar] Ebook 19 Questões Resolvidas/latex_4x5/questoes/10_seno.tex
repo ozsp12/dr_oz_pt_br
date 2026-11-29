@@ -1,0 +1,25 @@
+\Exercise{ex:04_derivada_seno}{Derivada do seno}
+Calcule pela definição, com $x$ medido em radianos:
+\[
+ f(x)=\sen x,\qquad
+ f'(x)=\lim_{h\to0}\frac{\sen(x+h)-\sen x}{h}.
+\]
+Use a identidade
+\[
+ \sen(x+h)-\sen x
+ =2\cos\left(x+\frac h2\right)\sen\left(\frac h2\right).
+\]
+Então,
+\[
+ f'(x)=\lim_{h\to0}
+ \left[\cos\left(x+\frac h2\right)
+       \frac{\sen(h/2)}{h/2}\right].
+\]
+Como $\lim_{u\to0}\sen u/u=1$ e o cosseno é contínuo,
+\[
+ f'(x)=\cos x\cdot1.
+\]
+Portanto,
+\Answer{(\sen x)'=\cos x.}
+O limite fundamental utilizado pressupõe ângulos em radianos.
+\clearpage

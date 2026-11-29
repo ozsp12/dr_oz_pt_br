@@ -1,0 +1,4 @@
+Derivada do logaritmo natural
+
+As propriedades do logaritmo reduzem o quociente incremental de ln(x) ao limite de ln(1+u)/u. Esse limite vale 1 e conduz à expressão 1/x. A dedução exige x>0, domínio real do logaritmo natural.
+

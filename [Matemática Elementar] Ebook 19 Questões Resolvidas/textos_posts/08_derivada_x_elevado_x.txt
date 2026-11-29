@@ -1,0 +1,4 @@
+Como derivar x elevado a x
+
+Em x^x, a variável aparece na base e no expoente. A diferenciação logarítmica transforma a expressão em ln(y)=x·ln(x), à qual se aplica a regra do produto. Para x>0, a derivada é x^x·[ln(x)+1].
+
