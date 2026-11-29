@@ -1,8 +1,6 @@
 # Dr. Osvaldo L. Santos-Pereira | Educacional
 
-Este repositório reúne as notas de aula e os materiais didáticos que acompanham os vídeos publicados no canal [Dr. Osvaldo L. Santos-Pereira | Educacional](https://www.youtube.com/@ozlsp12), no YouTube.
-
-O acervo abrange matemática, física, estatística, computação, inteligência artificial e divulgação científica, com demonstrações, exercícios resolvidos e referências bibliográficas destinados ao estudo complementar.
+Este repositório reúne as notas de aula e os materiais didáticos que acompanham os vídeos publicados no canal [Dr. Osvaldo L. Santos-Pereira | Educacional](https://www.youtube.com/@ozlsp12), no YouTube. O acervo abrange matemática, física, estatística, computação, inteligência artificial e divulgação científica, com demonstrações, exercícios resolvidos e referências bibliográficas destinados ao estudo complementar.
 
 ## Notas de aula
 
