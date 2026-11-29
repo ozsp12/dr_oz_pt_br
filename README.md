@@ -6,7 +6,11 @@ O acervo abrange matemática, física, estatística, computação, inteligência
 
 ## Notas de aula
 
-- [IME 2025–2026 — Questão 05 (PDF)](%5BAn%C3%A1lise%5D%20IME%202025%202026%20%E2%80%93%20Quest%C3%A3o%2005/ime_sat_2025_2026_question_05.pdf)
+Os materiais estão organizados em pastas temáticas, que podem reunir notas de aula, exercícios, demonstrações, referências e arquivos complementares.
+
+| Pasta | Descrição |
+| --- | --- |
+| [IME 2025–2026 — Questão 05](%5BAn%C3%A1lise%5D%20IME%202025%202026%20%E2%80%93%20Quest%C3%A3o%2005/) | Nota de aula em PDF dedicada à resolução da questão 05 de matemática do exame de admissão ao Instituto Militar de Engenharia (IME), edição 2025–2026. |
 
 ## Autor
 
