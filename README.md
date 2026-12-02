@@ -19,7 +19,6 @@ Os materiais estão organizados em pastas temáticas, que podem reunir notas de 
 - [Mecânica Clássica — Bloco deslizando sobre uma cunha](%5BMec%C3%A2nica%20Cl%C3%A1ssica%5D%20Bloco%20deslizando%20sobre%20uma%20cunha/) — Problema de mecânica clássica sobre o movimento de um bloco e uma cunha.
 - [Mecânica Quântica — Tunelamento em um potencial degrau](%5BMec%C3%A2nica%20Qu%C3%A2ntica%5D%20Tunelamento%20em%20um%20potencial%20degrau/) — Tunelamento quântico em um potencial degrau.
 - [Relatividade Geral — Teoria da Velocidade de Dobra](%5BRelatividade%20Geral%5D%20Teoria%20da%20Velocidade%20de%20Dobra/) — Teoria da velocidade de dobra.
-- [Relatividade Restrita — Transformações de Lorentz](%5BRelatividade%20Restrita%5D%20Transforma%C3%A7%C3%B5es%20de%20Lorentz/) — Dedução das transformações de Lorentz a partir do operador de ondas, causalidade e equação de Klein–Gordon. Nota de aula em inglês.
 
 ## Autor
 
