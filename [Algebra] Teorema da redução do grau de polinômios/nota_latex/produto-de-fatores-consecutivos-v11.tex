@@ -1,0 +1,609 @@
+% Nota de aula em arquivo único. Compilar com pdfLaTeX em três passagens.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\babelprovide[main,import]{brazilian}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=2.45cm,headheight=15pt]{geometry}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta}
+\usepackage{booktabs,caption,fancyhdr,xcolor,tabularx,longtable,needspace,placeins}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\video}{https://www.youtube.com/watch?v=jdkhDn97CMA}
+\newcommand{\instante}[2]{\href{https://www.youtube.com/watch?v=jdkhDn97CMA\&t=#1s}{#2}}
+\newcommand{\R}{\mathbb R}
+\numberwithin{equation}{section}
+\newtheorem{teorema}{Teorema}
+\renewcommand{\proofname}{Demonstração}
+\renewcommand{\refname}{Referências}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\serie}{Notas de aula em matemática elementar}
+\newcommand{\tituloNota}{Produtos de fatores consecutivos}
+\newcommand{\subtituloNota}{Da equação quártica ao caso geral}
+\newcommand{\autorNota}{Osvaldo L. Santos-Pereira}
+\newcommand{\afiliacaoNota}{Instituto de Física, Universidade Federal do Rio de Janeiro}
+\newcommand{\emailNota}{\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}}
+\newcommand{\orcidNota}{\href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}
+\newcommand{\dataNota}{1 de dezembro de 2026}
+\hypersetup{pdftitle={Produtos de fatores consecutivos: da equação quártica ao caso geral},pdfauthor={Osvaldo L. Santos-Pereira},pdfsubject={Equações polinomiais e simetria por reflexão}}
+
+\definecolor{ink}{HTML}{182B3A}
+\definecolor{accent}{HTML}{335B78}
+\definecolor{muted}{HTML}{627480}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\tituloNota}
+\fancyfoot[L]{\small\autorNota}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{.18em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}\setlength{\abovedisplayshortskip}{4pt plus 2pt}\setlength{\belowdisplayshortskip}{4pt plus 2pt}}
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+\renewcommand{\contentsname}{Sumário}
+\newcommand{\presec}[1]{\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}}
+\newcommand{\perfil}[2]{\href{#2}{#1}}
+\newcommand{\coverline}{\par\noindent{\color{accent}\rule{\linewidth}{.65pt}}\par}
+
+% O desenho da capa associa os índices i e 5-i nos seis fatores.
+\newcommand{\desenhoCapa}{%
+\begin{tikzpicture}[x=2.05cm,y=2.12cm,>=Latex,font=\normalsize]
+  \draw[xstep=.5,ystep=.5,black!9,very thin] (-.45,-1.0) grid (5.45,3.0);
+  \draw[muted,densely dashed] (2.5,-.73)--(2.5,3.0);
+  \draw[->,ink,thin] (-.52,0)--(5.55,0) node[right] {$j$};
+  \draw[accent,line width=1.1pt] (0,0) arc[start angle=180,end angle=0,x radius=2.5,y radius=2.60];
+  \draw[accent,line width=1.1pt] (1,0) arc[start angle=180,end angle=0,x radius=1.5,y radius=1.56];
+  \draw[accent,line width=1.1pt] (2,0) arc[start angle=180,end angle=0,x radius=.5,y radius=.52];
+  \foreach \j in {0,1,2,3,4,5}{\fill[ink] (\j,0) circle[radius=2pt];\node[below=3pt,ink] at (\j,0){$\j$};}
+  \foreach \yy/\rotulo in {2.60/{0+5},1.56/{1+4},.52/{2+3}}
+    {\node[text=accent,fill=white,inner sep=2.5pt] at (2.5,\yy){$\rotulo$};}
+  \node[below,fill=white,inner sep=2pt,text=muted] at (2.5,-.65) {$j=5/2$};
+\end{tikzpicture}}
+
+
+
+\begin{document}
+% PÁGINA 1 — CAPA
+\thispagestyle{empty}
+\noindent{\small\scshape\color{accent}\serie}\par
+\coverline
+\vspace*{1.15cm}
+\begin{center}
+{\color{ink}\resizebox{.985\linewidth}{!}{\fontsize{32}{38}\selectfont\bfseries\tituloNota}\par}
+\vspace{.32cm}
+{\Large\subtituloNota\par}
+\vspace{1.0cm}
+\desenhoCapa\par
+\vspace{.32cm}
+{\color{ink}\begin{equation*}x(x+1)(x+2)(x+3)(x+4)(x+5)=y(y+4)(y+6),\qquad y=x^2+5x.\end{equation*}}
+{\small\color{muted}Os arcos unem os deslocamentos dos fatores cuja soma é cinco.}\par
+\end{center}
+\vfill
+\coverline
+\begin{center}
+{\Large\autorNota}\\[.18cm]
+{\small\afiliacaoNota}\\[.08cm]
+{\small\emailNota\quad $\cdot$\quad ORCID: \orcidNota}\\[.30cm]
+{\small\dataNota}
+\end{center}
+\clearpage
+
+% PÁGINA 2 — CONTRACAPA / SOBRE O AUTOR
+\thispagestyle{empty}
+\noindent{\small\scshape\color{accent}\serie}\par
+\coverline
+\vspace{.9cm}
+{\huge\bfseries\color{ink}Sobre o autor\par}
+\vspace{.45cm}
+{\Large\autorNota\par}
+\smallskip
+{\small\afiliacaoNota\par\emailNota\par}
+\vspace{.45cm}
+Doutor em Física pela Universidade Federal do Rio de Janeiro (UFRJ), realiza pós-doutorado em Física na mesma instituição. Desenvolve pesquisas em relatividade geral, equações diferenciais, álgebra e econofísica. Atua em ciência de dados, inteligência artificial e educação científica. No canal educacional, apresenta em português aulas de física e matemática e discute estratégias de resolução de problemas.
+
+\vspace{.48cm}
+{\large\bfseries\color{ink}Identificação e redes científicas}\par
+\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}p{.32\linewidth}X@{}}
+\toprule
+ORCID & \orcidNota\\[3pt]
+Currículo Lattes & \perfil{6730251976463283}{https://lattes.cnpq.br/6730251976463283}\\[3pt]
+Google Scholar & \perfil{Perfil de publicações e citações}{https://scholar.google.com/citations?user=HIZp0X8AAAAJ\&hl=en}\\[3pt]
+ResearchGate & \perfil{Osvaldo Santos-Pereira}{https://www.researchgate.net/profile/Osvaldo-Santos-Pereira}\\
+\bottomrule
+\end{tabularx}
+
+\vspace{.48cm}
+{\large\bfseries\color{ink}Divulgação, educação e redes profissionais}\par
+\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}p{.32\linewidth}X@{}}
+\toprule
+Página pessoal & \perfil{ozsp12.github.io}{https://ozsp12.github.io/}\\[3pt]
+YouTube (Educacional) & \perfil{@ozlsp12}{https://www.youtube.com/@ozlsp12}\\[3pt]
+YouTube (Research) & \perfil{@olsp1982}{https://www.youtube.com/@olsp1982}\\[3pt]
+LinkedIn & \perfil{/in/ozsp12}{https://www.linkedin.com/in/ozsp12}\\[3pt]
+GitHub & \perfil{ozsp12}{https://github.com/ozsp12}\\[3pt]
+Substack & \perfil{@olsp1982}{https://substack.com/@olsp1982}\\[3pt]
+Medium & \perfil{@ozsp12}{https://medium.com/@ozsp12}\\[3pt]
+X & \perfil{@ozsp12}{https://x.com/ozsp12}\\[3pt]
+TikTok & \perfil{@ozsp12}{https://www.tiktok.com/@ozsp12}\\
+\bottomrule
+\end{tabularx}
+\vfill
+\coverline
+\clearpage
+
+\presec{Resumo}
+Estudamos equações nas quais o produto de $k+1$ fatores lineares consecutivos assume um valor real prescrito $a$, com $k$ inteiro positivo. Quando o número de fatores é par, isto é, quando $k$ é ímpar, vale
+\[
+ x(x+1)\cdots(x+k)=\prod_{i=0}^{(k-1)/2}\bigl[y+i(k-i)\bigr],
+ \qquad y=x^2+kx,
+\]
+de modo que a equação passa do grau $k+1$ em $x$ ao grau $(k+1)/2$ em $y$. Quando $k$ é par, o fator central $x+k/2$ permanece fora do produto. Para quatro e seis fatores, a redução leva, respectivamente, a uma equação quadrática e a uma cúbica. Determinamos quais de suas raízes dão soluções reais em $x$ e classificamos essas soluções segundo o valor de $a$.
+
+Esta nota acompanha a \href{\video}{videoaula da série \emph{Raciocínio Matemático}}, e a tabela abaixo reúne suas passagens em ordem cronológica, com links para os instantes correspondentes.
+
+\begin{table}[H]\centering\small
+\caption*{Passagens da aula em ordem cronológica.}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tempo} & \textbf{Passagem} & \textbf{Descrição}\\\midrule
+\instante{137}{02:17} & Emparelhamento de binômios & Compara as somas dos deslocamentos.\\
+\instante{336}{05:36} & Substituição & Define $y=x^2+3x$ para os dois pares.\\
+\instante{440}{07:20} & Equação reduzida & Obtém a quadrática $y^2+2y-a=0$.\\
+\instante{464}{07:44} & Fórmula de Bhaskara & Recorda a fórmula para a equação do segundo grau.\\
+\instante{653}{10:53} & Quatro raízes & Propõe o cálculo das quatro raízes como exercício.\\
+\instante{686}{11:26} & Seis fatores & Estende o emparelhamento ao produto de seis fatores.\\
+\instante{912}{15:12} & Cúbica fatorada & Obtém a equação $y(y+6)(y+4)=a$.\\
+\instante{961}{16:01} & Produto geral & Escreve o produto dos fatores de $x$ a $x+k$.\\
+\instante{1318}{21:58} & Notação de produtório & Explica o índice e os limites de multiplicação.\\
+\instante{1378}{22:58} & Limite superior $k$ & Conta duas vezes cada par da quártica, como em \eqref{eq:videoduplo}.\\
+\instante{1423}{23:43} & Inteiros positivos & Restringe $k$ aos inteiros positivos.\\
+\instante{1444}{24:04} & Redução do grau & Para $k$ ímpar, o grau passa a $(k+1)/2$, como em \eqref{eq:videocerto}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\medskip\noindent\textbf{Palavras-chave:} equações polinomiais, mudança de variável, raízes reais, fatorial crescente, simetria por reflexão.
+\clearpage
+{\hypersetup{linkcolor=black}\tableofcontents}
+\clearpage
+
+\section{Introdução}\label{sec:intro}
+Esta nota desenvolve a \href{\video}{aula sobre produtos de fatores consecutivos} da série \emph{Raciocínio Matemático} e as três páginas de anotações manuscritas de 19 de março de 2025 que a acompanham. A gravação resolve a quadrática auxiliar, deixa como exercício o retorno às quatro raízes e estende o emparelhamento a seis fatores e ao produto geral. A nota completa essas etapas. A questão de método consiste em descobrir, na escrita fatorada de um polinômio, quais multiplicações devem ser efetuadas primeiro. A comparação de dois produtos de binômios fornece um critério para escolher os pares e sugere uma variável auxiliar que representa o produto dos dois fatores extremos. Essa passagem da observação de um padrão à sua verificação algébrica se insere na abordagem de resolução de problemas de Pólya~\cite{polya}.
+
+A Seção~\ref{sec:quatro} reproduz a dedução da quártica e completa o cálculo de suas raízes. A Seção~\ref{sec:seis} aplica o mesmo procedimento a seis fatores e classifica as soluções da equação de sexto grau. A Seção~\ref{sec:geral} identifica a reflexão que governa o emparelhamento, isto é, a transformação que leva cada abscissa à sua simétrica em relação ao centro do produto, e demonstra a fórmula geral. A Seção~\ref{sec:literatura} situa o produto na literatura. O Apêndice~\ref{sec:exercicios} apresenta exercícios, dicas e soluções. As passagens da gravação estão indexadas no Resumo.
+
+\section{Quatro fatores}\label{sec:quatro}
+Fixemos um nível $a$, isto é, o valor real prescrito ao produto. Em cada fator $x+j$, chamamos de deslocamento o termo $j$ adicionado a $x$. Denotemos por $P_3$ o produto cujos deslocamentos são os inteiros de zero a três. O índice identifica o último deslocamento. As raízes do nível $a$ são as abscissas em que o gráfico de $P_3$ encontra a reta horizontal de altura $a$. Para determiná-las, procuramos os números reais $x$ que satisfazem
+\begin{equation}\label{eq:p3}
+ P_3(x)=x(x+1)(x+2)(x+3)=a.
+\end{equation}
+Os quatro fatores de \eqref{eq:p3} têm grau um. Seu produto tem grau quatro e coeficiente dominante um. A escolha dos pares permite resolver essa equação mediante duas aplicações sucessivas da fórmula do segundo grau.
+
+\subsection{Escolha dos pares}
+Sejam $\alpha$ e $\beta$ dois deslocamentos reais. A distributividade mostra como a soma e o produto desses deslocamentos determinam os coeficientes do produto, pois
+\begin{equation}\label{eq:bin}
+ (x+\alpha)(x+\beta)=x^2+\beta x+\alpha x+\alpha\beta
+                     =x^2+(\alpha+\beta)x+\alpha\beta.
+\end{equation}
+Por \eqref{eq:bin}, dois pares com a mesma soma produzem trinômios que diferem apenas por uma constante. A soma de todos os deslocamentos de \eqref{eq:p3} é seis, logo cada par deve somar três. Há três modos de escolher o parceiro do zero. Se for o um, as somas serão um e cinco. Se for o dois, serão dois e quatro. Se for o três, ambas serão três. A única escolha é, portanto, reunir os extremos e, em seguida, os dois termos internos. Na ordem das anotações,
+\begin{align}
+ x(x+3)&=x^2+3x,\label{eq:qext}\\
+ (x+1)(x+2)&=x^2+3x+2.\label{eq:qint}
+\end{align}
+A expressão comum a \eqref{eq:qext} e \eqref{eq:qint} define a variável auxiliar $y=x^2+3x$. Reordenando os fatores e efetuando as duas multiplicações antes de substituir $y$, obtemos
+\begin{align}
+ [x(x+3)][(x+1)(x+2)]&=(x^2+3x)(x^2+3x+2)=a,\label{eq:qdes}\\
+ y(y+2)&=a,\qquad y^2+2y-a=0.\label{eq:qred}
+\end{align}
+Em \eqref{eq:qdes}, o primeiro trinômio torna-se $y$ e o segundo, $y+2$. Isso explica por que \eqref{eq:qred} é uma equação quadrática. Se o produto for inteiramente desenvolvido em $x$, a mesma igualdade dá
+\begin{equation}\label{eq:qexp}
+ P_3(x)=(x^2+3x)^2+2(x^2+3x)=x^4+6x^3+11x^2+6x.
+\end{equation}
+Na notação do manuscrito, uma quártica tem a forma $a_0+a_1x+a_2x^2+a_3x^3+a_4x^4$, com $a_4\ne0$. Em \eqref{eq:qexp}, os coeficientes na ordem crescente dos graus são $0,6,11,6,1$. A forma fatorada permite reconhecer diretamente os pares de mesma soma.
+
+Ao comentar a escolha da substituição, a gravação identifica como alemã a palavra inglesa \emph{insight}. Seu correspondente alemão é \emph{Einsicht}, e o termo alemão empregado para a proposta de solução é \emph{Ansatz}. Na passagem sobre a justificação lógica, a palavra pretendida é \emph{dedutivo}, onde se ouve ``sempre indutivo''.
+
+\subsection{Solução em radicais}
+Para uma quadrática mônica com coeficientes reais $p$ e $q$, a fórmula de Bhaskara, também chamada simplesmente de fórmula quadrática, decorre de completar o quadrado~\cite{iezzi}. Explicitando a operação,
+\begin{equation}\label{eq:bh}
+ y^2+py+q=0
+ \quad\Longleftrightarrow\quad
+ \left(y+\frac p2\right)^2=\frac{p^2-4q}{4}
+ \quad\Longrightarrow\quad
+ y=-\frac p2\pm\frac12\sqrt{p^2-4q}.
+\end{equation}
+Em \eqref{eq:qred}, temos $p=2$ e $q=-a$. A substituição em \eqref{eq:bh} dá $y=-1\pm\frac12\sqrt{4+4a}$. Para $a\geq-1$, designemos por $b$ e $c$ os dois valores reais, escrevendo primeiro o valor que corresponde ao sinal positivo, como nas anotações. Assim,
+\begin{equation}\label{eq:bc}
+ b=-1+\sqrt{1+a},\qquad c=-1-\sqrt{1+a}.
+\end{equation}
+Para voltar a $x$, resolvemos $x^2+3x=b$ e $x^2+3x=c$. Em cada caso, multiplicar a igualdade $x^2+3x=y$ por quatro e acrescentar nove produz $(2x+3)^2=9+4y$. Substituindo os dois valores de \eqref{eq:bc}, obtemos as quatro expressões
+\begin{align}
+ x_{1,2}&=\frac{-3\pm\sqrt{9+4b}}2
+          =\frac{-3\pm\sqrt{5+4\sqrt{1+a}}}2,\label{eq:qb}\\
+ x_{3,4}&=\frac{-3\pm\sqrt{9+4c}}2
+          =\frac{-3\pm\sqrt{5-4\sqrt{1+a}}}2.\label{eq:qc}
+\end{align}
+Em \eqref{eq:qb} e \eqref{eq:qc}, o sinal interno escolhe a raiz da quadrática em $y$ e o sinal externo escolhe a raiz da quadrática em $x$. As escolhas são independentes. Para obter o conjunto de soluções reais, conservamos os valores com radicais reais e contamos uma única vez os valores coincidentes.
+
+\subsection{Níveis críticos}
+Um nível crítico é um valor $a=P_3(x_0)$ atingido em uma abscissa $x_0$ para a qual $P_3'(x_0)=0$. Para $a<-1$, a equação \eqref{eq:qred} não possui raiz real. Para $a\geq-1$, o ramo \eqref{eq:qb} sempre tem duas raízes reais distintas. O ramo \eqref{eq:qc} exige que $4\sqrt{1+a}\leq5$, o que, ao elevar ao quadrado os dois lados não negativos, equivale a $a\leq9/16$. A origem dos dois valores críticos pode ser vista na variável centrada $t=x+3/2$, cuja origem coincide com o centro de simetria $x=-3/2$. Somando uma unidade à expressão de $P_3(x)$ em \eqref{eq:qexp}, obtemos o quadrado perfeito
+\begin{equation}\label{eq:square}
+ P_3(x)+1=(x^2+3x)^2+2(x^2+3x)+1=(x^2+3x+1)^2.
+\end{equation}
+Em \eqref{eq:square}, a expressão elevada ao quadrado é $y+1$, com a mesma variável auxiliar $y=x^2+3x$ usada em \eqref{eq:qred}. Como $t=x+3/2$, temos $t^2=(x+3/2)^2=x^2+3x+9/4=y+9/4$. Logo, $y=t^2-9/4$ e, somando uma unidade, obtemos $y+1=t^2-9/4+1=t^2-5/4$. Substituindo esse valor em \eqref{eq:square} e subtraindo uma unidade de ambos os membros para isolar $P_3(x)$, chegamos a
+\begin{equation}\label{eq:quartt}
+ P_3(x)=(t^2-5/4)^2-1.
+\end{equation}
+O mínimo em \eqref{eq:quartt} é $-1$, atingido em $t=\pm\sqrt{5}/2$. A multiplicidade de uma raiz é o expoente do seu fator linear no polinômio $P_3(x)-a$. Pela identidade \eqref{eq:square}, as duas raízes nesse nível são duplas. No centro, $t=0$, o valor é $9/16$. Subtrair esse nível de \eqref{eq:quartt} dá $t^2(t^2-5/2)$, com uma raiz dupla central e duas raízes simples. A Tabela~\ref{tab:q} reúne as possibilidades.
+
+\begin{table}[htbp]\centering
+\caption{Raízes reais distintas da quártica por nível.}\label{tab:q}
+\begin{tabular}{@{}lcl@{}}\toprule
+Nível & Quantidade & Multiplicidades\\\midrule
+$a<-1$                 & 0 & ---\\
+$a=-1$                 & 2 & Duas duplas\\
+$-1<a<9/16$            & 4 & Quatro simples\\
+$a=9/16$               & 3 & Uma dupla em $x=-3/2$ e duas simples\\
+$a>9/16$               & 2 & Duas simples\\\bottomrule
+\end{tabular}
+\end{table}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=.78\linewidth, height=5.1cm,
+  axis lines=left, axis line style={thin},
+  xmin=-3.55, xmax=.55, ymin=-1.35, ymax=1.85,
+  xtick={-3,-2,-1,0}, ytick={-1,0,.5625},
+  yticklabels={$-1$,$0$,$\frac{9}{16}$},
+  tick align=outside, tick label style={font=\small},
+  xticklabel style={anchor=north,yshift=-2pt},
+  yticklabel style={anchor=east,xshift=-2pt},
+  xlabel={$x$}, ylabel={$P_3(x)$},
+  xlabel style={at={(axis description cs:1,0)},anchor=north west},
+  ylabel style={at={(axis description cs:0,1)},anchor=south,rotate=-90},
+  clip=true,
+]
+  \addplot[gray,thin] coordinates {(-3.55,0) (.55,0)};
+  \addplot[gray,dashed] coordinates {(-3.55,-1) (.55,-1)};
+  \addplot[gray,dashed] coordinates {(-3.55,.5625) (.55,.5625)};
+  \addplot[gray,densely dotted] coordinates {(-1.5,-1.35) (-1.5,1.6)};
+  \addplot[black,thick,domain=-3.55:.55,samples=241] {(x*(x+3)+1)^2-1};
+  \addplot[black,only marks,mark=*,mark size=1pt]
+    coordinates {(-3,0) (-2,0) (-1,0) (0,0)};
+  \addplot[black,only marks,mark=*,mark size=1.6pt]
+    coordinates {(-2.618034,-1) (-.381966,-1) (-1.5,.5625)};
+  \node[font=\small,fill=white,inner sep=1.5pt] at (axis cs:-1.5,1.46) {$x=-3/2$};
+\end{axis}
+\end{tikzpicture}
+\captionsetup{hypcap=false}\captionof{figure}{As retas horizontais tracejadas passam pelos pontos de tangência que separam os regimes da Tabela~\ref{tab:q}.}\label{fig:q}
+\end{minipage}\par\medskip
+A Figura~\ref{fig:q} permite conferir a contagem por interseções. Para $a=0$, os quatro cruzamentos do eixo horizontal são os zeros dos fatores originais. Para $a=24$, os valores de $y$ são $4$ e $-6$. O primeiro fornece $x=1$ e $x=-4$, enquanto o segundo dá discriminante negativo na volta a $x$.
+
+\section{Seis fatores}\label{sec:seis}
+Acrescentando os deslocamentos quatro e cinco, obtemos um polinômio de grau seis, que denotamos por $P_5$. O emparelhamento conduz a uma cúbica. Para contar as soluções da equação original, é preciso examinar tanto os extremos da cúbica quanto o menor valor que a variável auxiliar pode atingir.
+
+\subsection{Redução à cúbica}
+O parâmetro $a$ continua real. Os seis fatores da equação são
+\begin{equation}\label{eq:p5}
+ P_5(x)=x(x+1)(x+2)(x+3)(x+4)(x+5)=a.
+\end{equation}
+Os deslocamentos de \eqref{eq:p5} somam quinze. Se os três pares tiverem a mesma soma, cada soma deverá valer cinco. Os pares são $\{0,5\}$, $\{1,4\}$ e $\{2,3\}$. Efetuando as multiplicações na ordem em que aparecem no manuscrito, obtemos
+\begin{align}
+ x(x+5)&=x^2+5x,\label{eq:p50}\\
+ (x+2)(x+3)&=x^2+5x+6,\label{eq:p52}\\
+ (x+1)(x+4)&=x^2+5x+4.\label{eq:p51}
+\end{align}
+A comparação entre \eqref{eq:p50}, \eqref{eq:p52} e \eqref{eq:p51} determina a substituição $y=x^2+5x$. Denotemos por $F$ o polinômio reduzido, obtido ao escrever em $y$ o produto dos três pares. Reunindo cada par de fatores e efetuando as multiplicações, resulta
+\begin{align}
+ P_5(x)&=[x(x+5)][(x+2)(x+3)][(x+1)(x+4)]\notag\\
+       &=(x^2+5x)(x^2+5x+6)(x^2+5x+4).\label{eq:p5pares}
+\end{align}
+Em \eqref{eq:p5pares}, substituímos $x^2+5x$ por $y$, multiplicamos os binômios $y+6$ e $y+4$ e distribuímos o fator $y$ sobre o trinômio resultante para obter
+\begin{equation}\label{eq:F}
+ F(y)=y(y+6)(y+4)=y(y^2+10y+24)=y^3+10y^2+24y.
+\end{equation}
+Assim, \eqref{eq:p5pares} transforma o problema em $F(y)=a$. Para cada raiz real desta cúbica, completar o quadrado na definição de $y$ dá a condição de retorno
+\begin{equation}\label{eq:ycut}
+ y=\left(x+\frac52\right)^2-\frac{25}{4},\qquad
+ x=\frac{-5\pm\sqrt{25+4y}}{2}.
+\end{equation}
+Pela equação \eqref{eq:ycut}, um valor de $y$ maior que $-25/4$ produz duas raízes reais distintas em $x$, o próprio $-25/4$ produz uma e um valor inferior não produz nenhuma. A classificação depende, portanto, das interseções de $F$ com a reta de altura $a$ na semirreta $y\geq-25/4$.
+
+\subsection{Valores críticos e raízes reais}
+Para determinar os níveis nos quais as raízes de \eqref{eq:F} se encontram, retiremos o termo quadrático da cúbica por uma translação. Escrevendo $y=z-10/3$, encontramos
+\begin{align}
+ F(z-10/3)-a
+ &=\left(z-\frac{10}{3}\right)^3+
+ 10\left(z-\frac{10}{3}\right)^2+24\left(z-\frac{10}{3}\right)-a\notag\\
+ &=z^3-\frac{28}{3}z-\left(\frac{160}{27}+a\right).\label{eq:depress}
+\end{align}
+Na cúbica reduzida \eqref{eq:depress}, a derivada em $z$ é $3z^2-28/3$. Seus zeros são $-2\sqrt7/3$ e $2\sqrt7/3$. Voltemos à variável $y$ e chamemos $u$ e $v$, nessa ordem, as abscissas dos dois extremos de $F$. A derivada e os respectivos pontos críticos são
+\begin{equation}\label{eq:uv}
+ F'(y)=3y^2+20y+24=3(y-u)(y-v),\qquad
+ u=\frac{-10-2\sqrt7}{3},\quad v=\frac{-10+2\sqrt7}{3}.
+\end{equation}
+A derivada em \eqref{eq:uv} é positiva antes de $u$, negativa entre $u$ e $v$ e positiva depois de $v$. Logo, $u$ é a abscissa do máximo local e $v$, a do mínimo local. Nos dois pontos críticos temos $z^2=28/9$, de modo que $z^3-(28/3)z=-56z/9$. Substituindo em \eqref{eq:depress}, definimos os níveis $A$ do mínimo e $C$ do máximo pelas igualdades
+\begin{align}
+ A&=F(v)=\frac{-160-112\sqrt7}{27}\simeq-16{,}9009,\label{eq:ac}\\
+ C&=F(u)=\frac{-160+112\sqrt7}{27}\simeq5{,}0490.\label{eq:nivelC}
+\end{align}
+Em toda a reta real, uma horizontal corta os três trechos monótonos de $F$ em pontos distintos precisamente quando $A<a<C$. Em termos de \eqref{eq:ac} e \eqref{eq:nivelC}, a condição para três raízes reais distintas em $y$ é
+\begin{equation}\label{eq:3reais}
+ \left|a+\frac{160}{27}\right|<\frac{112\sqrt7}{27}.
+\end{equation}
+Para usar \eqref{eq:3reais} no problema em $x$, ainda precisamos considerar o extremo esquerdo da semirreta admissível em \eqref{eq:ycut}. Denotemos por $y_0=-25/4$ esse extremo e por $B$ a altura correspondente. Pela forma fatorada de \eqref{eq:F},
+\begin{equation}\label{eq:B}
+ B=F(y_0)=\left(-\frac{25}{4}\right)
+          \left(-\frac94\right)\left(-\frac14\right)
+   =-\frac{225}{64}\simeq-3{,}5156.
+\end{equation}
+Temos $y_0<u<v$ e $A<B<C$. No intervalo $[y_0,u]$, a cúbica sobe de $B$ até $C$. No intervalo $[u,v]$, desce de $C$ até $A$. A partir de $v$, cresce de $A$ até valores arbitrariamente grandes. Essa descrição permite ler a Tabela~\ref{tab:s} contando cada interseção uma só vez nos extremos compartilhados. Por exemplo, no intervalo $A<a<B$ há duas interseções admissíveis, ambas acima de $y_0$. No nível $B$ de \eqref{eq:B}, surge uma terceira interseção exatamente em $y_0$, correspondente à única abscissa $x=-5/2$.
+
+\begin{table}[htbp]\centering
+\caption{Raízes reais distintas de $P_5(x)=a$. Os níveis são dados por \eqref{eq:ac}, \eqref{eq:nivelC} e \eqref{eq:B}.}\label{tab:s}
+\begin{tabular}{@{}lcl@{}}\toprule
+Nível & Quantidade & Multiplicidades\\\midrule
+$a<A$     &0& ---\\
+$a=A$     &2& Duas duplas\\
+$A<a<B$   &4& Quatro simples\\
+$a=B$     &5& Quatro simples e uma dupla em $x=-5/2$\\
+$B<a<C$   &6& Seis simples\\
+$a=C$     &4& Duas simples e duas duplas\\
+$a>C$     &2& Duas simples\\\bottomrule
+\end{tabular}
+\end{table}
+
+As duas abscissas associadas a $v$ são os mínimos externos de $P_5$, e as duas associadas a $u$ são os máximos locais. Com efeito, $F'$ tem zeros simples em \eqref{eq:uv} e a derivada de $y$ em relação a $x$ é diferente de zero nessas quatro abscissas. Segue que as tangências são de ordem dois. No centro, por outro lado, $F'(y_0)>0$ e $y-y_0=(x+5/2)^2$. Logo, $x=-5/2$ é um mínimo local e a raiz no nível $B$ também é dupla. Isso explica as multiplicidades da Tabela~\ref{tab:s}.
+
+\subsection{O nível 720}
+O exemplo $a=720$ permite completar o cálculo sem uma fórmula geral para a cúbica. Como $1\cdot2\cdot3\cdot4\cdot5\cdot6=720$, a equação \eqref{eq:p5} admite $x=1$, que fornece $y=6$. Dividindo $F(y)-720$ por $y-6$, obtemos a fatoração
+\begin{equation}\label{eq:720a}
+ y^3+10y^2+24y-720=(y-6)(y^2+16y+120).
+\end{equation}
+Para saber se há outra raiz real de $F(y)-720$, com $F$ dado por \eqref{eq:F}, examinamos o fator quadrático de \eqref{eq:720a}. Como a metade do coeficiente de $y$ é $8$, o quadrado $(y+8)^2$ contém os termos $y^2+16y$ e a constante $64$. Separamos, então, $120=64+56$. A parcela $64$ completa o quadrado, e o restante, $56$, fornece um limite inferior positivo para o fator quadrático. Assim,
+\begin{equation}\label{eq:720b}
+ y^2+16y+120=(y+8)^2+56>0\qquad(y\in\R).
+\end{equation}
+Por \eqref{eq:720a} e \eqref{eq:720b}, $y=6$ é a única raiz real da cúbica. Voltando a $x$, obtemos $x^2+5x-6=(x-1)(x+6)=0$. As soluções reais são, portanto, $1$ e $-6$. A segunda inverte a ordem dos seis fatores da primeira e troca o sinal de cada um deles, preservando o produto.
+
+\section{O caso geral}\label{sec:geral}
+Seja $k$ um inteiro positivo. Estudaremos o produto dos $k+1$ fatores com deslocamentos inteiros de zero a $k$. A reflexão que inverte essa lista de fatores permite prever o efeito da paridade antes de efetuar as multiplicações. A contagem dos pares dará então o limite superior do produtório e o grau na nova variável.
+
+\subsection{Reflexão e emparelhamento}
+Usemos o símbolo de produtório para indicar a multiplicação sobre todos os valores inteiros do índice entre os limites escritos. Por exemplo, o fatorial $k!$ é o produto dos inteiros de um a $k$, escrito $\prod_{i=1}^k i=1\cdot 2\cdots k$ para $k\geq2$, com $1!=1$. O produto de $n$ fatores consecutivos a partir de $x$ chama-se fatorial crescente e se escreve $(x)_n$. Com $n=k+1$, o polinômio geral é
+\begin{equation}\label{eq:Pk}
+ P_k(x)=\prod_{j=0}^k(x+j)=x(x+1)\cdots(x+k).
+\end{equation}
+Denotemos por $R_k$ a reflexão de centro $-k/2$, dada por $R_k(x)=-k-x$. Cada fator de \eqref{eq:Pk}, avaliado em $R_k(x)$, é o oposto do fator de índice $k-j$. Extraindo um sinal de cada um dos $k+1$ fatores, encontramos
+\begin{equation}\label{eq:refl}
+ P_k(R_k(x))=\prod_{j=0}^k[-(x+k-j)]
+            =(-1)^{k+1}\prod_{j=0}^k(x+k-j)
+            =(-1)^{k+1}P_k(x).
+\end{equation}
+Pela identidade \eqref{eq:refl}, a reflexão preserva o valor de $P_k$ quando $k$ é ímpar e troca seu sinal quando $k$ é par. A expressão $y=x^2+kx$ é invariante em ambos os casos, pois é igual ao quadrado da distância ao centro menos $k^2/4$. Em símbolos, pondo $t=x+k/2$,
+\begin{equation}\label{eq:invar}
+ y=x(x+k)=t^2-\frac{k^2}{4},\qquad R_k(x)+\frac{k}{2}=-t.
+\end{equation}
+A invariância em \eqref{eq:invar} aparece também nas multiplicações do manuscrito. Para ilustrar os primeiros quatro pares com fatores distintos, tomemos inicialmente $k\geq7$. As multiplicações dão
+\begin{align}
+ x(x+k)&=y,\label{eq:ig0}\\
+ (x+1)(x+k-1)&=y+(k-1),\label{eq:ig1}\\
+ (x+2)(x+k-2)&=y+2(k-2),\label{eq:ig2}\\
+ (x+3)(x+k-3)&=y+3(k-3).\label{eq:ig3}
+\end{align}
+Nas equações \eqref{eq:ig0} e \eqref{eq:ig1}, os termos constantes são zero e $k-1$. Em \eqref{eq:ig2} e \eqref{eq:ig3}, são $2(k-2)$ e $3(k-3)$. Em cada par, os deslocamentos somam $k$ e seu produto fornece o termo constante. Para um índice $i$ entre zero e $k$, as formas obtidas pela distributiva e pela diferença de quadrados são, portanto,
+\begin{equation}\label{eq:par}
+ (x+i)(x+k-i)=x^2+kx+i(k-i)=y+i(k-i)
+             =t^2-\left(\frac{k}{2}-i\right)^2.
+\end{equation}
+A identidade \eqref{eq:par} vale para qualquer $k$. O número de vezes que ela deve ser usada depende de haver ou não um índice fixo sob a troca $i\mapsto k-i$.
+
+\Needspace{14\baselineskip}\subsection{Fórmula de redução}
+\begin{teorema}\label{thm:pares}
+Se $k=2m-1$ é ímpar, o produto $P_k$ é um polinômio mônico $Q_m$ de grau $m$ em $y=x^2+kx$, enquanto seu grau em $x$ é $2m$. Mais precisamente,
+\begin{equation}\label{eq:impar}
+ P_k(x)=Q_m(y),\qquad
+ Q_m(y)=\prod_{i=0}^{m-1}[y+i(k-i)],\qquad m-1=\frac{k-1}{2}.
+\end{equation}
+Se $k=2m$ é par, o fator central permanece linear em $x$, e a expressão resultante é
+\begin{equation}\label{eq:pargeral}
+ P_{2m}(x)=(x+m)\prod_{i=0}^{m-1}[y+i(2m-i)],\qquad y=x^2+2mx.
+\end{equation}
+\end{teorema}
+\begin{proof}
+Para $k=2m-1$, os índices $0,1,\ldots,m-1$ têm como parceiros $2m-1,2m-2,\ldots,m$. As listas são disjuntas e contêm juntas todos os índices de \eqref{eq:Pk}. O último par é formado por vizinhos de soma $k$. Calculando-o explicitamente,
+\begin{equation}\label{eq:ult}
+ \left(x+\frac{k-1}{2}\right)\left(x+\frac{k+1}{2}\right)
+   =x^2+kx+\frac{(k-1)(k+1)}4=y+\frac{k^2-1}{4}.
+\end{equation}
+Para acompanhar a passagem do manuscrito à notação de produtório, escrevamos os fatores em ordem até o par \eqref{eq:ult}. Para $k$ ímpar com $k\geq 7$, a equação em $x$ assume a forma
+\begin{equation}\label{eq:longx}
+ (x^2+kx)(x^2+kx+k-1)\bigl[x^2+kx+2(k-2)\bigr]\cdots
+      \left[x^2+kx+\frac{k^2-1}{4}\right]=a.
+\end{equation}
+Em \eqref{eq:longx}, todos os fatores contêm a mesma expressão $x^2+kx$, que é a variável $y$ de \eqref{eq:invar}. Pela identidade \eqref{eq:par}, a parcela que se soma a $y$ no fator de índice $i$ é $i(k-i)$. Para $i=0,1,2$, essas parcelas são, respectivamente, $0$, $k-1$ e $2(k-2)$. No último par, $i=(k-1)/2$ e $k-i=(k+1)/2$, de modo que o produto dos deslocamentos é $(k^2-1)/4$, como em \eqref{eq:ult}. Substituindo $x^2+kx$ por $y$ em cada fator, obtemos
+\begin{equation}\label{eq:longy}
+ y(y+k-1)\bigl[y+2(k-2)\bigr]\cdots
+      \left[y+\frac{k^2-1}{4}\right]=a.
+\end{equation}
+A expressão \eqref{eq:longy} exibe um fator para cada par. Multiplicar \eqref{eq:par} sobre os índices $0,\ldots,m-1$ dá \eqref{eq:impar} para todo $k$ ímpar. Cada par produz um fator mônico de grau um em $y$. O produto tem grau $m=(k+1)/2$ em $y$ e, depois da substituição quadrática, grau $2m=k+1$ em $x$. Para $k=2m$, os índices de zero a $m-1$ têm como parceiros os de $2m$ a $m+1$. Sobra o índice $m$, que é seu próprio reflexo. Seu fator $x+m$ ocorre uma única vez em \eqref{eq:Pk}. Separá-lo e multiplicar os outros $m$ pares dá \eqref{eq:pargeral}.
+\end{proof}
+
+A expressão \eqref{eq:pargeral} não pode ser escrita como função apenas de $y$ em toda a reta real. De fato, uma função de $y$ é invariante sob $R_k$ por \eqref{eq:invar}, mas \eqref{eq:refl} troca o sinal de $P_k$ quando $k$ é par e $P_k$ não é identicamente nulo. Para $k=2$, os fatores extremos dão $y=x^2+2x$ e o produto é $(x+1)y$. Os números $1$ e $-3$ produzem o mesmo $y=3$, enquanto $P_2(1)=6$ e $P_2(-3)=-6$.
+
+\noindent\textbf{Observação sobre a gravação.} Na última linha escrita no quadro da gravação, aos \instante{1378}{22:58}, o índice varia de zero a $k$. Para ver por que esse limite precisa de correção, basta voltar à quártica. Com $k=3$ e $y=x^2+3x$, os quatro índices dessa linha dão
+\begin{equation}\label{eq:videoduplo}
+ \prod_{i=0}^{3}\bigl[y+i(3-i)\bigr]
+ =y(y+2)(y+2)y=\bigl[y(y+2)\bigr]^2 .
+\end{equation}
+Em \eqref{eq:videoduplo}, os índices zero e três descrevem o mesmo par, assim como um e dois. Para $k$ ímpar, o primeiro índice do último par é $(k-1)/2$. Contar cada par uma única vez dá a equação corrigida do Teorema~\ref{thm:pares},
+\begin{equation}\label{eq:videocerto}
+ \prod_{i=0}^{(k-1)/2}\bigl[y+i(k-i)\bigr]=a,
+ \qquad y=x^2+kx,\qquad k\ \text{ímpar}.
+\end{equation}
+A restrição verbal a inteiros positivos ainda inclui $k$ par. Nesse caso sobra o fator central de \eqref{eq:pargeral}.
+
+\Needspace{10\baselineskip}\subsection{Exemplos e valor central}
+Na notação do Teorema~\ref{thm:pares}, os coeficientes dos fatores de $Q_m$ são obtidos multiplicando os índices emparelhados. Escrevamos os quatro primeiros casos a partir da quártica, com $k=3,5,7,9$, respectivamente. A fórmula fornece
+\begin{align}
+ Q_2(y)&=y(y+2),\label{eq:qr2}\\
+ Q_3(y)&=y(y+4)(y+6),\label{eq:qr3}\\
+ Q_4(y)&=y(y+6)(y+10)(y+12),\label{eq:qr4}\\
+ Q_5(y)&=y(y+8)(y+14)(y+18)(y+20).\label{eq:qr5}
+\end{align}
+Os polinômios \eqref{eq:qr2} e \eqref{eq:qr3} recuperam \eqref{eq:qred} e \eqref{eq:F}. Em \eqref{eq:qr4} e \eqref{eq:qr5}, a variável $y$ deve ser lida com o correspondente valor de $k$ na definição \eqref{eq:invar}.
+
+Para determinar o valor central quando $k=2m-1$, tomemos $x=-k/2$ em \eqref{eq:par}. Cada par contribui com o negativo do quadrado de um seminteiro. O fatorial duplo $(2m-1)!!$ é o produto dos inteiros ímpares positivos de $1$ a $2m-1$. Extraindo o denominador quatro em cada par, obtemos
+\begin{equation}\label{eq:centro}
+ P_{2m-1}(-k/2)=\prod_{i=0}^{m-1}\left[-\frac{(2m-1-2i)^2}{4}\right]
+             =\frac{(-1)^m}{4^m}\bigl((2m-1)!!\bigr)^2.
+\end{equation}
+Os três primeiros valores de \eqref{eq:centro} para $k=3,5,7$ são, respectivamente, $9/16$, $-225/64$ e $11025/256$. Os dois primeiros coincidem com os níveis centrais calculados nas Seções~\ref{sec:quatro} e~\ref{sec:seis}.
+
+
+\Needspace{8\baselineskip}\section{Contexto na literatura}\label{sec:literatura}
+O produto estudado na aula aparece na literatura sob o nome de fatorial crescente. A mudança para uma coordenada centrada também permite reconhecê-lo como um fatorial central. Essas duas escritas respondem a perguntas diferentes sobre a mesma expressão. A primeira registra a sequência de fatores. A segunda torna visível a reflexão que explica a redução do grau.
+
+\subsection{Fatoriais e reflexão}
+Para um inteiro $n\geq1$, o símbolo $(x)_n$ indica o produto de $n$ termos consecutivos a partir de $x$. A relação funcional da função gama, $\Gamma(x+1)=x\Gamma(x)$, permite escrever esse produto como quociente. Aplicando-a $k+1$ vezes, obtemos~\cite{nist}
+\begin{equation}\label{eq:litgama}
+ P_k(x)=(x)_{k+1}=x(x+1)\cdots(x+k)
+       =\frac{\Gamma(x+k+1)}{\Gamma(x)}.
+\end{equation}
+A última igualdade de \eqref{eq:litgama} vale onde o quociente está definido. Nos pontos em que uma das funções gama tem polo, a expressão polinomial fornece o prolongamento. Por exemplo, em $x=0$ o primeiro fator do produto é zero e o valor de $P_k$ se lê diretamente.
+
+Na convenção de Steffensen, o fatorial central de ordem $n\geq1$ é um polinômio indicado por $t^{[n]}$~\cite{steffensen,riordan,butzer}. Para compará-lo com \eqref{eq:litgama}, partimos de sua definição
+\begin{equation}\label{eq:litcentral}
+ t^{[n]}=t\prod_{j=1}^{n-1}\left(t+\frac n2-j\right).
+\end{equation}
+Em \eqref{eq:litcentral}, o fator inicial $t$ aparece fora do produtório. Para $n=1$, o produto é vazio e $t^{[1]}=t$. Ao escolher $n=k+2$ em \eqref{eq:litcentral}, obtemos $k+1$ fatores dentro do produtório. Usando a coordenada centrada de \eqref{eq:invar}, escrevemos o fator de índice $j$ na forma
+\begin{equation}\label{eq:fatorcentral}
+ t+\frac{n}{2}-j
+ =\left(x+\frac{k}{2}\right)+\frac{k+2}{2}-j
+ =x+k+1-j,\qquad 1\leq j\leq k+1.
+\end{equation}
+A cada aumento de uma unidade em $j$, o deslocamento em \eqref{eq:fatorcentral} diminui uma unidade. Ele percorre, assim, todos os inteiros de $k$ até zero. Os fatores são os de $P_k(x)$ em \eqref{eq:Pk}, escritos na ordem inversa. Multiplicando pelo fator externo $t$, obtemos
+\begin{equation}\label{eq:litcentralPk}
+ t^{[k+2]}=t\prod_{j=1}^{k+1}(x+k+1-j)
+           =t\,P_k(x),\qquad t=x+\frac k2.
+\end{equation}
+Podemos, portanto, recuperar $P_k$ dividindo esse polinômio por $t$. O cancelamento é algébrico e fornece também o valor no centro, onde $t=0$.
+
+A mesma simetria de uma quadrática aparece nas somas de potências ímpares estudadas por Faulhaber. Denotemos por $S_{r,p}(n)$ a soma iterada $r$ vezes da sequência $1^p,2^p,\ldots,n^p$. Para $n,r\geq1$ e $p$ ímpar positivo, o resultado discutido por Knuth~\cite{knuth} fornece um polinômio $H_{r,p}$ tal que
+\begin{equation}\label{eq:litfaul}
+ \frac{S_{r,p}(n)}{S_{r,1}(n)}
+       =H_{r,p}\bigl(n(n+r)\bigr).
+\end{equation}
+O argumento de $H_{r,p}$ em \eqref{eq:litfaul} permanece inalterado quando se substitui $n$ por $-r-n$. De fato, $(-r-n)(-n)=n(n+r)$. Essa conta é a mesma que explica a invariância de $x(x+k)$ na Seção~\ref{sec:geral}. Para uma única soma, $S_{1,1}(n)=n(n+1)/2$ já é um polinômio na variável invariante. Assim, a própria soma simples de potências ímpares é um polinômio em $n(n+1)$.
+
+\subsection{Fatoração e valores inteiros}
+A identidade \eqref{eq:square} também aparece em um problema de irredutibilidade. Em 1908, Schur perguntou quando um produto de fatores lineares distintos com deslocamentos inteiros, acrescido de $1$ ou de $-1$, admite fatoração sobre os racionais. Segundo Jones e Lamarche~\cite{jones}, Flügel mostrou em 1909 que, no caso do acréscimo de $1$, as formas redutíveis são, a menos de translação inteira, $(x-1)^2$ e $(x^2-3x+1)^2$. Para reconhecer a segunda, substituímos $x$ por $x-3$ na identidade da quártica. Assim,
+\begin{equation}\label{eq:litflugel}
+ P_3(x-3)+1=\bigl((x-3)^2+3(x-3)+1\bigr)^2=(x^2-3x+1)^2.
+\end{equation}
+A translação em \eqref{eq:litflugel} preserva os espaçamentos entre as quatro raízes de $P_3$ e explica a mudança de sinal do coeficiente linear dentro do quadrado.
+
+Há também uma consequência aritmética. Erdős e Selfridge~\cite{erdosselfridge} demonstraram que o produto de dois ou mais inteiros positivos consecutivos nunca é uma potência perfeita de expoente inteiro maior que um. Para quatro fatores, a translação $x=n+1$ em \eqref{eq:square} dá a identidade usada pelos autores, dada por
+\begin{equation}\label{eq:literdos}
+ (n+1)(n+2)(n+3)(n+4)=(n^2+5n+5)^2-1.
+\end{equation}
+O lado direito de \eqref{eq:literdos} está uma unidade abaixo de um quadrado. O Exercício~4 do Apêndice~\ref{sec:exercicios} mostra como situar o produto entre quadrados consecutivos. Para excluir todas as potências perfeitas, o argumento de Erdős e Selfridge parte do teorema de Sylvester e Schur, para o qual Erdős publicou uma demonstração elementar em 1934~\cite{erdos}.
+
+\subsection{Decomposição por composição}
+Uma decomposição polinomial sobre os racionais escreve $P_k$ como composição de dois polinômios com coeficientes racionais. Ela é não trivial quando ambos têm grau maior que um. Na redução da Seção~\ref{sec:geral}, para $k=2m-1$ e $m\geq2$, a função interna é uma quadrática e a função externa é o polinômio $Q_m$. Temos então
+\begin{equation}\label{eq:litcomp}
+ P_k=Q_m\circ h_k,\qquad h_k(x)=x^2+kx,\qquad \deg Q_m=m.
+\end{equation}
+A ordem da composição em \eqref{eq:litcomp} reproduz a ordem das operações da aula. Calculamos primeiro o produto dos extremos e avaliamos depois o polinômio reduzido. O resultado de Hajdu e Papp~\cite{hajdu} mostra que, para $k$ ímpar, toda decomposição não trivial é equivalente a essa por uma mudança afim invertível da variável intermediária. Para $k$ par, $P_k$ é indecomponível sobre os racionais. Essa última afirmação é mais ampla que o contraexemplo da Seção~\ref{sec:geral}, no qual examinamos especificamente a variável $x^2+kx$.
+
+Hajdu, Papp e Tijdeman~\cite{hpt} relacionam essas decomposições ao problema de Prouhet--Tarry--Escott. Bilu, Kulkarni e Sury~\cite{bilu} e Kulkarni e Sury~\cite{ks2003,ks2011} estudam equações diofantinas em que produtos dessa família assumem valores polinomiais ou, após uma translação, potências inteiras. Uma nota de aula em inglês, em preparação, desenvolve a contagem de raízes reais para cada $k$ e a questão da resolução por radicais.
+
+
+
+\phantomsection\addcontentsline{toc}{section}{Referências}
+\begin{thebibliography}{15}
+\bibitem{polya} G. Pólya. \emph{How to Solve It}. Princeton University Press, 1945.
+\bibitem{iezzi} G. Iezzi. \emph{Fundamentos de Matemática Elementar}, volume 6: \emph{Complexos, Polinômios, Equações}. Oitava edição. Atual, São Paulo, 2013.
+\bibitem{nist} National Institute of Standards and Technology. \emph{Digital Library of Mathematical Functions}. Seção 5.2(iii), equação (5.2.4). \url{https://dlmf.nist.gov/5.2.E4}.
+\bibitem{steffensen} J. F. Steffensen. \emph{Interpolation}. Williams \& Wilkins, Baltimore, 1927.
+\bibitem{riordan} J. Riordan. \emph{Combinatorial Identities}. Wiley, New York, 1968.
+\bibitem{butzer} P. L. Butzer, M. Schmidt, E. L. Stark e L. Vogt. Central factorial numbers; their main properties and some applications. \emph{Numerical Functional Analysis and Optimization} \textbf{10} (1989), 419--488.
+\bibitem{knuth} D. E. Knuth. Johann Faulhaber and sums of powers. \emph{Mathematics of Computation} \textbf{61} (1993), 277--294.
+\bibitem{jones} L. Jones e A. Lamarche. The irreducibility of polynomials related to a question of Schur. \emph{Involve} \textbf{9} (2016), 453--464.
+\bibitem{erdosselfridge} P. Erdős e J. L. Selfridge. The product of consecutive integers is never a power. \emph{Illinois Journal of Mathematics} \textbf{19} (1975), 292--301.
+\bibitem{erdos} P. Erdős. A theorem of Sylvester and Schur. \emph{Journal of the London Mathematical Society} \textbf{9} (1934), 282--288.
+\bibitem{hajdu} L. Hajdu e Á. Papp. Polynomial values of products of terms from an arithmetic progression. \emph{Monatshefte für Mathematik} \textbf{193} (2020), 637--655. Correção: \emph{Monatshefte für Mathematik} \textbf{195} (2021), 377.
+\bibitem{hpt} L. Hajdu, Á. Papp e R. Tijdeman. The Prouhet--Tarry--Escott problem, indecomposability of polynomials and Diophantine equations. \emph{The Ramanujan Journal} \textbf{58} (2022), 1075--1093.
+\bibitem{bilu} Yu. F. Bilu, M. Kulkarni e B. Sury. The Diophantine equation $x(x+1)\cdots(x+(m-1))+r=y^n$. \emph{Acta Arithmetica} \textbf{113} (2004), 303--308.
+\bibitem{ks2003} M. Kulkarni e B. Sury. On the Diophantine equation $x(x+1)(x+2)\cdots(x+(m-1))=g(y)$. \emph{Indagationes Mathematicae (New Series)} \textbf{14} (2003), 35--44.
+\bibitem{ks2011} M. Kulkarni e B. Sury. On Diophantine equations of the form $(x-a_1)(x-a_2)\cdots(x-a_k)+r=y^n$. \emph{Proceedings of the Indian Academy of Sciences (Mathematical Sciences)} \textbf{121} (2011), 245--247.
+\end{thebibliography}
+
+\appendix
+\makeatletter
+\def\appformat@section{Apêndice~\thesection\quad}
+\renewcommand{\@seccntformat}[1]{\ifcsname appformat@#1\endcsname
+  \csname appformat@#1\endcsname\else\csname the#1\endcsname\quad\fi}
+\makeatother
+\section{Exercícios}\label{sec:exercicios}
+\begingroup\setlength{\parskip}{.08em}
+Os exercícios retomam a redução de grau, a reflexão e a identidade da Seção~\ref{sec:quatro}. Cada enunciado vem acompanhado de uma dica.
+
+\subsection{Enunciados e dicas}
+\noindent\textbf{1.} Resolva $P_3(x)=-3/4$ em $\R$. Determine previamente a quantidade de raízes distintas e verifique a soma das duas raízes associadas a cada valor da variável auxiliar.
+\par\nopagebreak[4]\noindent\emph{Dica.} Compare o nível dado com os dois níveis críticos da quártica.
+
+\smallskip\noindent\textbf{2.} Reduza a equação $P_7(x)=a$ a uma quártica na variável auxiliar e estabeleça a condição para que uma raiz real dessa quártica produza uma solução real em $x$.
+\par\nopagebreak[4]\noindent\emph{Dica.} Emparelhe os extremos e complete o quadrado em $x^2+7x$.
+
+\smallskip\noindent\textbf{3.} No produto de cinco fatores $P_4(x)$, use a variável $t=x+2$. Expresse o produto como função de $t$ e determine sua paridade.
+\par\nopagebreak[4]\noindent\emph{Dica.} Substitua $x$ por $t-2$ e multiplique fatores equidistantes de $t$.
+
+\smallskip\noindent\textbf{4.} Mostre que o produto de quatro inteiros positivos consecutivos está estritamente entre dois quadrados inteiros consecutivos. Identifique os dois quadrados.
+\par\nopagebreak[4]\noindent\emph{Dica.} Some uma unidade ao produto e use a identidade \eqref{eq:square}.
+
+\subsection{Soluções}
+\noindent\textbf{1.} O nível $-3/4$ pertence ao intervalo $(-1,9/16)$, de modo que a Tabela~\ref{tab:q} prevê quatro raízes reais distintas. Como $\sqrt{1-3/4}=1/2$, os valores de \eqref{eq:bc} são $b=-1/2$ e $c=-3/2$. O primeiro dá $9+4b=7$ e o segundo, $9+4c=3$. Usando \eqref{eq:qb} e \eqref{eq:qc}, obtemos
+\begin{equation}\label{eq:ex1}
+ x_{1,2}=\frac{-3\pm\sqrt7}{2},\qquad
+ x_{3,4}=\frac{-3\pm\sqrt3}{2}.
+\end{equation}
+Cada par em \eqref{eq:ex1} tem soma $-3$ e ponto médio $-3/2$, o centro da reflexão.
+
+\smallskip\noindent\textbf{2.} Os deslocamentos $0,1,2,3$ têm como parceiros $7,6,5,4$. Os produtos dos índices são $0,6,10,12$, e a soma vale sete em cada par. Logo, a variável auxiliar é $y=x^2+7x$ e o polinômio reduzido é \eqref{eq:qr4}. A equação e sua inversão ficam
+\begin{equation}\label{eq:ex2}
+ y(y+6)(y+10)(y+12)=a,\qquad
+ (2x+7)^2=49+4y,\qquad
+ x=\frac{-7\pm\sqrt{49+4y}}2.
+\end{equation}
+Por \eqref{eq:ex2}, uma raiz real em $y$ produz raízes reais em $x$ precisamente para $y\geq-49/4$. A igualdade fornece uma única abscissa.
+
+\smallskip\noindent\textbf{3.} Ao substituir $x=t-2$, os cinco fatores passam a estar igualmente distribuídos em torno de $t$. Multiplicando os pares equidistantes do centro, obtemos
+\begin{equation}\label{eq:ex3}
+ P_4(t-2)=(t-2)(t-1)t(t+1)(t+2)=t(t^2-1)(t^2-4).
+\end{equation}
+Em \eqref{eq:ex3}, os fatores quadráticos são pares. Só o fator $t$ muda de sinal, logo o produto é ímpar.
+
+\smallskip\noindent\textbf{4.} Seja $n$ o menor dos quatro inteiros positivos e ponha $s=n^2+3n+1$. Pela identidade \eqref{eq:square}, o produto é $s^2-1$. Como $s>1$, a diferença entre esse número e $(s-1)^2$ é $2s-2>0$. A diferença entre $s^2$ e o produto é um. Portanto,
+\begin{equation}\label{eq:ex4}
+ (n^2+3n)^2<n(n+1)(n+2)(n+3)<(n^2+3n+1)^2.
+\end{equation}
+Os extremos de \eqref{eq:ex4} são quadrados consecutivos. Logo, o produto não é um quadrado perfeito.
+
+
+\endgroup
+\end{document}
