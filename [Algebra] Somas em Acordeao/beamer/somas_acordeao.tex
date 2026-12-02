@@ -1,0 +1,485 @@
+% Somas em acordeão — apresentação para vídeo
+% Osvaldo L. Santos-Pereira
+% Compilar com pdflatex (duas passagens).
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+% ---------------------------------------------------------------------------
+% Aparência: sem enfeites, cores sóbrias, numeração discreta
+% ---------------------------------------------------------------------------
+\definecolor{azul}{RGB}{38,84,140}
+\definecolor{laranja}{RGB}{214,120,30}
+\colorlet{fa}{azul!22}       % faixa clara azul
+\colorlet{fb}{laranja!28}    % faixa clara laranja
+\colorlet{tinta}{black!85}
+
+\setbeamercolor{structure}{fg=azul}
+\setbeamercolor{frametitle}{fg=azul!85!black}
+\setbeamercolor{normal text}{fg=tinta}
+\setbeamercolor{block title}{fg=white,bg=azul!85!black}
+\setbeamercolor{block body}{bg=azul!6}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\textbullet}
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{footline}{%
+  \hspace{1.2em}{\color{black!45}\scriptsize Osvaldo L. Santos-Pereira}%
+  \hfill{\color{black!45}\scriptsize\insertframenumber}\hspace{1.2em}\vspace{0.6em}}
+
+\newcommand{\destaque}[1]{{\color{azul}\textbf{#1}}}
+
+% ---------------------------------------------------------------------------
+% Macros de desenho
+% Convenção das figuras de pontos: i = coluna (da esquerda para a direita),
+% j = linha (de baixo para cima). A diagonal D_s reúne os pontos com i + j = s.
+% \un = unidade da figura em centímetros (definida antes de cada figura).
+% ---------------------------------------------------------------------------
+\def\un{0.7}
+
+% Malha de pontos com #1 colunas e #2 linhas
+\newcommand{\pontos}[3][tinta]{%
+  \foreach \i in {1,...,#2}{\foreach \j in {1,...,#3}{%
+      \fill[#1] (\i,\j) circle (0.13);}}}
+
+% Faixa diagonal i + j = #1 numa malha n x n (n = #2), com o número de pontos
+\newcommand{\faixa}[2]{%
+  \pgfmathtruncatemacro\ilo{max(1,#1-#2)}%
+  \pgfmathtruncatemacro\ihi{min(#2,#1-1)}%
+  \pgfmathtruncatemacro\jlo{#1-\ilo}%
+  \pgfmathtruncatemacro\jhi{#1-\ihi}%
+  \pgfmathtruncatemacro\cnt{\ihi-\ilo+1}%
+  \pgfmathtruncatemacro\paridade{mod(#1,2)}%
+  \ifnum\paridade=0 \def\cor{fa}\else\def\cor{fb}\fi
+  \fill[\cor] (\ilo,\jlo) circle (0.38);
+  \fill[\cor] (\ihi,\jhi) circle (0.38);
+  \draw[\cor, line width={0.76*\un cm}] (\ilo,\jlo) -- (\ihi,\jhi);
+  \node[font=\footnotesize\bfseries, text=azul!85!black]
+    at (\ilo-0.72,\jlo+0.72) {\cnt};}
+
+% Gnômon k (pontos com max(i,j) = k), em forma de L
+\newcommand{\gnomon}[1]{%
+  \pgfmathtruncatemacro\paridade{mod(#1,2)}%
+  \ifnum\paridade=1 \def\cor{fa}\else\def\cor{fb}\fi
+  \fill[\cor] (1,#1) circle (0.38);
+  \fill[\cor] (#1,1) circle (0.38);
+  \draw[\cor, line width={0.76*\un cm}, line join=round] (1,#1) -- (#1,#1) -- (#1,1);}
+
+% Número triangular em escada: pontos com i + j <= k + 1
+\newcommand{\escada}[2][tinta]{%
+  \foreach \j in {1,...,#2}{%
+    \pgfmathtruncatemacro\imax{#2+1-\j}%
+    \foreach \i in {1,...,\imax}{\fill[#1] (\i,\j) circle (0.2);}}}
+
+% ---------------------------------------------------------------------------
+\title{Somas em acordeão}
+\subtitle{Quanto vale $1+2+3+\cdots+n+\cdots+3+2+1$?}
+\author{Osvaldo L. Santos-Pereira}
+\institute{Instituto de Física, Universidade Federal do Rio de Janeiro}
+\date{}
+
+\begin{document}
+
+% ===========================================================================
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{Dois dados de seis faces}
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      Lançamos dois dados.
+      \medskip
+
+      De quantos modos sai a soma 2? E a soma 7? E a soma 12?
+
+      \bigskip
+      \uncover<3->{Total de resultados possíveis: \\ $6\times 6=36$.}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \centering
+      \uncover<2->{%
+      \begin{tikzpicture}[x=0.5cm,y=0.42cm]
+        \foreach \s in {2,...,12}{%
+          \pgfmathtruncatemacro\c{6-abs(\s-7)}%
+          \foreach \k in {1,...,\c}{\fill[azul] (\s,\k) circle (0.17);}
+          \node[font=\footnotesize] at (\s,-0.1) {\s};
+          \node[font=\footnotesize\bfseries, text=laranja!90!black]
+            at (\s,\c+0.9) {\c};}
+        \node[font=\footnotesize] at (7,-1.2) {soma dos dois dados};
+      \end{tikzpicture}}
+    \end{column}
+  \end{columns}
+  \uncover<4->{%
+    \[
+      1+2+3+4+5+6+5+4+3+2+1=36=6^2.
+    \]
+    \centering Por que essa soma dá um quadrado?\par}
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{O padrão}
+  \begin{align*}
+    1                         &= 1  \only<3->{= 1^2}\\
+    1+2+1                     &= 4  \only<3->{= 2^2}\\
+    1+2+3+2+1                 &= 9  \only<3->{= 3^2}\\
+    1+2+3+4+3+2+1             &= 16 \only<3->{= 4^2}\\
+    1+2+3+4+5+4+3+2+1         &= 25 \only<3->{= 5^2}
+  \end{align*}
+  \uncover<2->{\centering Que padrão esses resultados sugerem?\par}
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{Definição e conjectura}
+  Para cada inteiro $n\ge 1$, a \destaque{soma em acordeão} de ordem $n$ sobe de $1$ até $n$ e desce de volta até $1$:
+  \[
+    S_n=\underbrace{(1+2+\cdots+n)}_{\text{subida}}+\underbrace{\bigl(1+2+\cdots+(n-1)\bigr)}_{\text{descida}}.
+  \]
+  \pause
+  \begin{itemize}
+    \item O maior termo, $n$, aparece uma vez; cada inteiro de $1$ a $n-1$ aparece duas vezes.
+    \item Para $n=1$ a descida é vazia e vale zero: $S_1=1$.
+  \end{itemize}
+  \pause
+  \begin{block}{Conjectura}
+    Para todo inteiro $n\ge 1$, \quad $S_n=n^2$.
+  \end{block}
+  Exemplos não provam o caso geral. Vamos prová-lo de quatro modos.
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{Prova visual: o caso $n=4$}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \centering
+      \def\un{0.75}
+      \begin{tikzpicture}[x=\un cm,y=\un cm,baseline=(current bounding box.north)]
+        \useasboundingbox (-0.3,0.3) rectangle (5.4,5.3);
+        \only<2>{%
+          \foreach \j in {1,...,4}{%
+            \fill[fa,rounded corners=0.25cm] (0.6,\j-0.36) rectangle (4.4,\j+0.36);
+            \node[font=\footnotesize\bfseries, text=azul!85!black] at (4.85,\j) {4};}}
+        \foreach \s in {2,...,8}{%
+          \pgfmathtruncatemacro\ov{\s+1}%
+          \only<\ov->{\faixa{\s}{4}}}
+        \pontos{4}{4}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      Dezesseis pontos. Vamos contá-los de dois modos.
+
+      \bigskip
+      \uncover<2->{\destaque{Por linhas:} \quad $4+4+4+4=4\times 4=16$.}
+
+      \bigskip
+      \uncover<3->{\destaque{Por diagonais:}}
+      \[
+        \uncover<3->{1}
+        \uncover<4->{+\,2}
+        \uncover<5->{+\,3}
+        \uncover<6->{+\,4}
+        \uncover<7->{+\,3}
+        \uncover<8->{+\,2}
+        \uncover<9->{+\,1}
+        \uncover<10->{=16}
+      \]
+      \uncover<10->{%
+        Nenhum ponto se move, nenhum é contado duas vezes: o conjunto é o mesmo, logo as duas contagens coincidem.
+        \[
+          1+2+3+4+3+2+1=4^2.
+        \]}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{O caso geral: por que as diagonais têm $1,2,\dots,n,\dots,2,1$ pontos}
+  \begin{columns}[c]
+    \begin{column}{0.40\textwidth}
+      \centering
+      \def\un{0.52}
+      \begin{tikzpicture}[x=\un cm,y=\un cm]
+        \foreach \s in {2,...,12}{\faixa{\s}{6}}
+        \pontos{6}{6}
+        \draw[->,black!55] (0.5,0.2) -- (7,0.2) node[right,font=\footnotesize] {$i$};
+        \draw[->,black!55] (6.8,0.5) -- (6.8,7.2) node[above,font=\footnotesize] {$j$};
+      \end{tikzpicture}
+
+      {\footnotesize $n=6$: a malha dos dois dados.}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \small
+      \begin{itemize}
+        \item<1-> Cada ponto é um par $(i,j)$, com $1\le i\le n$ (coluna) e $1\le j\le n$ (linha).
+        \item<2-> A diagonal $D_s$ reúne os pontos com $i+j=s$, para $s=2,3,\dots,2n$.
+        \item<3-> Cada ponto está em \destaque{exatamente uma} diagonal: a de $s=i+j$.
+        \item<4-> Em $D_s$, escolher $i$ fixa $j=s-i$. A exigência $1\le j\le n$ dá
+          \[
+            |D_s|=
+            \begin{cases}
+              s-1, & 2\le s\le n+1,\\
+              2n+1-s, & n+1\le s\le 2n.
+            \end{cases}
+          \]
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{O caso geral: somando as diagonais}
+  \begin{block}{Princípio da dupla contagem}
+    Contar o mesmo conjunto finito de dois modos dá o mesmo número.
+  \end{block}
+  \bigskip
+  \uncover<2->{Por linhas, a malha tem $n\cdot n=n^2$ pontos.}
+
+  \medskip
+  \uncover<3->{Por diagonais, como cada ponto está em exatamente uma $D_s$:}
+  \[
+    \uncover<3->{n^2=\sum_{s=2}^{2n}|D_s|}
+    \uncover<4->{=\underbrace{(1+2+\cdots+n)}_{s=2,\dots,n+1}+\underbrace{\bigl((n-1)+\cdots+2+1\bigr)}_{s=n+2,\dots,2n}}
+    \uncover<5->{=S_n.}
+  \]
+  \uncover<5->{Isso vale para todo inteiro $n\ge 1$: a prova visual virou uma demonstração.}
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{Números triangulares em escada}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \def\un{0.45}
+      \begin{tikzpicture}[x=\un cm,y=\un cm]
+        \foreach \k/\x in {1/0,2/2.5,3/6,4/10.5}{%
+          \begin{scope}[shift={(\x,0)}]
+            \escada[azul]{\k}
+            \pgfmathtruncatemacro\T{\k*(\k+1)/2}
+            \node[font=\footnotesize] at ({(\k+1)/2},-0.6) {$T_{\k}=\T$};
+          \end{scope}}
+      \end{tikzpicture}
+
+      \bigskip
+      $T_n=1+2+\cdots+n$: linhas de comprimentos $n, n-1, \dots, 1$, alinhadas à esquerda.
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering
+      \uncover<2->{%
+      \def\un{0.6}
+      \begin{tikzpicture}[x=\un cm,y=\un cm]
+        \fill[fa] (0.4,0.4) -- (5.1,0.4) -- (0.9,4.6) -- (0.4,4.6) -- cycle;
+        \fill[fb] (5.1,0.4) -- (5.6,0.4) -- (5.6,4.6) -- (0.9,4.6) -- cycle;
+        \foreach \i in {1,...,5}{\foreach \j in {1,...,4}{%
+          \pgfmathtruncatemacro\t{\i+\j}%
+          \ifnum\t<6 \fill[azul] (\i,\j) circle (0.13);
+          \else \fill[laranja!90!black] (\i,\j) circle (0.13);\fi}}
+        \node[font=\footnotesize] at (3,-0.2) {duas cópias de $T_4$ formam $4\times 5$};
+      \end{tikzpicture}}
+
+      \uncover<3->{%
+      \[
+        2T_n=n(n+1)\quad\Longrightarrow\quad T_n=\frac{n(n+1)}{2}.
+      \]}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{Segunda prova: o quadrado como dois triangulares}
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      \centering
+      \def\un{0.62}
+      \begin{tikzpicture}[x=\un cm,y=\un cm,baseline=(current bounding box.north)]
+        \only<2->{\fill[fa] (0.4,0.4) -- (5.6,0.4) -- (5.6,0.9) -- (0.9,5.6) -- (0.4,5.6) -- cycle;}
+        \only<3->{\fill[fb] (5.6,0.9) -- (5.6,5.6) -- (0.9,5.6) -- cycle;}
+        \pontos{5}{5}
+        \only<2->{%
+          \foreach \i in {1,...,5}{\foreach \j in {1,...,5}{%
+            \pgfmathtruncatemacro\t{\i+\j}%
+            \ifnum\t<7 \fill[azul] (\i,\j) circle (0.13);\fi}}}
+        \only<3->{%
+          \foreach \i in {1,...,5}{\foreach \j in {1,...,5}{%
+            \pgfmathtruncatemacro\t{\i+\j}%
+            \ifnum\t>6 \fill[laranja!90!black] (\i,\j) circle (0.13);\fi}}}
+        \only<4->{\draw[dashed,black!60] (0.4,6.1) -- (6.1,0.4);}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      Agrupando a subida e a descida, pela definição:
+      \[
+        S_n=(1+\cdots+n)+\bigl(1+\cdots+(n-1)\bigr)=T_n+T_{n-1}.
+      \]
+      \uncover<2->{\textcolor{azul}{Pontos com $i+j\le n+1$:} $T_n$ pontos (aqui $T_5=15$).}
+
+      \medskip
+      \uncover<3->{\textcolor{laranja!90!black}{Pontos com $i+j\ge n+2$:} $T_{n-1}$ pontos (aqui $T_4=10$).}
+
+      \medskip
+      \uncover<4->{A linha tracejada separa as duas regiões sem passar por nenhum ponto:
+      \[
+        T_5+T_4=15+10=25=5^2.
+      \]}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{Terceira prova: álgebra}
+  Pela definição, $S_n=T_n+T_{n-1}$. Com $T_n=\dfrac{n(n+1)}{2}$:
+  \begin{align*}
+    S_n &= \frac{n(n+1)}{2}+\frac{(n-1)n}{2}\\
+        &\uncover<2->{= \frac{n\bigl[(n+1)+(n-1)\bigr]}{2}}\\
+        &\uncover<3->{= \frac{n\cdot 2n}{2}=n^2.}
+  \end{align*}
+  \uncover<4->{%
+  \begin{block}{Teorema}
+    Para todo inteiro $n\ge 1$,\quad $1+2+\cdots+n+\cdots+2+1=n^2$.
+  \end{block}}
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{Quarta prova: gnômons e indução}
+  \begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+      \centering
+      \def\un{0.62}
+      \begin{tikzpicture}[x=\un cm,y=\un cm,baseline=(current bounding box.north)]
+        \useasboundingbox (-0.9,0.3) rectangle (5.6,5.7);
+        \foreach \k in {1,...,5}{\only<\k->{\gnomon{\k}}}
+        \pontos{5}{5}
+        \foreach \k in {1,...,5}{%
+          \pgfmathtruncatemacro\imp{2*\k-1}%
+          \only<\k->{\node[font=\footnotesize\bfseries, text=azul!85!black, anchor=east] at (0.45,\k) {$+\imp$};}}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \small
+      Cada L (\destaque{gnômon}) acrescenta uma linha e uma coluna ao quadrado:
+      \[
+        (n+1)^2-n^2=2n+1.
+      \]
+      \uncover<6->{Na soma em acordeão, de $S_n$ para $S_{n+1}$ entram $n+1$ e $n$:
+      \[
+        S_{n+1}-S_n=(n+1)+n=2n+1.
+      \]}
+      \uncover<7->{%
+      \begin{block}{Indução}
+        $S_1=1=1^2$. Se $S_n=n^2$, então $S_{n+1}=n^2+2n+1=(n+1)^2$.
+        Logo $S_n=n^2$ para todo $n\ge 1$.
+      \end{block}}
+      \uncover<8->{De quebra: $n^2=1+3+5+\cdots+(2n-1)$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{Os coeficientes de um polinômio}
+  \begin{columns}[c]
+    \begin{column}{0.40\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1.05cm,y=0.85cm]
+        \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{%
+          \pgfmathtruncatemacro\e{\i+\j}%
+          \pgfmathtruncatemacro\paridade{mod(\e,2)}%
+          \ifnum\paridade=0 \def\cor{fa}\else\def\cor{fb}\fi
+          \only<2->{\fill[\cor] (\j-0.5,-\i-0.5) rectangle (\j+0.5,-\i+0.5);}
+          \draw[black!30] (\j-0.5,-\i-0.5) rectangle (\j+0.5,-\i+0.5);
+          \ifnum\e=0 \node at (\j,-\i) {$1$};
+          \else\ifnum\e=1 \node at (\j,-\i) {$x$};
+          \else \node at (\j,-\i) {$x^{\e}$};\fi\fi}}
+        \foreach \t/\k in {1/0,x/1,x^2/2}{%
+          \node[text=azul!85!black] at (\k,1) {$\t$};
+          \node[text=azul!85!black] at (-1,-\k) {$\t$};}
+        \node[font=\footnotesize] at (1,-3.1) {produtos de $(1+x+x^2)(1+x+x^2)$};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      Cada casa da tabela é um produto $x^i\cdot x^j=x^{i+j}$.
+
+      \medskip
+      \uncover<2->{Potências iguais ficam na mesma diagonal: é o quadrado de pontos outra vez.}
+      \uncover<3->{%
+      \[
+        (1+x+x^2)^2=1+2x+3x^2+2x^3+x^4.
+      \]}
+      \uncover<4->{Em $x=1$: \ $9=1+2+3+2+1$.}
+
+      \medskip
+      \uncover<5->{Em geral, com $P_n(x)=1+x+\cdots+x^{n-1}$:
+      \begin{itemize}
+        \item o coeficiente de $x^r$ em $P_n(x)^2$ conta os pares $(i,j)$ com $i+j=r$;
+        \item como $P_n(1)=n$, a soma dos coeficientes é $P_n(1)^2=n^2$.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{Desafio: a soma dos cubos}
+  \begin{columns}[c]
+    \begin{column}{0.40\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.85cm,y=0.75cm]
+        \foreach \i in {1,...,4}{\foreach \j in {1,...,4}{%
+          \pgfmathtruncatemacro\m{max(\i,\j)}%
+          \pgfmathtruncatemacro\paridade{mod(\m,2)}%
+          \ifnum\paridade=1 \def\cor{fa}\else\def\cor{fb}\fi
+          \pgfmathtruncatemacro\p{\i*\j}%
+          \fill[\cor] (\j-0.5,-\i-0.5) rectangle (\j+0.5,-\i+0.5);
+          \draw[black!30] (\j-0.5,-\i-0.5) rectangle (\j+0.5,-\i+0.5);
+          \node at (\j,-\i) {\p};}}
+        \node[font=\footnotesize] at (2.5,-5.1) {tabuada $4\times 4$, dividida em L};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \small
+      Some os números de cada L. O que aparece?
+
+      \medskip
+      \uncover<2->{Lido ao longo do L, o L de índice $k$ é um acordeão multiplicado por $k$:
+      \[
+        k\cdot 1+k\cdot 2+\cdots+k\cdot k+\cdots+k\cdot 2+k\cdot 1=k\,S_k=k^3.
+      \]}
+      \uncover<3->{Somando a tabuada por linhas: $(1+\cdots+n)(1+\cdots+n)=T_n^2$.}
+      \uncover<4->{%
+      \[
+        1^3+2^3+\cdots+n^3=\left(1+2+\cdots+n\right)^2=\frac{n^2(n+1)^2}{4}.
+      \]}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{Problemas}
+  \begin{enumerate}
+    \setlength{\itemsep}{0.6em}
+    \item Lançando dois dados de seis faces, quantos resultados dão soma $s$? Por que $7$ é a soma mais provável?
+    \item Calcule $1+3+5+\cdots+(2n-1)+\cdots+5+3+1$.
+    \item Calcule $T_1+T_2+\cdots+T_n+\cdots+T_2+T_1$.
+    \item Num retângulo de $a\times b$ pontos, com $a\le b$, quantos pontos há em cada diagonal? Mostre que
+      $2\bigl(1+2+\cdots+(a-1)\bigr)+(b-a+1)\,a=ab$.
+    \item Calcule $1+4+9+\cdots+n^2+\cdots+9+4+1$ e interprete o resultado com bolas empilhadas.
+  \end{enumerate}
+\end{frame}
+
+% ===========================================================================
+\begin{frame}{Referências}
+  \small
+  \begin{itemize}
+    \setlength{\itemsep}{0.5em}
+    \item Nicômaco de Gerasa. \emph{Introdução à Aritmética}, Livro II. Tradução de M.~L. D'Ooge. Nova York: Macmillan, 1926.
+    \item M. Gardner. Mathematical Games: ``Look-see'' diagrams that offer visual proof of complex algebraic formulas. \emph{Scientific American}, 229(4), 114--118, 1973.
+    \item R.~B. Nelsen. \emph{Proofs Without Words: Exercises in Visual Thinking}. Mathematical Association of America, 1993.
+    \item R.~B. Nelsen. \emph{Proofs Without Words II: More Exercises in Visual Thinking}. Mathematical Association of America, 2000.
+    \item C. Alsina e R.~B. Nelsen. An Invitation to Proofs Without Words. \emph{European Journal of Pure and Applied Mathematics}, 3(1), 118--127, 2010.
+  \end{itemize}
+\end{frame}
+
+\end{document}
