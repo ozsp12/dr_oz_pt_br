@@ -1,0 +1,156 @@
+SOMAS EM ACORDEÃO — ROTEIRO DE NARRAÇÃO
+Osvaldo L. Santos-Pereira | Raciocínio Matemático
+25 slides | aproximadamente 17 minutos | Tempos aproximados; acrescente pausas para apontar as figuras.
+
+
+SLIDE 01 | Capa — Somas em acordeão | 25 s
+Indicação visual: Aponte para a expressão e para a malha, sem revelar a resposta ainda.
+
+Hoje vamos investigar uma soma bastante simples, mas que nos permite explorar várias ideias da matemática. Começamos no número um, aumentamos os termos de uma unidade até chegar a um número n e depois voltamos ao um. Quanto vale essa soma? A figura ao lado nos dá uma pista. Vamos descobrir como a aritmética e a geometria podem nos levar à mesma resposta.
+
+
+SLIDE 02 | Sobre o autor | 30 s
+Indicação visual: Apresente-se brevemente e indique o canal.
+
+Eu sou Osvaldo L. Santos-Pereira. Sou bacharel e mestre em Física pela Unicamp, doutor em Física pela Universidade Federal do Rio de Janeiro, onde realizo pós-doutorado. Minha atuação envolve pesquisa em física e matemática, ciência de dados, inteligência artificial e educação científica. Nesta série, Raciocínio Matemático, procuramos compreender os métodos de resolução de problemas e as conexões entre diferentes assuntos. A nota de aula que acompanha este vídeo está disponível no meu GitHub.
+
+
+SLIDE 03 | Observe o padrão | 40 s
+Indicação visual: Percorra as quatro linhas, da menor para a maior.
+
+Vamos começar pelos casos mais simples. Um é igual a um ao quadrado. Um mais dois mais um vale quatro, que é dois ao quadrado. Se subirmos até três e depois voltarmos, obtemos nove. Quando o maior termo é quatro, o resultado é dezesseis. Em cada linha, o resultado é o quadrado do maior termo. Isso sugere uma regra geral. Mas atenção: verificar alguns casos particulares não basta para demonstrar que a regra vale para todos os números.
+
+
+SLIDE 04 | Subir, chegar ao máximo, descer | 35 s
+Indicação visual: Acompanhe as alturas das barras da esquerda para a direita.
+
+A expressão soma em acordeão é uma denominação didática para esse movimento de crescimento e decrescimento. Neste exemplo, o termo máximo é cinco. As parcelas são um, dois, três, quatro, cinco, quatro, três, dois e um. O cinco aparece uma única vez; todos os outros valores aparecem duas vezes. Se o maior termo é n, temos n parcelas na subida e n menos uma na descida, totalizando dois n menos um termos.
+
+
+SLIDE 05 | O que vamos demonstrar? | 45 s
+Indicação visual: Distinga as duas parcelas da definição; destaque o teorema por último.
+
+Vamos dar um nome a essa expressão: S de n. Podemos reorganizá-la em dois blocos. O primeiro é a soma de um até n. O segundo é a soma de um até n menos um, porque a ordem da adição não altera o resultado. Assim, o maior termo não é contado duas vezes. Se n for igual a um, o segundo bloco é vazio e vale zero. O nosso teorema afirma que S de n é igual a n ao quadrado para todo inteiro positivo. Vamos começar com uma demonstração geométrica.
+
+
+SLIDE 06 | Primeira contagem: por linhas | 30 s
+Indicação visual: Percorra as quatro faixas horizontais.
+
+Imagine dezesseis pontos distribuídos em quatro linhas, com quatro pontos em cada uma. A maneira mais imediata de contar é somar quatro mais quatro mais quatro mais quatro. Ou, de maneira equivalente, multiplicar quatro por quatro. Obtemos dezesseis pontos. Cada ponto pertence a exatamente uma linha. Agora, em vez de mudar a posição dos pontos, vamos mudar somente a maneira de agrupá-los. Quando dizemos lado n, estamos falando de n pontos em cada linha e em cada coluna, não de uma medida física de comprimento.
+
+
+SLIDE 07 | Segunda contagem: por diagonais | 40 s
+Indicação visual: Comece no canto inferior esquerdo e percorra as sete faixas até o superior direito.
+
+O mesmo quadrado pode ser contado por diagonais paralelas. Começamos com um ponto no canto inferior esquerdo. Na faixa seguinte encontramos dois pontos; depois três; na diagonal central, quatro. A partir daí, os comprimentos diminuem: três, dois e um. Essas sete diagonais contêm todos os dezesseis pontos, e cada ponto está em uma única delas. A soma dos seus comprimentos é exatamente a expressão que queremos investigar.
+
+
+SLIDE 08 | Os mesmos pontos, duas contagens | 35 s
+Indicação visual: Mostre o sinal de igualdade entre as duas malhas.
+
+Aqui está o princípio da dupla contagem. Na figura da esquerda, organizamos a contagem por linhas; na da direita, por diagonais. Não acrescentamos, retiramos ou deslocamos nenhum ponto. Estamos contando o mesmo conjunto finito de duas maneiras distintas. A contagem por linhas produz quatro ao quadrado. A contagem por diagonais produz um mais dois mais três mais quatro mais três mais dois mais um. Logo, as duas expressões são iguais.
+
+
+SLIDE 09 | De 4 × 4 para n × n | 35 s
+Indicação visual: Percorra as nove diagonais da malha de cinco por cinco.
+
+O que acontece se aumentarmos o quadrado? Agora temos cinco linhas com cinco pontos em cada uma. As diagonais possuem um, dois, três, quatro, cinco, quatro, três, dois e um pontos. O total é vinte e cinco. Para um quadrado de n linhas e n colunas, a contagem por linhas dá n ao quadrado. As diagonais têm comprimentos de um até n e de n menos um até um. Como cada ponto pertence a uma única diagonal, a soma em acordeão vale n ao quadrado.
+
+
+SLIDE 10 | Por que a contagem funciona para todo n? | 70 s
+Indicação visual: Indique os eixos, a diagonal destacada e a expressão para a cardinalidade.
+
+Para formalizar a demonstração, associamos a cada ponto duas coordenadas inteiras, i e j, ambas entre um e n. A coordenada i cresce para a direita, e j cresce para cima. A diagonal D de s reúne os pontos cuja soma das coordenadas é s. Na figura, s vale seis: temos os pares um e cinco, dois e quatro, três e três, quatro e dois, cinco e um. Em geral, para s entre dois e n mais um, existem s menos um pares possíveis. Depois do centro, existem dois n mais um menos s. Podemos reunir os dois casos na fórmula do slide: n menos a distância de s até n mais um, medida pelo valor absoluto. Como cada par determina um único s, essas diagonais formam uma partição da malha. Isso justifica rigorosamente a dupla contagem.
+
+
+SLIDE 11 | Números triangulares | 40 s
+Indicação visual: Mostre as quatro escadas de pontos; conte as linhas de cada configuração.
+
+Vamos agora estudar outra forma de compreender o resultado. Os números triangulares são aqueles que podem ser representados por um arranjo de pontos em forma de triângulo, ou de escada, como nas figuras. O primeiro é um; o segundo é três, porque temos um mais dois; o terceiro é seis; e o quarto é dez. Em geral, T de n é a soma dos inteiros de um até n. Definimos também T de zero como zero. Precisamos encontrar uma fórmula para essa soma.
+
+
+SLIDE 12 | Dois triângulos formam um retângulo | 45 s
+Indicação visual: Mostre os dez pontos azuis e os dez laranjas; generalize as dimensões.
+
+Uma maneira geométrica de obter a fórmula é combinar duas cópias de um número triangular. Os pontos azuis formam T de quatro, com dez pontos. Os laranjas formam outra cópia com dez pontos, em orientação oposta. Juntos, eles preenchem um retângulo de quatro linhas e cinco colunas. Em geral, duas cópias de T de n formam um retângulo de n linhas e n mais um pontos em cada linha. Portanto, duas vezes T de n é igual ao produto de n pelo seu sucessor, n mais um. Dividindo por dois, encontramos a fórmula dos números triangulares.
+
+
+SLIDE 13 | Dois triangulares consecutivos | 45 s
+Indicação visual: Mostre a região azul primeiro e a laranja em seguida.
+
+Voltemos ao quadrado de cinco por cinco. A região azul possui linhas de um, dois, três, quatro e cinco pontos, portanto contém quinze pontos: é o quinto número triangular. A região laranja possui quatro, três, dois e um pontos, portanto contém dez: é o quarto número triangular. As regiões se completam sem sobreposição. Assim, quinze mais dez é vinte e cinco. A mesma decomposição funciona para qualquer tamanho de quadrado. Obtemos a relação entre um número quadrado e dois números triangulares consecutivos, já registrada por Nicômaco de Gerasa na Antiguidade.
+
+
+SLIDE 14 | Demonstração algébrica | 50 s
+Indicação visual: Acompanhe as linhas da dedução; destaque o cancelamento dos termos lineares.
+
+Agora podemos demonstrar a identidade algebricamente. Pela definição, S de n é a soma de T de n com T de n menos um. Usando a fórmula que acabamos de deduzir, a primeira parcela é o produto de n por n mais um, dividido por dois. A segunda é o produto de n por n menos um, dividido por dois. Como os denominadores são iguais, somamos os numeradores. Desenvolvendo os produtos, aparecem n ao quadrado mais n e n ao quadrado menos n. Os termos lineares se cancelam, restando dois n ao quadrado, dividido por dois. Portanto, S de n é igual a n ao quadrado, inclusive para n igual a um, quando T de zero vale zero.
+
+
+SLIDE 15 | Como um quadrado cresce? | 40 s
+Indicação visual: Indique o quadrado azul e o L laranja; não conte o canto duas vezes.
+
+Existe ainda outra interpretação geométrica. Se partirmos de um quadrado com quatro pontos de cada lado e quisermos construir um quadrado com cinco pontos de cada lado, acrescentamos uma linha de cinco pontos e uma coluna de quatro pontos acima do canto. São nove pontos novos. Essa região em forma de L recebe o nome de gnômon. Em geral, o acréscimo de um quadrado de ordem n para outro de ordem n mais um contém n mais um pontos na nova linha e n na nova coluna: dois n mais um pontos.
+
+
+SLIDE 16 | Demonstração por indução | 55 s
+Indicação visual: Passe pelos três passos; faça uma pequena pausa na hipótese de indução.
+
+A observação sobre os gnômons nos conduz à indução matemática. Primeiro, verificamos o caso inicial: S de um é um, portanto é um ao quadrado. Depois, supomos que a igualdade seja verdadeira para algum inteiro positivo n. Essa é a hipótese de indução. Ao passar de S de n para S de n mais um, acrescentamos n e n mais um, totalizando dois n mais um. Substituímos S de n por n ao quadrado, conforme a hipótese, e encontramos n ao quadrado mais dois n mais um, que é o quadrado de n mais um. Como a propriedade vale para um e se transmite de cada inteiro ao seguinte, está demonstrada para todos os inteiros positivos.
+
+
+SLIDE 17 | A soma dos números ímpares | 40 s
+Indicação visual: Percorra os cinco gnômons, do canto superior esquerdo para fora.
+
+As camadas sucessivas do quadrado também nos permitem demonstrar uma identidade conhecida: a soma dos primeiros números ímpares é um quadrado perfeito. Começamos com um ponto, acrescentamos três, depois cinco, sete e nove. O resultado é vinte e cinco, ou cinco ao quadrado. Em geral, a camada de ordem k contém dois k menos um pontos. Algebricamente, esse número é a diferença entre o quadrado de k e o quadrado de k menos um. Ao somar essas diferenças, os termos intermediários se cancelam e resta n ao quadrado.
+
+
+SLIDE 18 | E se a malha for retangular? | 50 s
+Indicação visual: Compare as três diagonais de mesmo comprimento com as barras do gráfico.
+
+Até aqui trabalhamos com quadrados. E se tivermos três linhas e cinco colunas? O total é quinze pontos. Contando pelas diagonais, encontramos um, dois, três, três, três, dois e um. Surge um patamar de três diagonais com três pontos cada. Para um retângulo com a linhas e b colunas, sendo a menor ou igual a b, os comprimentos aumentam de um até a menos um, permanecem iguais a a durante b menos a mais um diagonais e depois diminuem de a menos um até um. A soma continua sendo o total de pontos, que agora é a vezes b. O quadrado é o caso particular em que a e b são iguais.
+
+
+SLIDE 19 | O mesmo padrão nos polinômios | 50 s
+Indicação visual: Percorra a tabela de produtos, agrupando as potências iguais.
+
+O mesmo padrão aparece quando multiplicamos polinômios. Vamos elevar um mais x mais x ao quadrado ao quadrado, isto é, multiplicar essa expressão por ela mesma. Na tabela, cada célula contém o produto do termo da linha pelo termo da coluna. Temos uma ocorrência da constante um, duas de x, três de x ao quadrado, duas de x ao cubo e uma de x à quarta potência. Somando os termos semelhantes, obtemos os coeficientes um, dois, três, dois e um. As diagonais da tabela representam exatamente os agrupamentos de expoentes iguais.
+
+
+SLIDE 20 | Uma demonstração por polinômios | 45 s
+Indicação visual: Destaque primeiro P de n, depois a substituição x = 1.
+
+Podemos repetir a construção para um polinômio com n termos, desde a constante um até x elevado a n menos um. Ao multiplicá-lo por ele mesmo, o coeficiente de cada potência conta quantas maneiras existem de escolher dois expoentes entre zero e n menos um cuja soma seja o expoente dessa potência. Esses coeficientes formam a sequência em acordeão. Agora façamos x igual a um. Todos os termos do polinômio tornam-se um, logo P de n calculado em um vale n. Elevando ao quadrado, encontramos n ao quadrado, que é também a soma de todos os coeficientes. Recuperamos a identidade.
+
+
+SLIDE 21 | Dois dados: o mesmo acordeão | 50 s
+Indicação visual: Mostre as faces três e quatro; depois compare as barras para as somas dois, sete e doze.
+
+A mesma distribuição aparece na probabilidade. Considere dois dados de seis faces, justos e lançados independentemente. Existem seis vezes seis, ou trinta e seis pares ordenados de resultados equiprováveis. Para obter soma dois, só existe o par um e um. Para obter soma três, existem dois pares: um e dois, dois e um. A quantidade cresce até a soma sete, que tem seis possibilidades, e depois diminui até doze, que só pode resultar de seis e seis. Por isso, a soma sete tem probabilidade seis sobre trinta e seis, ou um sexto. A soma das alturas das barras é trinta e seis.
+
+
+SLIDE 22 | Um desafio: a soma dos cubos | 45 s
+Indicação visual: Percorra as camadas da tabuada de ordem quatro, respeitando as cores.
+
+Agora vamos aplicar nossa identidade a um problema aparentemente diferente: a soma dos cubos. Em vez de colocar um ponto em cada posição da malha, colocamos o produto do índice da linha pelo índice da coluna. Temos assim a tabuada de um até quatro. A primeira camada contém um. A segunda contém dois, quatro e dois, cuja soma é oito. A terceira soma vinte e sete. A quarta contém quatro, oito, doze, dezesseis, doze, oito e quatro, cuja soma é sessenta e quatro. Cada camada resulta no cubo de sua ordem. Vamos entender o motivo.
+
+
+SLIDE 23 | Por que aparecem cubos? | 55 s
+Indicação visual: Explique a fatoração de k e iguale as duas maneiras de somar a tabuada.
+
+Na camada de ordem k, os valores são k vezes um, k vezes dois, e assim por diante até k vezes k, voltando até k vezes um. Colocando o fator k em evidência, encontramos k multiplicado por S de k. Como já demonstramos que S de k é k ao quadrado, cada camada soma k ao cubo. Por outro lado, a soma de todos os elementos da tabuada é o produto da soma dos índices das linhas pela soma dos índices das colunas. Temos, portanto, o quadrado da soma de um até n. Igualando os dois resultados, concluímos que a soma dos primeiros n cubos é igual ao quadrado do número triangular T de n, cuja fórmula é o produto de n por n mais um, dividido por dois. A fórmula surge de outra aplicação da dupla contagem, agora com valores em cada posição.
+
+
+SLIDE 24 | Agora é a sua vez | 35 s
+Indicação visual: Deixe a pergunta na tela; não revele a resposta no vídeo imediatamente.
+
+Para terminar, deixo um desafio. O que acontece se, em vez de usarmos todos os inteiros consecutivos, construirmos uma soma em acordeão apenas com os números ímpares? A expressão começa em um, cresce até dois n menos um e retorna a um. Na figura, temos um exemplo com n igual a quatro. Observe que os pontos possuem duas cores. A dica é separar as duas configurações quadradas e usar a identidade dos números ímpares. Tente descobrir a fórmula geral e demonstrá-la. As indicações estão na nota de aula.
+
+
+SLIDE 25 | Referências e material complementar | 30 s
+Indicação visual: Indique as referências e o link do GitHub.
+
+As demonstrações visuais podem ser aprofundadas no livro de Roger Nelsen, especialmente na página setenta e quatro. A relação entre números quadrados e triangulares é registrada por Nicômaco de Gerasa. Martin Gardner também discutiu esse tipo de demonstração, e Claudi Alsina e Roger Nelsen apresentam a aplicação à soma dos cubos. A nota de aula completa, com as demonstrações, generalizações e exercícios, está disponível no meu GitHub, junto com o código-fonte em LaTeX. As indicações para o desafio estão na nota de aula. Até a próxima aula.
+
+
+NOTA AO APRESENTADOR — não narrar antes do desafio: a resposta do slide 24 é n² + (n − 1)²; para n = 4, 16 + 9 = 25.
