@@ -1,0 +1,55 @@
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Nelsen(1993)]{nelsen1993}
+Roger~B. Nelsen.
+\newblock \emph{Proofs Without Words: Exercises in Visual Thinking}.
+\newblock Mathematical Association of America, Washington, D.C., 1993.
+
+\bibitem[{Nicomachus of Gerasa}(1926)]{nicomachus1926}
+{Nicomachus of Gerasa}.
+\newblock \emph{Introduction to Arithmetic}.
+\newblock Macmillan, New York, 1926.
+\newblock Tradução de Martin Luther D'Ooge.
+
+\bibitem[Gardner(1973)]{gardner1973}
+Martin Gardner.
+\newblock Mathematical games: ``look-see'' diagrams that offer visual proof of
+  complex algebraic formulas.
+\newblock \emph{Scientific American}, 229\penalty0 (4):\penalty0 114, 1973.
+\newblock \doi{10.1038/scientificamerican1073-114}.
+
+\bibitem[Alsina e Nelsen(2010)]{alsina2010}
+Claudi Alsina e Roger~B. Nelsen.
+\newblock An invitation to proofs without words.
+\newblock \emph{European Journal of Pure and Applied Mathematics}, 3\penalty0
+  (1):\penalty0 118--127, 2010.
+\newblock URL \url{https://www.ejpam.com/index.php/ejpam/article/view/546}.
+
+\bibitem[Garrett e Hummel(2004)]{garrett2004}
+Kristina~C. Garrett e Kristen Hummel.
+\newblock A combinatorial proof of the sum of {$q$}-cubes.
+\newblock \emph{The Electronic Journal of Combinatorics}, 11\penalty0
+  (1):\penalty0 \#R9, 2004.
+\newblock \doi{10.37236/1762}.
+
+\bibitem[Warnaar(2004)]{warnaar2004}
+S.~Ole Warnaar.
+\newblock On the {$q$}-analogue of the sum of cubes.
+\newblock \emph{The Electronic Journal of Combinatorics}, 11\penalty0
+  (1):\penalty0 \#N13, 2004.
+\newblock \doi{10.37236/1854}.
+
+\bibitem[Schlosser(2004)]{schlosser2004}
+Michael Schlosser.
+\newblock {$q$}-analogues of the sums of consecutive integers, squares, cubes,
+  quarts and quints.
+\newblock \emph{The Electronic Journal of Combinatorics}, 11\penalty0
+  (1):\penalty0 \#R71, 2004.
+\newblock \doi{10.37236/1824}.
+
+\end{thebibliography}

@@ -1,0 +1,42 @@
+% Dados específicos da nota de aula; a capa e a contracapa são definidas no template.
+\newcommand{\TituloNota}{Somas em acordeão}
+\newcommand{\SubtituloNota}{Números figurados e demonstrações sem palavras}
+\newcommand{\DataNota}{3 de dezembro de 2026}
+\newcommand{\FormulaCapa}{$\displaystyle S_n=\sum_{k=1}^{n}k+\sum_{k=1}^{n-1}k=n^2.$}
+\newcommand{\LegendaCapa}{Duas maneiras de contar os mesmos pontos: por linhas e por diagonais.}
+\newcommand{\IlustracaoNota}{%
+\begin{tikzpicture}[x=.88cm,y=.88cm]
+  % Duas malhas idênticas, cada uma com exatamente 25 pontos.
+  \begin{scope}
+  \draw[step=.5,black!10,very thin] (-.55,-.55) grid (4.55,4.55);
+  \foreach \r in {0,...,4}{
+    \draw[ColecaoClaro,line width=13pt,line cap=round] (0,\r)--(4,\r);
+    \node[anchor=east,text=ColecaoAzul,font=\small] at (-.42,\r) {$5$};
+  }
+  \foreach \i in {0,...,4}{\foreach \j in {0,...,4}{\fill[ColecaoTitulo] (\i,\j) circle[radius=3.2pt];}}
+  \node[text=ColecaoAzul,font=\small] at (2,-1.0) {Por linhas};
+  \node[text=ColecaoTitulo] at (2,-1.65) {$5\times5=25$};
+  \end{scope}
+  \node[text=ColecaoAzul,font=\LARGE] at (5.35,2) {$=$};
+  \begin{scope}[xshift=5.95cm]
+  \draw[step=.5,black!10,very thin] (-.55,-.55) grid (4.55,4.55);
+  % Faixas i+j=s, de s=0 a s=8; extremos unitários.
+  \foreach \s in {0,...,8}{
+    \pgfmathsetmacro{\lo}{max(0,\s-4)}
+    \pgfmathsetmacro{\hi}{min(4,\s)}
+    \ifodd\s\def\bandcolor{black!9}\else\def\bandcolor{ColecaoClaro}\fi
+    \ifnum\s=0 \fill[\bandcolor] (0,0) circle[radius=6.5pt];
+    \else\ifnum\s=8 \fill[\bandcolor] (4,4) circle[radius=6.5pt];
+    \else\draw[\bandcolor,line width=13pt,line cap=round] (\lo,{\s-\lo})--(\hi,{\s-\hi});\fi\fi
+    \pgfmathtruncatemacro{\countdiag}{5-abs(\s-4)}
+    \ifnum\s<4
+      \node[anchor=east,text=ColecaoAzul,font=\small] at (-.46,\s) {$\countdiag$};
+    \else
+      \node[anchor=south,text=ColecaoAzul,font=\small] at ({\s-4},4.37) {$\countdiag$};
+    \fi
+  }
+  \foreach \i in {0,...,4}{\foreach \j in {0,...,4}{\fill[ColecaoTitulo] (\i,\j) circle[radius=3.2pt];}}
+  \node[text=ColecaoAzul,font=\small] at (2,-1.0) {Por diagonais};
+  \node[text=ColecaoTitulo,font=\small] at (2,-1.65) {$1+2+3+4+5+4+3+2+1$};
+  \end{scope}
+\end{tikzpicture}}

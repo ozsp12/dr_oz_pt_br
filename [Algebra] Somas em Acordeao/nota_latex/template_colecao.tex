@@ -1,0 +1,73 @@
+% Identidade editorial reutilizável — Notas de aula em matemática elementar.
+% Requer TikZ, xcolor, hyperref, fancyhdr, booktabs e tabularx.
+\definecolor{ColecaoAzul}{HTML}{335B78}
+\definecolor{ColecaoTitulo}{HTML}{182B3A}
+\definecolor{ColecaoCinza}{HTML}{627480}
+\definecolor{ColecaoClaro}{HTML}{E4EDF3}
+\newcommand{\NomeColecao}{Notas de aula em matemática elementar}
+\newcommand{\AutorColecao}{Osvaldo L. Santos-Pereira}
+\newcommand{\AfiliacaoColecao}{Instituto de Física, Universidade Federal do Rio de Janeiro}
+\newcommand{\EmailColecao}{\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}}
+\newcommand{\OrcidColecao}{\href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}
+\newcommand{\BioColecao}{Doutor em Física pela Universidade Federal do Rio de Janeiro (UFRJ), realiza pós-doutorado em Física na mesma instituição. Desenvolve pesquisas em relatividade geral, equações diferenciais, álgebra e econofísica. Atua em ciência de dados, inteligência artificial e educação científica. No canal educacional, apresenta em português aulas de física e matemática e discute estratégias de resolução de problemas.}
+\newcommand{\PerfilColecao}[3]{#1 & \href{#2}{#3}\\}
+% Posicionamento em pontos PDF (bp): mesmos filetes e margens do exemplar de referência.
+\newcommand{\CabecalhoCapa}{%
+  \node[anchor=north west,inner sep=0pt,text=ColecaoAzul] at (69.45,70) {\small\scshape\NomeColecao};
+  \draw[ColecaoAzul,line width=.65bp] (69.45,95.586) -- (525.827,95.586);
+}
+\newcommand{\CapaColecao}{%
+\thispagestyle{empty}%
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp,shift={(current page.north west)}]
+\CabecalhoCapa
+\node[anchor=north,inner sep=0pt,text=ColecaoTitulo] at (297.638,140) {\fontsize{27.8}{32}\selectfont\bfseries\TituloNota};
+\node[anchor=north,inner sep=0pt] at (297.638,180) {\large\SubtituloNota};
+\node[anchor=center,inner sep=0pt] at (297.638,355) {\resizebox{12.5cm}{!}{\IlustracaoNota}};
+\node[anchor=north,inner sep=0pt,text=ColecaoTitulo] at (297.638,502) {\normalsize\FormulaCapa};
+\node[anchor=north,inner sep=0pt,text=ColecaoCinza,text width=444bp,align=center] at (297.638,548) {\small\LegendaCapa};
+\draw[ColecaoAzul,line width=.65bp] (69.45,676.184) -- (525.827,676.184);
+\node[anchor=north,inner sep=0pt] at (297.638,692) {\large\AutorColecao};
+\node[anchor=north,inner sep=0pt] at (297.638,714) {\small\AfiliacaoColecao};
+\node[anchor=north,inner sep=0pt] at (297.638,730) {\small\EmailColecao\enspace$\cdot$\enspace ORCID: \OrcidColecao};
+\node[anchor=north,inner sep=0pt] at (297.638,752) {\small\DataNota};
+\end{tikzpicture}\null\clearpage}
+\newcommand{\ContracapaColecao}{%
+\thispagestyle{empty}%
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp,shift={(current page.north west)}]
+\CabecalhoCapa
+\node[anchor=north west,inner sep=0pt,text=ColecaoTitulo] at (83,132) {\LARGE\bfseries Sobre o autor};
+\node[anchor=north west,inner sep=0pt] at (83,169.7) {\large\AutorColecao};
+\node[anchor=north west,inner sep=0pt] at (83,190) {\small\AfiliacaoColecao};
+\node[anchor=north west,inner sep=0pt] at (83,204) {\small\EmailColecao};
+\node[anchor=north west,inner sep=0pt,text width=456.378bp,align=justify] at (69.45,231) {\hspace*{13.55bp}\BioColecao};
+\node[anchor=north west,inner sep=0pt,text=ColecaoTitulo] at (83,314) {\large\bfseries Identificação e redes científicas};
+\node[anchor=north west,inner sep=0pt] at (69.45,332) {\renewcommand{\arraystretch}{1.22}\begin{tabularx}{456.378bp}{@{}p{152bp}X@{}}
+\toprule
+\PerfilColecao{ORCID}{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}
+\PerfilColecao{Currículo Lattes}{https://lattes.cnpq.br/6730251976463283}{6730251976463283}
+\PerfilColecao{Google Scholar}{https://scholar.google.com/citations?user=HIZp0X8AAAAJ\&hl=en}{Perfil de publicações e citações}
+\PerfilColecao{ResearchGate}{https://www.researchgate.net/profile/Osvaldo-Santos-Pereira}{Osvaldo Santos-Pereira}
+\bottomrule
+\end{tabularx}};
+\node[anchor=north west,inner sep=0pt,text=ColecaoTitulo] at (83,416.8) {\large\bfseries Divulgação, educação e redes profissionais};
+\node[anchor=north west,inner sep=0pt] at (69.45,434.8) {\renewcommand{\arraystretch}{1.22}\begin{tabularx}{456.378bp}{@{}p{152bp}X@{}}
+\toprule
+\PerfilColecao{Página pessoal}{https://ozsp12.github.io/}{ozsp12.github.io}
+\PerfilColecao{YouTube (Educacional)}{https://www.youtube.com/@ozlsp12}{@ozlsp12}
+\PerfilColecao{YouTube (Research)}{https://www.youtube.com/@olsp1982}{@olsp1982}
+\PerfilColecao{LinkedIn}{https://www.linkedin.com/in/ozsp12}{/in/ozsp12}
+\PerfilColecao{GitHub}{https://github.com/ozsp12}{ozsp12}
+\PerfilColecao{Substack}{https://substack.com/@olsp1982}{@olsp1982}
+\PerfilColecao{Medium}{https://medium.com/@ozsp12}{@ozsp12}
+\PerfilColecao{X}{https://x.com/ozsp12}{@ozsp12}
+\PerfilColecao{TikTok}{https://www.tiktok.com/@ozsp12}{@ozsp12}
+\bottomrule
+\end{tabularx}};
+\draw[ColecaoAzul,line width=.65bp] (69.45,772.117) -- (525.827,772.117);
+\end{tikzpicture}\null\clearpage}
+\newcommand{\EstiloCorpoColecao}{%
+\pagestyle{fancy}\fancyhf{}%
+\fancyhead[L]{\small\TituloNota}%
+\fancyfoot[L]{\small\AutorColecao}\fancyfoot[R]{\thepage}%
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{.4pt}}
+\newcommand{\AberturaColecao}{\CapaColecao\ContracapaColecao\EstiloCorpoColecao}

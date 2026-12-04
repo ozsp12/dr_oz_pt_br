@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=2.45cm,headheight=15pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,calc}
+\usepackage{booktabs,caption,fancyhdr,xcolor,url,needspace,placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Somas em acordeão},pdfauthor={Osvaldo L. Santos-Pereira}}
+\captionsetup{font=small,labelfont=bf}
+\numberwithin{equation}{section}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{proposicao}[teorema]{Proposição}
+\theoremstyle{definition}
+\newtheorem{definicao}[teorema]{Definição}
+\renewcommand{\proofname}{Demonstração}
+\newcommand{\N}{\mathbb{N}_{>0}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\dotgrid}[2]{\foreach \i in {1,...,#1}{\foreach \j in {1,...,#2}{\fill[black!85] (\i,\j) circle[radius=2.5pt];}}}
+% Lines between adjacent diagonals, clipped to the point-array frame.
+\newcommand{\diaggrid}[2]{\begin{scope}\clip (0.65,0.65) rectangle ({#1+0.35},{#2+0.35});\pgfmathtruncatemacro{\lastdiag}{#1+#2-1}\foreach \s in {2,...,\lastdiag}{\draw[black!50,dashed,line width=.65pt] (-1,{\s+1.5}) -- ({\s+1.5},-1);}\end{scope}\dotgrid{#1}{#2}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Somas em acordeão}\fancyhead[R]{\small O. L. Santos-Pereira}\fancyfoot[C]{\thepage}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{primeira}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
+\setlength{\parindent}{1.25em}\setlength{\parskip}{.18em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}\setlength{\abovedisplayshortskip}{4pt plus 2pt}\setlength{\belowdisplayshortskip}{4pt plus 2pt}}
+\newcommand{\parteA}{\par\nobreak\smallskip\noindent\textit{Parte A (ensino médio).}\par\nobreak\smallskip\nobreak}
+\newcommand{\parteB}{\par\nobreak\smallskip\noindent\textit{Parte B (primeiro ano de graduação).}\par\nobreak\smallskip\nobreak}
+\newcommand{\qbinom}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{q}}
+\setcounter{tocdepth}{2}
+
+\usepackage{tabularx}
+\input{template_colecao}
+\input{dados_nota}
+\renewcommand{\bibsection}{\section*{\refname}\phantomsection\addcontentsline{toc}{section}{\refname}}
+
+\begin{document}
+\AberturaColecao
+\section*{Resumo}
+\phantomsection
+\addcontentsline{toc}{section}{Resumo}
+Estudamos uma identidade elementar na qual a soma dos inteiros positivos que crescem de um até um inteiro $n$ e depois decrescem simetricamente até um é igual ao quadrado de $n$. A identidade é examinada sob perspectivas complementares: contagem de pontos por linhas e diagonais, decomposição de um quadrado em números triangulares, manipulação de somas finitas e indução matemática. A partir da dupla contagem, deduzimos uma extensão retangular e interpretamos os termos da soma como coeficientes de um produto de polinômios. Por fim, mostramos como o mesmo resultado conduz à identidade clássica para a soma dos cubos. A exposição divide-se em dois níveis de leitura: ensino médio e primeiro ano de graduação. Incluímos um refinamento com parâmetro $q$ e exercícios acompanhados de indicações para a resolução.
+
+\noindent\textbf{Palavras-chave:} dupla contagem; números figurados; números triangulares; somas finitas; demonstrações sem palavras.
+\clearpage
+{\hypersetup{linkcolor=black}\tableofcontents}
+\clearpage
+\section{Introdução}
+\parteA
+Considere uma soma que começa no número $1$, cresce de uma unidade a cada parcela até atingir um valor máximo e, em seguida, decresce da mesma maneira até retornar ao número $1$. Os exemplos seguintes sugerem que o resultado é o quadrado do maior termo. Nesta nota, partimos de exemplos simples para compreender essa regularidade e demonstrá-la de diferentes maneiras, recorrendo inicialmente a uma figura e, depois, a argumentos algébricos e combinatórios.
+
+Denotemos por $S_n$ a soma cujo maior termo é $n$, sendo $n$ um inteiro positivo. Para $n=2$, somamos três parcelas; para $n=3$, cinco parcelas; e, para $n=4$, sete parcelas. Efetuando as adições, obtemos
+\begin{align}
+S_2&=1+2+1=4=2^2,\label{eq:ex2}\\
+S_3&=1+2+3+2+1=9=3^2,\label{eq:ex3}\\
+S_4&=1+2+3+4+3+2+1=16=4^2.\label{eq:ex4}
+\end{align}
+Nas igualdades \eqref{eq:ex2}--\eqref{eq:ex4}, os resultados são $4$, $9$ e $16$, isto é, os quadrados de $2$, $3$ e $4$. O caso $n=1$ é simplesmente $S_1=1$. A regularidade observada sugere a identidade
+\begin{equation}\label{eq:conjectura}
+1+2+\cdots+n+\cdots+2+1=n^2.
+\end{equation}
+As reticências em \eqref{eq:conjectura} representam a soma especificada na Definição~\ref{def:acordeao}, válida inclusive para $n=1$ e $n=2$. Os exemplos, por si sós, não constituem uma demonstração para todos os valores de $n$.
+
+A representação de inteiros positivos por coleções de pontos relaciona aritmética e geometria. Os números figurados, entre os quais se destacam os triangulares e os quadrados, permitem interpretar relações numéricas como decomposições de configurações geométricas discretas. Na \emph{Introdução à aritmética}, Nicômaco de Gerasa registra a decomposição de um número quadrado em dois números triangulares consecutivos \citep[Livro II, capítulo 12]{nicomachus1926}. Essa passagem documenta a antiguidade da relação aritmética estudada aqui; não estabelece, contudo, a autoria individual do diagrama moderno de diagonais.
+
+Em outubro de 1973, Martin Gardner discutiu o uso de diagramas na demonstração de identidades algébricas em sua coluna de matemática recreativa na \emph{Scientific American} \citep{gardner1973}. Posteriormente, Roger B. Nelsen reuniu numerosas demonstrações visuais em \emph{Proofs Without Words}, incluindo, na página 74, três configurações quadradas divididas por diagonais \citep{nelsen1993}. Na atribuição apresentada por Nelsen, a demonstração é associada aos antigos gregos, com remissão a Gardner. Alsina e Nelsen \citep{alsina2010} examinam a utilização de técnicas combinatórias nas demonstrações sem palavras; em particular, retomam a identidade nas páginas 125--126 como instrumento para demonstrar a fórmula da soma dos cubos.
+
+Empregaremos a expressão \emph{soma em acordeão} como denominação didática, em alusão ao crescimento e ao decrescimento simétricos dos termos.\footnote{A expressão francesa \emph{sommes accordéons} consta de uma lâmina didática de autoria não identificada que motivou esta nota. Não foi localizada como nomenclatura padronizada nas referências consultadas.}
+
+A Parte A (ensino médio) compreende a introdução, as preliminares, a Seção~\ref{sec:enunciado}, a Subseção~\ref{subsec:visualA} e a Seção~\ref{sec:algebra}. A Parte B (primeiro ano de graduação) compreende a Subseção~\ref{subsec:visualB} e as Seções~\ref{sec:ret} e \ref{sec:cubos}. A Seção~\ref{sec:exercicios} reúne exercícios dos dois níveis, e a Seção~\ref{sec:conclusao} indica extensões do problema.
+\Needspace{8\baselineskip}
+\section{Preliminares}\label{sec:prelim}
+\parteA
+Esta seção introduz os somatórios e as representações geométricas dos números triangulares e quadrados, necessárias às demonstrações da Parte A.
+
+\subsection{Números naturais e somatórios}
+Usaremos $\N=\{1,2,3,\ldots\}$ para representar os inteiros positivos. Quando incluirmos o zero, isso será indicado explicitamente. Uma soma finita de parcelas $a_1,a_2,\ldots,a_n$ pode ser escrita por meio da letra grega sigma maiúscula, $\Sigma$:
+\begin{equation}\label{eq:sigma}
+\sum_{k=1}^{n}a_k=a_1+a_2+\cdots+a_n.
+\end{equation}
+Na expressão \eqref{eq:sigma}, $k$ é o índice de soma, $1$ é o limite inferior e $n$ é o limite superior. Para calcular o somatório, substituímos o índice por cada inteiro entre os limites e adicionamos as parcelas correspondentes. Por exemplo,
+\begin{equation}\label{eq:sigmaex}
+\sum_{k=1}^{4}k=1+2+3+4=10.
+\end{equation}
+Em \eqref{eq:sigmaex}, a parcela é o próprio índice $k$. Uma soma sem parcelas, como $\sum_{k=1}^{0}k$, vale zero por convenção. Essa convenção será útil no caso inicial da identidade estudada.
+
+\subsection{Números triangulares}
+Um número triangular é a quantidade de pontos que pode ser organizada em linhas de comprimentos sucessivos $1,2,\ldots,n$, formando um triângulo. Denotamos por $T_n$ o $n$-ésimo número triangular e definimos $T_0=0$. Para $n\geq1$,
+\begin{equation}\label{eq:tdef}
+T_n=\sum_{k=1}^{n}k=1+2+\cdots+n.
+\end{equation}
+Da definição \eqref{eq:tdef}, os primeiros valores são
+\begin{equation}\label{eq:triex}
+T_1=1,\quad T_2=3,\quad T_3=6,\quad T_4=10,\quad T_5=15.
+\end{equation}
+A primeira linha contém um ponto; a segunda contém dois; e assim sucessivamente. A fórmula geral para $T_n$ será deduzida na Seção~\ref{sec:algebra}, de modo que não precisamos pressupô-la aqui.
+
+\subsection{Números quadrados}
+Um número quadrado é o total de pontos de uma malha quadrada com o mesmo número de linhas e colunas. Se cada linha contém $n$ pontos e há $n$ linhas, o $n$-ésimo número quadrado é
+\begin{equation}\label{eq:square}
+n\cdot n=n^2.
+\end{equation}
+Da equação \eqref{eq:square}, segue a sequência $1,4,9,16,25,\ldots$. A Figura~\ref{fig:prelim} compara as duas famílias para $n=1,2,3,4$. As figuras triangulares crescem por acréscimo de uma linha; as quadradas crescem por acréscimo de uma linha e uma coluna. Essas representações permitem interpretar geometricamente relações entre números.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.38cm,y=.38cm]
+\foreach \n in {1,...,4}{
+  \begin{scope}[xshift={3.1cm*(\n-1)}]
+  \foreach \i in {1,...,\n}{\foreach \j in {1,...,\i}{\fill[black!85] (\j,-\i) circle[radius=2pt];}}
+  \pgfmathtruncatemacro{\t}{\n*(\n+1)/2}
+  \node[font=\small] at (2.5,-5.1) {$T_{\n}=\t$};
+  \begin{scope}[yshift=-2.55cm]
+  \foreach \i in {1,...,\n}{\foreach \j in {1,...,\n}{\fill[black!85] (\j,-\i) circle[radius=2pt];}}
+  \pgfmathtruncatemacro{\q}{\n*\n}
+  \node[font=\small] at (2.5,-5.1) {$\n^2=\q$};
+  \end{scope}
+  \end{scope}}
+\node[anchor=east,font=\small] at (0,-2.5) {Triangulares};
+\node[anchor=east,font=\small] at (0,-9.2) {Quadrados};
+\end{tikzpicture}
+\caption{Os quatro primeiros números triangulares (linha superior) e quadrados (linha inferior), representados por coleções de pontos. Cada configuração pode ser conferida por contagem direta.}\label{fig:prelim}
+\end{figure}
+
+A representação dos números naturais por arranjos de pontos está associada à tradição pitagórica. Os números triangulares e quadrados são exemplos de números figurados; existem também números pentagonais e outros números poligonais \citep[Livro II]{nicomachus1926}.
+
+\Needspace{8\baselineskip}
+\section{Enunciado e regularidade numérica}\label{sec:enunciado}
+\parteA
+Nesta seção, formalizamos a regularidade observada na introdução. Definimos a soma em acordeão por meio de dois somatórios finitos e enunciamos a identidade que será demonstrada nas seções seguintes.
+\begin{definicao}\label{def:acordeao} Para $n\in\N$, definimos a soma em acordeão de ordem $n$ por
+\begin{equation}\label{eq:def}
+S_n=\sum_{k=1}^{n}k+\sum_{k=1}^{n-1}k.
+\end{equation}
+A segunda soma é vazia quando $n=1$ e, por convenção, vale zero.
+\end{definicao}
+A definição \eqref{eq:def} descreve uma sequência de $2n-1$ parcelas, na qual o termo máximo $n$ ocorre uma única vez e cada inteiro de $1$ a $n-1$ ocorre duas vezes. O caso inicial é $S_1=1$. Os exemplos \eqref{eq:ex2}--\eqref{eq:ex4}, apresentados na introdução, motivam a formulação do seguinte resultado.
+\begin{teorema}[Identidade fundamental]\label{th:principal}
+Para todo $n\in\N$, vale
+\begin{equation}\label{eq:principal}
+S_n=n^2.
+\end{equation}
+\end{teorema}
+\section{Demonstração geométrica por dupla contagem}\label{sec:visual}
+Apresentamos uma interpretação visual da identidade e a formalizamos por meio de pares ordenados. Primeiro examinamos o caso de dezesseis pontos; depois descrevemos as diagonais mediante pares ordenados, justificando rigorosamente a contagem para qualquer inteiro positivo.
+\subsection{Uma demonstração sem palavras}\label{subsec:visualA}
+\parteA
+Considere os dezesseis pontos dispostos na malha quadrada da Figura~\ref{fig:dupla}. Na primeira configuração, contamos quatro pontos em cada uma das quatro linhas. Na segunda, a mesma coleção é particionada em sete faixas diagonais disjuntas. Os números de pontos em cada faixa são, sucessivamente, $1,2,3,4,3,2,1$. Nenhum ponto é deslocado, omitido ou contado duas vezes. Logo, as duas contagens têm necessariamente o mesmo valor, estabelecendo \eqref{eq:ex4}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=.78]
+\dotgrid{4}{4}
+\node[font=\small] at (2.5,4.75) {(a) Por linhas};
+\node at (2.5,.18) {$4\times4=4^2$};
+\node at (5.5,2.5) {$=$};
+\begin{scope}[xshift=6cm]
+\diaggrid{4}{4}
+\node[font=\small] at (2.5,4.75) {(b) Por diagonais};
+\node at (2.5,.18) {$1+2+3+4+3+2+1$};
+\end{scope}
+\end{tikzpicture}
+\caption{Duas contagens de uma mesma coleção de dezesseis pontos. Em (a), quatro linhas de quatro pontos; em (b), sete faixas diagonais. Construção baseada no diagrama apresentado por \citet[página 74]{nelsen1993}.}\label{fig:dupla}
+\end{figure}
+\FloatBarrier
+\Needspace{7\baselineskip}
+\subsection{Formalização da demonstração}\label{subsec:visualB}
+\parteB
+Adotamos a convenção cartesiana nas malhas de pontos: $i$ é a coordenada horizontal, $j$ a vertical, e a origem está no canto inferior esquerdo, com os eixos orientados para a direita e para cima. Para conjuntos $A$ e $B$, o produto cartesiano $A\times B$ é o conjunto dos pares ordenados $(a,b)$ com $a\in A$ e $b\in B$. A cardinalidade $\card{A}$ de um conjunto finito $A$ é seu número de elementos. Escrevemos $[n]=\{1,\ldots,n\}$ para $n\in\N$.
+
+Para demonstrar o Teorema~\ref{th:principal}, identificamos cada ponto da malha por um par ordenado de inteiros. O conjunto de pontos é
+\begin{equation}\label{eq:malha}
+[n]\times[n]=\{(i,j)\in\N^2:1\leq i\leq n,\;1\leq j\leq n\}.
+\end{equation}
+O produto cartesiano em \eqref{eq:malha} tem cardinalidade
+\begin{equation}\label{eq:card} \card{[n]\times[n]}=n\cdot n=n^2.\end{equation}
+Para cada inteiro $s$ entre $2$ e $2n$, definimos a diagonal
+\begin{equation}\label{eq:diagonal}
+D_s=\{(i,j)\in [n]\times[n]:i+j=s\}.
+\end{equation}
+Da condição $j=s-i$ e das restrições em \eqref{eq:malha}, obtemos
+\begin{equation}\label{eq:limites}
+\max(1,s-n)\leq i\leq\min(n,s-1).
+\end{equation}
+Contando os inteiros no intervalo \eqref{eq:limites}, segue que
+\begin{equation}\label{eq:mult}
+\begin{aligned}
+\card{D_s}&=\begin{cases}s-1,&2\leq s\leq n+1,\\2n+1-s,&n+2\leq s\leq 2n\end{cases}\\
+&=n-\lvert s-(n+1)\rvert,\qquad 2\leq s\leq 2n.
+\end{aligned}
+\end{equation}
+Cada par $(i,j)$ determina um único valor $s=i+j$ entre $2$ e $2n$. Assim, as diagonais de \eqref{eq:diagonal} são duas a duas disjuntas e sua união é toda a malha. Pela regra da soma para partições finitas, combinando \eqref{eq:card} e \eqref{eq:mult},
+\begin{align}
+ n^2=\card{[n]\times[n]}&=\sum_{s=2}^{2n}\card{D_s}\label{eq:particao}\\
+ &=\sum_{k=1}^{n}k+\sum_{k=1}^{n-1}k=S_n.\label{eq:dupla}
+\end{align}
+A igualdade \eqref{eq:dupla} demonstra \eqref{eq:principal}. Essa é uma aplicação do princípio da dupla contagem, também chamado princípio de Fubini no contexto combinatório por Alsina e Nelsen \citep[páginas 119--120]{alsina2010}.
+\Needspace{8\baselineskip}
+\section{Números triangulares e demonstrações algébricas}\label{sec:algebra}
+\parteA
+Nesta seção, relacionamos a soma em acordeão à soma de dois números triangulares consecutivos e deduzimos uma fórmula fechada para esses números. Em seguida, obtemos uma demonstração independente por indução matemática e identificamos a conexão com a soma dos primeiros números ímpares.
+\subsection{Decomposição de um número quadrado}
+Da Definição~\ref{def:acordeao} e de \eqref{eq:tdef}, com $T_0=0$, segue diretamente que
+\begin{equation}\label{eq:tn} S_n=T_n+T_{n-1}.\end{equation}
+A Figura~\ref{fig:tri} mostra como os dois números triangulares consecutivos preenchem um quadrado de lado cinco: a primeira região contém cinco linhas de comprimentos $1$ a $5$, enquanto a segunda contém quatro linhas de comprimentos $1$ a $4$. Na convenção cartesiana, os pontos com $i+j\leq n+1$ constituem a primeira região; os restantes constituem a segunda. As duas cardinalidades são $T_n$ e $T_{n-1}$, respectivamente. A figura estabelece a relação geométrica entre a soma triangular e o número quadrado.
+Escrevendo a soma \eqref{eq:tdef} em ordem direta e inversa e somando membro a membro, cada um dos $n$ pares tem valor $n+1$. Logo,
+\begin{align}
+2T_n&=\sum_{k=1}^{n}[k+(n+1-k)]\label{eq:pareia}\\
+&=n(n+1),\label{eq:2t}\\
+T_n&=\frac{n(n+1)}{2}.\label{eq:t}
+\end{align}
+Substituindo \eqref{eq:t} em \eqref{eq:tn}, resulta a demonstração algébrica
+\begin{align}
+S_n&=\frac{n(n+1)}{2}+\frac{n(n-1)}{2}\label{eq:subst}\\
+&=\frac{2n^2}{2}=n^2.\label{eq:alg}
+\end{align}
+A fórmula \eqref{eq:alg} recupera a decomposição geométrica anterior sem recorrer à figura.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=.63]
+\foreach \i in {1,...,5}{\foreach \j in {1,...,5}{\ifnum\numexpr\i+\j\relax<7\fill[black!82] (\i,\j) circle[radius=3pt];\else\draw[black!65,fill=white,line width=.7pt] (\i,\j) circle[radius=3pt];\fi}}
+\draw[dashed,black!60] (.65,5.85)--(5.85,.65);
+\node[anchor=west] at (6,4.1) {$T_4=10$ (pontos vazios)};
+\node[anchor=west] at (6,2.0) {$T_5=15$ (pontos cheios)};
+\node[anchor=west] at (6,.8) {$T_5+T_4=25=5^2$};
+\end{tikzpicture}
+\caption{Partição de uma malha $5\times5$ em dois números triangulares consecutivos. A linha tracejada separa as regiões sem atravessar nenhum ponto. Construção baseada na identidade registrada por Nicômaco \citep[Livro II, capítulo 12]{nicomachus1926}.}\label{fig:tri}
+\end{figure}
+\subsection{Indução e a soma dos números ímpares}
+Uma demonstração independente da identidade \eqref{eq:principal} é obtida pela diferença entre duas somas em acordeão consecutivas. De \eqref{eq:def}, segue que
+\begin{equation}\label{eq:rec}
+S_{n+1}-S_n=(n+1)+n=2n+1.
+\end{equation}
+Como $S_1=1$, suponhamos que $S_n=n^2$ para algum $n\geq1$. Então, por \eqref{eq:rec},
+\begin{equation}\label{eq:ind}
+S_{n+1}=n^2+2n+1=(n+1)^2.
+\end{equation}
+O princípio da indução matemática estabelece o Teorema~\ref{th:principal} para todos os inteiros positivos. Além disso, cada diferença $k^2-(k-1)^2$ é igual a $2k-1$. Somando essas diferenças, os termos intermediários se cancelam, e obtemos
+\begin{equation}\label{eq:telescopica}
+\sum_{k=1}^{n}(2k-1)=\sum_{k=1}^{n}\bigl[k^2-(k-1)^2\bigr]=n^2.
+\end{equation}
+Definindo $S_0=0$, as diferenças em \eqref{eq:rec} e a igualdade \eqref{eq:telescopica} fornecem
+\begin{equation}\label{eq:impares}
+S_n=\sum_{k=1}^{n}(S_k-S_{k-1})=\sum_{k=1}^{n}(2k-1)=n^2.
+\end{equation}
+A Figura~\ref{fig:gnomon} representa geometricamente a diferença de quadrados de \eqref{eq:telescopica}: o acréscimo de uma linha e uma coluna a um quadrado de $n$ pontos por lado adiciona exatamente $2n+1$ pontos. A identidade \eqref{eq:impares} é, portanto, outra forma de decompor o mesmo número quadrado.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=.64]
+\begin{scope}[shift={(0,1)}]\dotgrid{4}{4}\end{scope}
+\foreach \i in {1,...,5}{\draw[fill=white,thick] (\i,1) circle[radius=3pt];}
+\foreach \j in {2,...,5}{\draw[fill=white,thick] (5,\j) circle[radius=3pt];}
+\draw[black!50,dashed] (.55,1.55) rectangle (4.45,5.45);
+\node[anchor=west] at (5.8,3.8) {Quadrado inicial: $4^2$};
+\node[anchor=west] at (5.8,2.7) {Acréscimo: $2\cdot4+1$};
+\node[anchor=west] at (5.8,1.6) {$4^2+9=5^2$};
+\end{tikzpicture}
+\caption{Crescimento de um quadrado de lado quatro para um de lado cinco. Os nove pontos vazios constituem o acréscimo em forma de L, tradicionalmente denominado gnômon.}\label{fig:gnomon}
+\end{figure}
+\Needspace{8\baselineskip}
+\section{Generalizações}\label{sec:ret}
+\parteB
+A identidade fundamental admite extensões que conservam a mesma ideia de contagem. Investigamos inicialmente malhas retangulares, nas quais a sequência de cardinalidades pode apresentar um patamar, e depois interpretamos essas cardinalidades como coeficientes de produtos de polinômios. Ao final, atribuímos pesos aos pontos para obter uma identidade com parâmetro $q$.
+\subsection{Malhas retangulares}\label{subsec:ret}
+A simetria da soma em acordeão é consequência da igualdade entre as dimensões da malha. Se o número de colunas for maior do que o de linhas, aparece um patamar no centro da sequência de cardinalidades diagonais.
+\begin{proposicao}\label{prop:ret}
+Dados $a,b\in\N$, com $a\leq b$, vale
+\begin{equation}\label{eq:ret}
+2\sum_{k=1}^{a-1}k+(b-a+1)a=ab.
+\end{equation}
+\end{proposicao}
+\begin{proof}
+Considere uma malha de $a$ linhas e $b$ colunas, com $1\leq i\leq b$ e $1\leq j\leq a$. Para $D_s=\{(i,j)\in[b]\times[a]:i+j=s\}$, temos, pelo mesmo argumento de \eqref{eq:limites},
+\begin{equation}\label{eq:limitesret}
+\max(1,s-a)\leq i\leq\min(b,s-1).
+\end{equation}
+A diferença entre os extremos, acrescida de uma unidade, fornece
+\begin{equation}\label{eq:cardret}
+\card{D_s}=\min(s-1,a,a+b+1-s),\quad 2\leq s\leq a+b.
+\end{equation}
+Como $a\leq b$, o primeiro termo é o mínimo quando $2\leq s\leq a$, o segundo quando $a+1\leq s\leq b+1$, e o terceiro quando $b+2\leq s\leq a+b$. As cardinalidades crescem de $1$ até $a-1$, permanecem iguais a $a$ durante $b-a+1$ diagonais e decrescem de $a-1$ até $1$. Cada par pertence a uma única diagonal, e a regra da soma para partições finitas dá \eqref{eq:ret}. Equivalentemente, aplicando \eqref{eq:t} à soma triangular, temos
+\begin{equation}\label{eq:retalg}
+ a(a-1)+a(b-a+1)=ab.
+\end{equation}
+\end{proof}
+A Figura~\ref{fig:ret} exemplifica a Proposição~\ref{prop:ret} para $a=3$ e $b=5$. Quando $a=b=n$, o patamar contém uma única diagonal, e \eqref{eq:ret} reduz-se a \eqref{eq:principal}.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=.7]
+\diaggrid{5}{3}
+\node at (3,.1) {$1+2+3+3+3+2+1=15$};
+\node[anchor=west] at (6.1,2.4) {$a=3,\;b=5$};
+\node[anchor=west] at (6.1,1.5) {$ab=15$};
+\end{tikzpicture}
+\caption{Malha retangular de três linhas e cinco colunas. Há três diagonais com três pontos, de acordo com $b-a+1=3$.}\label{fig:ret}
+\end{figure}
+\subsection{Interpretação por produtos de polinômios}
+Definimos o polinômio finito $P_n$ por
+\begin{equation}\label{eq:pol}P_n(x)=\sum_{j=0}^{n-1}x^j=\frac{1-x^n}{1-x}\quad(x\ne1).\end{equation}
+Pela propriedade distributiva, seu quadrado é
+\begin{equation}\label{eq:prod}P_n(x)^2=\sum_{i=0}^{n-1}\sum_{j=0}^{n-1}x^{i+j}.
+\end{equation}
+O coeficiente de $x^r$ em \eqref{eq:prod} é o número de pares de índices que satisfazem $i+j=r$. Trata-se da contagem diagonal de \eqref{eq:mult}, com a reindexação $r=s-2$ (cada coordenada é reduzida de uma unidade). Logo, $\card{D_{r+2}}=n-\lvert r-(n-1)\rvert$, e
+\begin{equation}\label{eq:coef}P_n(x)^2=\sum_{r=0}^{2n-2}(n-|r-(n-1)|)x^r.\end{equation}
+Podemos obter os mesmos coeficientes sem recorrer à contagem geométrica. No anel de séries formais, vale $(1-x)^{-2}=\sum_{r\geq0}(r+1)x^r$. Expandindo $(1-x^n)^2(1-x)^{-2}$, e escrevendo $(y)_+=\max(y,0)$, obtemos, para $0\leq r\leq2n-2$,
+\begin{equation}\label{eq:coefanalitico}
+[x^r]P_n(x)^2=(r+1)-2(r-n+1)_+.
+\end{equation}
+Aqui, $[x^r]F(x)$ denota o coeficiente de $x^r$ na série $F(x)$. Para $r<n$, a expressão é $r+1$; para $r\geq n$, é $2n-1-r$. Ambos os casos coincidem com $n-\lvert r-(n-1)\rvert$. Como $P_n(1)=n$ pela definição \eqref{eq:pol}, a avaliação em $x=1$ fornece uma demonstração independente por função geradora:
+\begin{equation}\label{eq:eval}P_n(1)^2=\sum_{r=0}^{2n-2}(n-|r-(n-1)|)=n^2.\end{equation}
+Para sequências $a=(a_i)_{i\in\mathbb Z}$ e $b=(b_i)_{i\in\mathbb Z}$ de suporte finito, a convolução discreta é definida por
+\begin{equation}\label{eq:conv}
+(a*b)_r=\sum_{i\in\mathbb Z}a_i b_{r-i}.
+\end{equation}
+A sequência em acordeão é a convolução de duas sequências iguais a $1$ nos índices $0,\ldots,n-1$ e a $0$ nos demais índices. O mesmo argumento aplicado ao produto $P_a(x)P_b(x)$ conduz à sequência trapezoidal da Proposição~\ref{prop:ret}.
+\subsection{Refinamento com parâmetro \texorpdfstring{$q$}{q}}\label{subsec:q}
+Atribuamos ao ponto $(i,j)\in\{0,\ldots,n-1\}^2$ o peso $q^{i+j}$, com $q$ uma indeterminada. O inteiro com parâmetro $q$ é
+\begin{equation}\label{eq:qinteiro}
+[n]_q=1+q+\cdots+q^{n-1}.
+\end{equation}
+A soma dos pesos é $[n]_q^2$. Para $m\geq2$, o coeficiente binomial gaussiano é o polinômio
+\begin{equation}\label{eq:qbinom}
+\qbinom{m}{2}=\frac{(1-q^m)(1-q^{m-1})}{(1-q)(1-q^2)},
+\end{equation}
+com $\qbinom{1}{2}=0$ e avaliação em $q=1$ por continuidade. Esse polinômio é a função geradora das partições com até duas partes, cada uma de tamanho no máximo $m-2$, ponderadas pela soma das partes. De fato, para $M=m-2\geq0$, a soma $\sum_{u=0}^{M}q^u\sum_{v=0}^{u}q^v$ se reduz à expressão \eqref{eq:qbinom} por duas somas geométricas.
+
+\begin{proposicao}\label{prop:q}
+Para todo $n\in\N$, vale
+\begin{equation}\label{eq:qident}
+[n]_q^2=\qbinom{n+1}{2}+q\qbinom{n}{2}.
+\end{equation}
+\end{proposicao}
+\begin{proof}
+Separemos os pares em duas classes: $i\geq j$ e $i<j$. Na primeira, os pares $(\lambda_1,\lambda_2)=(i,j)$ satisfazem $n-1\geq\lambda_1\geq\lambda_2\geq0$ e correspondem a partições em um retângulo $2\times(n-1)$. Sua função geradora é $\qbinom{n+1}{2}$. Para $n\geq2$, na segunda classe, troquemos a ordem das coordenadas, de modo que $\lambda_1>\lambda_2$. A aplicação $(\lambda_1,\lambda_2)\mapsto(\lambda_1-1,\lambda_2)$ é uma bijeção com as partições em um retângulo $2\times(n-2)$; a diminuição do peso em uma unidade do expoente produz o fator $q$. Para $n=1$, a segunda classe é vazia e a primeira contém somente $(0,0)$. Somando os pesos das duas classes, obtemos \eqref{eq:qident}.
+\end{proof}
+A decomposição \eqref{eq:qident} corta a malha pela diagonal principal: os pares com $i\geq j$, que incluem a diagonal, somam $T_n$ pontos; os pares com $i<j$ somam $T_{n-1}$. É a partição da Figura~\ref{fig:tri} girada de um quarto de volta, mostrada na Figura~\ref{fig:triq}. Na Figura~\ref{fig:tri} o corte acompanha uma faixa $i+j$ constante; aqui ele segue a direção perpendicular, de modo que cada faixa $i+j=s$ com pelo menos dois pontos atravessa as duas regiões e a soma dos pesos $q^{i+j}$ em cada região registra as respectivas multiplicidades. No limite $q\to1$, \eqref{eq:qident} recupera $n^2=T_n+T_{n-1}$, a identidade \eqref{eq:tn} juntamente com \eqref{eq:principal}. Para extensões com parâmetro $q$ da soma de cubos, consultem-se Garrett e Hummel, Warnaar e Schlosser \citep{garrett2004,warnaar2004,schlosser2004}.
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=.63]
+\foreach \i in {1,...,5}{\foreach \j in {1,...,5}{\ifnum\i<\j\draw[black!65,fill=white,line width=.7pt] (\i,\j) circle[radius=3pt];\else\fill[black!82] (\i,\j) circle[radius=3pt];\fi}}
+\draw[dashed,black!60] (.65,1.15)--(5.35,5.85);
+\node[anchor=west] at (6,4.1) {$T_5=15$ (pontos cheios, $i\geq j$)};
+\node[anchor=west] at (6,2.0) {$T_4=10$ (pontos vazios, $i<j$)};
+\node[anchor=west] at (6,.8) {$T_5+T_4=25=5^2$};
+\end{tikzpicture}
+\caption{Partição de uma malha $5\times5$ pela diagonal principal. Os pontos com $i\geq j$ somam $T_5$ e os pontos com $i<j$ somam $T_4$. Cada faixa $i+j=s$ com pelo menos dois pontos atravessa as duas regiões; é esta partição que o peso $q^{i+j}$ refina na Proposição~\ref{prop:q}.}\label{fig:triq}
+\end{figure}
+\FloatBarrier
+\Needspace{8\baselineskip}
+\section{Uma aplicação: a soma dos cubos}\label{sec:cubos}
+\parteB
+A identidade fundamental também se relaciona com uma conhecida fórmula para a soma dos primeiros cubos. A abordagem a seguir formaliza o argumento da segunda demonstração do Teorema 9 de Alsina e Nelsen \citep[páginas 125--126]{alsina2010}.
+\begin{teorema}\label{th:cubos}
+Para todo $n\in\N$, vale
+\begin{equation}\label{eq:cubos}
+\sum_{k=1}^{n}k^3=\left(\sum_{k=1}^{n}k\right)^2=\frac{n^2(n+1)^2}{4}.
+\end{equation}
+\end{teorema}
+\begin{proof}
+Nesta seção adotamos a convenção matricial: $i$ indica a linha, contada de cima para baixo, e $j$ indica a coluna, contada da esquerda para a direita. Considere uma tabela quadrada em que a entrada da linha $i$ e da coluna $j$ é $ij$. Somando todas as entradas por linhas, obtemos
+\begin{equation}\label{eq:prodmat}\sum_{i=1}^{n}\sum_{j=1}^{n}ij=\left(\sum_{i=1}^{n}i\right)\left(\sum_{j=1}^{n}j\right)=T_n^2.\end{equation}
+Em vez de linhas, agrupemos os elementos em regiões em forma de L, indexadas pelo valor $k=\max(i,j)$. Essas regiões são os gnômons da Figura~\ref{fig:gnomon}, agora com peso $ij$ em cada célula da tabela de multiplicação. Cada região reúne os elementos da última linha e da última coluna de uma submatriz quadrada de ordem $k$, sem repetir o canto comum. Sua soma é
+\begin{align}
+L_k&=\sum_{i=1}^{k}ik+\sum_{j=1}^{k-1}kj\label{eq:lk}\\
+&=k\left(\sum_{i=1}^{k}i+\sum_{j=1}^{k-1}j\right)=k S_k=k^3,\label{eq:lk3}
+\end{align}
+na última igualdade usamos \eqref{eq:principal}. Como as regiões em L particionam a tabela, somar \eqref{eq:lk3} e comparar com \eqref{eq:prodmat} demonstra \eqref{eq:cubos}, aplicando também \eqref{eq:t}.
+\end{proof}
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=.83]
+\foreach \i in {1,...,4}{\foreach \j in {1,...,4}{\pgfmathtruncatemacro{\k}{max(\i,\j)}\pgfmathtruncatemacro{\v}{\i*\j}\pgfmathtruncatemacro{\gray}{15+15*mod(\k,2)}\fill[black!\gray] (\j-1,4-\i) rectangle (\j,5-\i);\draw[black!45] (\j-1,4-\i) rectangle (\j,5-\i);\node at (\j-.5,4.5-\i) {$\v$};}}
+\foreach \k in {1,...,4}{\draw[thick] (0,4-\k)--(\k,4-\k)--(\k,4);}
+\node[anchor=west] at (4.7,3.5) {$L_1=1^3$};
+\node[anchor=west] at (4.7,2.5) {$L_2=2^3$};
+\node[anchor=west] at (4.7,1.5) {$L_3=3^3$};
+\node[anchor=west] at (4.7,.5) {$L_4=4^3$};
+\end{tikzpicture}
+\caption{Tabela de produtos para $n=4$, particionada em quatro regiões em L. A região de índice $k$ possui soma $k^3$. Redesenho da ideia combinatória da Figura 13 de Alsina e Nelsen \citep{alsina2010}.}\label{fig:cubos}
+\end{figure}
+A Figura~\ref{fig:cubos} explicita como a soma em acordeão surge dentro de uma tabela de multiplicação: para cada camada, o fator $k$ multiplica uma sequência de coeficientes crescente e decrescente. Nicômaco também registra a representação dos cubos por blocos de números ímpares consecutivos, $1$, $3+5$, $7+9+11$, e assim sucessivamente, na \emph{Introdução à aritmética} \citep[Livro II, capítulo 20]{nicomachus1926}.
+
+A partição em diagonais conduz à convolução e aos produtos de polinômios; a partição em triângulos pela diagonal principal admite o refinamento com parâmetro $q$ da Subseção~\ref{subsec:q}; a decomposição em gnômons conduz à soma dos cubos.
+\Needspace{8\baselineskip}
+\section{Exercícios}\label{sec:exercicios}
+Nas somas simétricas abaixo, o termo central ocorre uma única vez, inclusive para $n=1$. Os exercícios (a)--(c) destinam-se à Parte A; os exercícios (d)--(g), à Parte B. Em cada caso, uma indicação orienta a resolução sem fornecer a demonstração completa.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item Demonstre que, para $n\geq1$,
+\begin{equation}\label{eq:exa}
+1+3+\cdots+(2n-1)+\cdots+3+1=n^2+(n-1)^2.
+\end{equation}
+\textit{Indicação:} represente os números quadrados centrados por linhas de pontos com comprimentos ímpares, formando um losango. Separe os pontos segundo a paridade da soma de suas coordenadas.
+\item Demonstre a identidade
+\begin{equation}\label{eq:exb}
+T_1+\cdots+T_n+\cdots+T_1=1^2+2^2+\cdots+n^2.
+\end{equation}
+\textit{Indicação:} use $T_0=0$ e agrupe as parcelas na forma $T_k+T_{k-1}=k^2$.
+\item Mostre que os números octaédricos satisfazem
+\begin{equation}\label{eq:exc}
+1+4+\cdots+n^2+\cdots+4+1=\frac{n(2n^2+1)}{3}.
+\end{equation}
+\textit{Indicação:} interprete as parcelas como camadas quadradas de um octaedro constituído por duas pirâmides quadradas com base comum. Para a contagem algébrica, use a soma dos primeiros quadrados.
+\item Seja $(a_k)_{k\geq0}$ uma sequência com $a_0=0$ e função geradora $A(x)=\sum_{k\geq0}a_kx^k$. Defina $b_0=0$ e $b_n=a_n+2\sum_{k=1}^{n-1}a_k$ para $n\geq1$. Mostre que
+\begin{equation}\label{eq:exd}
+\sum_{n\geq0}b_nx^n=\frac{1+x}{1-x}A(x).
+\end{equation}
+Recupere os itens (a)--(c) e o Teorema~\ref{th:principal}. \textit{Indicação:} utilize a série geométrica e as funções geradoras dos ímpares, triangulares, quadrados e inteiros positivos, com termo de índice zero igual a zero.
+\item Sejam $X$ e $Y$ resultados independentes de dois dados honestos de $n$ faces numeradas de $1$ a $n$. Mostre que $\mathbb P(X+Y=s)=\card{D_s}/n^2$. Calcule a variância da soma por independência e diretamente pela distribuição das diagonais. Deduza uma relação entre $\sum_{t=1}^{n-1}t^2$ e $\sum_{t=1}^{n-1}t^3$.
+
+\textit{Indicação:} a média é $n+1$. Agrupe os valores de $s$ equidistantes de $n+1$ e use \eqref{eq:mult}. A variância de cada dado pode ser calculada pela soma de quadrados.
+\item Mostre que
+\begin{equation}\label{eq:exf}
+\sum_{s=2}^{2n}\card{D_s}^2=\frac{n(2n^2+1)}{3}=[x^{2n-2}]P_n(x)^4.
+\end{equation}
+\textit{Indicação:} aplique o item (c) às cardinalidades das diagonais e use a simetria dos coeficientes de $P_n(x)^2$ na convolução.
+\item Em uma malha tridimensional de dimensões $a\times b\times c$, conte os pontos nos planos $i+j+k=s$ e verifique que a soma das cardinalidades é $abc$.
+
+\textit{Indicação:} fixe $k$ e aplique a contagem retangular da Subseção~\ref{subsec:ret} aos índices restantes; alternativamente, examine os coeficientes de $x^3P_a(x)P_b(x)P_c(x)$ para coordenadas iniciadas em $1$.
+\end{enumerate}
+\Needspace{8\baselineskip}
+\section{Perspectivas}\label{sec:conclusao}
+Os exercícios propõem extensões a outras sequências e a malhas tridimensionais. O refinamento com parâmetro $q$ permite investigar partições ponderadas. Em dimensão $d$, os coeficientes de $P_n(x)^d=(1+x+\cdots+x^{n-1})^d$, divididos por $n^d$, fornecem a distribuição da soma de $d$ dados honestos independentes com faces de $0$ a $n-1$ (ou, mediante translação, de $1$ a $n$). Pela simetria dos coeficientes, a soma de seus quadrados é o coeficiente central de $P_n(x)^{2d}$; para as probabilidades, a mesma igualdade é normalizada por $n^{2d}$.
+\Needspace{20\baselineskip}
+\bibliographystyle{unsrtnat-pt}
+\bibliography{referencias}
+\end{document}
