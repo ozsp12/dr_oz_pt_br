@@ -1,0 +1,2443 @@
+% Compile com latexmk -pdf ou tectonic. Os retratos estão no diretório figuras/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[utf8]{inputenc}\fi
+\usepackage[brazil]{babel}
+% Caso a distribuição só ofereça a opção brazilian, use [brazilian].
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=26mm,
+  headheight=15pt,headsep=6mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,tikz,float}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18,every axis/.append style={/pgf/number format/use comma}}
+\usepgfplotslibrary{groupplots}
+\usepackage{booktabs,tabularx,fancyhdr,multicol,etoolbox}
+\usepackage[font=small,labelfont=bf,skip=7pt]{caption}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\newcommand{\VersaoNota}{V03}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Simetrias de Lie e equações diferenciais},
+  pdfauthor={Osvaldo L. Santos-Pereira},
+  pdfsubject={Nota de aula para ensino médio e divulgação científica},
+  pdfkeywords={\VersaoNota}}
+\makeatletter
+\newcommand{\TabularSumario}{%
+  \begingroup
+    \hypersetup{linkcolor=black}%
+    \renewcommand{\l@section}{\@dottedtocline{1}{0em}{2.25em}}%
+    \tableofcontents
+  \endgroup}
+\makeatother
+\numberwithin{equation}{section}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\definecolor{DouradoNota}{HTML}{9B5C26}
+
+% Identidade editorial reutilizável --- Notas de aula em matemática e física.
+% Requer TikZ, xcolor, hyperref, fancyhdr, booktabs e tabularx.
+\definecolor{ColecaoAzul}{HTML}{335B78}
+\definecolor{ColecaoTitulo}{HTML}{182B3A}
+\definecolor{ColecaoCinza}{HTML}{627480}
+\definecolor{ColecaoClaro}{HTML}{E4EDF3}
+\newcommand{\NomeColecao}{Notas de aula em matemática e física}
+\newcommand{\AutorColecao}{Osvaldo L. Santos-Pereira}
+\newcommand{\AfiliacaoColecao}{Instituto de Física, Universidade Federal do Rio de Janeiro}
+\newcommand{\EmailColecao}{\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}}
+\newcommand{\OrcidColecao}{\href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}
+\newcommand{\BioColecao}{Doutor em Física pela Universidade Federal do Rio de Janeiro (UFRJ), realiza pós-doutorado em Física na mesma instituição. Desenvolve pesquisas em relatividade geral, equações diferenciais, álgebra e econofísica. Atua em ciência de dados, inteligência artificial e educação científica. No canal educacional, apresenta em português aulas de física e matemática e discute estratégias de resolução de problemas.}
+\newcommand{\PerfilColecao}[3]{#1 & \href{#2}{#3}\\}
+% Posicionamento em pontos PDF (bp): mesmos filetes e margens do exemplar de referência.
+\newcommand{\CabecalhoCapa}{%
+  \node[anchor=north west,inner sep=0pt,text=ColecaoAzul] at (69.45,70) {\small\scshape\NomeColecao};
+  \draw[ColecaoAzul,line width=.65bp] (69.45,95.586) -- (525.827,95.586);
+}
+\newcommand{\CapaColecao}{%
+\thispagestyle{empty}%
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp,shift={(current page.north west)}]
+\CabecalhoCapa
+\node[anchor=north,inner sep=0pt,text=ColecaoTitulo] at (297.638,130) {\fontsize{29}{33}\selectfont\bfseries\shortstack[c]{Simetrias de Lie e\\equações diferenciais}};
+\node[anchor=north,inner sep=0pt] at (297.638,200) {\large\SubtituloNota};
+\node[anchor=center,inner sep=0pt] at (297.638,355) {\resizebox{12.5cm}{!}{\IlustracaoNota}};
+\node[anchor=north,inner sep=0pt,text=ColecaoTitulo] at (297.638,502) {\normalsize\FormulaCapa};
+\node[anchor=north,inner sep=0pt,text=ColecaoCinza,text width=444bp,align=center] at (297.638,548) {\small\LegendaCapa};
+\draw[ColecaoAzul,line width=.65bp] (69.45,676.184) -- (525.827,676.184);
+\node[anchor=north,inner sep=0pt] at (297.638,692) {\large\AutorColecao};
+\node[anchor=north,inner sep=0pt] at (297.638,714) {\small\AfiliacaoColecao};
+\node[anchor=north,inner sep=0pt] at (297.638,730) {\small\EmailColecao\enspace$\cdot$\enspace ORCID: \OrcidColecao};
+\node[anchor=north,inner sep=0pt] at (297.638,752) {\small\DataNota};
+\end{tikzpicture}\null\clearpage}
+\newcommand{\PaginaSobreAutor}{%
+\thispagestyle{empty}%
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp,shift={(current page.north west)}]
+\CabecalhoCapa
+\node[anchor=north west,inner sep=0pt,text=ColecaoTitulo] at (83,132) {\LARGE\bfseries Sobre o autor};
+\node[anchor=north west,inner sep=0pt] at (83,169.7) {\large\AutorColecao};
+\node[anchor=north west,inner sep=0pt] at (83,190) {\small\AfiliacaoColecao};
+\node[anchor=north west,inner sep=0pt] at (83,204) {\small\EmailColecao};
+\node[anchor=north west,inner sep=0pt,text width=456.378bp,align=justify] at (69.45,231) {\hspace*{13.55bp}\BioColecao};
+\node[anchor=north west,inner sep=0pt,text=ColecaoTitulo] at (83,314) {\large\bfseries Identificação e redes científicas};
+\node[anchor=north west,inner sep=0pt] at (69.45,332) {\renewcommand{\arraystretch}{1.22}\begin{tabularx}{456.378bp}{@{}p{152bp}X@{}}
+\toprule
+\PerfilColecao{ORCID}{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}
+\PerfilColecao{Currículo Lattes}{https://lattes.cnpq.br/6730251976463283}{6730251976463283}
+\PerfilColecao{Google Scholar}{https://scholar.google.com/citations?user=HIZp0X8AAAAJ\&hl=en}{Perfil de publicações e citações}
+\PerfilColecao{ResearchGate}{https://www.researchgate.net/profile/Osvaldo-Santos-Pereira}{Osvaldo Santos-Pereira}
+\bottomrule
+\end{tabularx}};
+\node[anchor=north west,inner sep=0pt,text=ColecaoTitulo] at (83,416.8) {\large\bfseries Divulgação, educação e redes profissionais};
+\node[anchor=north west,inner sep=0pt] at (69.45,434.8) {\renewcommand{\arraystretch}{1.22}\begin{tabularx}{456.378bp}{@{}p{152bp}X@{}}
+\toprule
+\PerfilColecao{Página pessoal}{https://ozsp12.github.io/}{ozsp12.github.io}
+\PerfilColecao{YouTube (Educacional)}{https://www.youtube.com/@ozlsp12}{@ozlsp12}
+\PerfilColecao{YouTube (Research)}{https://www.youtube.com/@olsp1982}{@olsp1982}
+\PerfilColecao{LinkedIn}{https://www.linkedin.com/in/ozsp12}{/in/ozsp12}
+\PerfilColecao{GitHub}{https://github.com/ozsp12}{ozsp12}
+\PerfilColecao{Substack}{https://substack.com/@olsp1982}{@olsp1982}
+\PerfilColecao{Medium}{https://medium.com/@ozsp12}{@ozsp12}
+\PerfilColecao{X}{https://x.com/ozsp12}{@ozsp12}
+\PerfilColecao{TikTok}{https://www.tiktok.com/@ozsp12}{@ozsp12}
+\bottomrule
+\end{tabularx}};
+\draw[ColecaoAzul,line width=.65bp] (69.45,772.117) -- (525.827,772.117);
+\end{tikzpicture}\null\clearpage}
+\newcommand{\EstiloCorpoColecao}{%
+\pagestyle{fancy}\fancyhf{}%
+\fancyhead[L]{\small\TituloNota}%
+\fancyfoot[L]{\small\AutorColecao}\fancyfoot[R]{\thepage}%
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{.4pt}}
+
+
+\newcommand{\TituloNota}{Simetrias de Lie e equações diferenciais}
+\newcommand{\SubtituloNota}{De Burgers ao \textit{warp drive} e à função zeta}
+\newcommand{\DataNota}{Dezembro de 2026 \textperiodcentered{} Versão \VersaoNota}
+\newcommand{\FormulaCapa}{$\displaystyle
+  \frac{\partial u}{\partial t}+\frac{1}{2}\frac{\partial(u^2)}{\partial x}
+  =\nu\,\frac{\partial^2u}{\partial x^2}$}
+\newcommand{\LegendaCapa}{A equação de Burgers reúne transporte e difusão. No limite invíscido, as características podem convergir e dar origem a um choque.}
+\newcommand{\IlustracaoNota}{%
+  \begin{tikzpicture}[x=.91cm,y=.91cm,font=\small,>=Stealth]
+    \fill[ColecaoClaro!45,rounded corners=9pt] (-.5,-.68) rectangle (12.4,5.25);
+    \draw[ColecaoAzul!18] (5.95,-.35)--(5.95,4.9);
+    \begin{scope}[shift={(.28,.18)}]
+      \node[font=\bfseries,text=ColecaoTitulo] at (2.5,4.56) {Transporte};
+      \draw[->,ColecaoTitulo] (0,0)--(5.65,0) node[right] {$x$};
+      \draw[->,ColecaoTitulo] (0,0)--(0,3.88) node[above] {$t$};
+      \foreach \a in {.5,1.05,1.6,2.15}{
+        \draw[ColecaoAzul,thick] (\a,0)--({(\a+3)/2},3.3);
+        \draw[ColecaoAzul,thick] ({6-\a},0)--({(9-\a)/2},3.3);
+      }
+      \draw[DouradoNota,line width=1.65pt] (3,0)--(3,3.65);
+      \node[anchor=west,text=DouradoNota,fill=ColecaoClaro!45,inner sep=2pt] at (3.04,2.0) {choque};
+    \end{scope}
+    \begin{scope}[shift={(8.94,.18)}]
+      \node[font=\bfseries,text=ColecaoTitulo] at (0,4.56) {Difusão};
+      \draw[->,ColecaoTitulo] (-2.45,0)--(2.6,0) node[right] {$x$};
+      \draw[->,ColecaoTitulo] (0,0)--(0,3.88) node[above] {$u$};
+      \draw[DouradoNota,line width=1.4pt,domain=-2.35:2.35,samples=70,smooth]
+        plot (\x,{3.26*exp(-2.1*\x*\x)});
+      \draw[ColecaoAzul,line width=1.4pt,domain=-2.35:2.35,samples=70,smooth]
+        plot (\x,{1.63*exp(-.525*\x*\x)});
+      \node[anchor=west,text=DouradoNota] at (.44,3.06) {$t_1$};
+      \node[anchor=west,text=ColecaoAzul] at (1.08,1.08) {$t_2>t_1$};
+    \end{scope}
+  \end{tikzpicture}}
+\tikzset{eixo/.style={-{Stealth[length=2mm]},draw=ColecaoTitulo,thin},
+  curva/.style={draw=ColecaoAzul,line width=1.05pt},
+  destaque/.style={draw=DouradoNota,line width=1.2pt}}
+\newcommand{\RetratoNota}[2]{%
+  \IfFileExists{figuras/#1.jpg}{\includegraphics[height=#2]{figuras/#1.jpg}}%
+    {\parbox[c][#2][c]{3cm}{\centering\footnotesize Retrato no pacote de fontes}}}
+\newcommand{\FechoNota}[2]{%
+  \par\vfill\noindent
+  \begingroup\setlength{\fboxsep}{10pt}%
+    \colorbox{ColecaoClaro!62}{%
+      \begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+        \small\textcolor{ColecaoTitulo}{\textbf{#1}}\par\smallskip
+        #2
+      \end{minipage}}\par
+  \endgroup}
+\newcommand{\FiguraNova}[3]{%
+  \begin{figure}[H]\centering #1\caption{#2}\label{fig:#3}\end{figure}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\pagenumbering{gobble}
+\CapaColecao
+\bookmark[page=2,level=0]{Sobre o autor}
+\PaginaSobreAutor
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\EstiloCorpoColecao
+\fontsize{10.5pt}{12pt}\selectfont
+\setlength{\intextsep}{4pt}
+\captionsetup{skip=4pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+
+\section*{Resumo}
+\addcontentsline{toc}{section}{Resumo}
+Esta nota dirige-se a estudantes do ensino médio e a leitores curiosos sobre matemática e física. Cada seção começa com uma situação concreta, física ou matemática, apresentada em palavras e por uma figura antes das equações. Os exemplos tratam de simetrias, calor, ondas de choque, geometria, finanças e da função zeta. As passagens que usam técnicas de cálculo, álgebra ou relatividade estão sinalizadas como \emph{Para aprofundar}.
+
+\smallskip
+\noindent\textbf{Palavras-chave.} Simetrias de Lie, equações diferenciais
+parciais, leis de conservação, geometria hiperbólica, função zeta de Riemann.
+
+\TabularSumario
+
+\clearpage
+\section{Da Matemática Aplicada à Física}
+\label{sec:trajetoria}
+\paragraph{Ideia central.} Um engarrafamento cresce quando carros rápidos alcançam carros lentos. A matemática que acompanha essa frente também aparece em um modelo relativístico. As figuras mostram em que sentido as duas situações usam o mesmo termo.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!55,rounded corners=6pt] (-.25,-.42) rectangle (14.45,2.83);
+ \draw[eixo,line width=.75pt] (.55,1.18)--(13.91,1.18);
+ \foreach \x in {1.62,4.34,7.14,9.89,12.77}
+   {\fill[DouradoNota] (\x,1.18) circle (2pt);}
+ \node[align=center,anchor=south] at (1.62,1.37) {Mestrado em Física\\Universidade Estadual\\de Campinas};
+ \node[align=center,anchor=north] at (4.34,.99) {2011\\Doutorado em Matemática\\Aplicada interrompido};
+ \node[align=center,anchor=south] at (7.14,1.37) {Mercado\\financeiro};
+ \node[align=center,anchor=north] at (9.89,.99) {2025\\Doutorado em Física};
+ \node[align=center,anchor=south] at (12.77,1.37) {Pós-doutorado\\em Física};
+\end{tikzpicture}}
+{Etapas relatadas pelo autor no vídeo. As posições mostram a sequência, com anos nos marcos datados na gravação.}{linha-tempo}
+
+Em 2011, interrompi o doutorado em Matemática Aplicada na Universidade
+Estadual de Campinas (Unicamp) e passei a trabalhar no mercado financeiro. Anos depois, voltei à
+universidade para fazer o doutorado em Física na Universidade Federal do Rio de Janeiro (UFRJ). No vídeo que
+motiva esta nota, revisito os cadernos do primeiro doutorado, em que
+eu estudava simetrias e transformações de equações diferenciais
+\cite{video}. A equação de Burgers reapareceu na pesquisa em
+relatividade geral. Seu termo quadrático, encontrado no estudo de
+ondas de choque, também surge em uma redução particular das
+equações de Einstein.
+
+\begin{figure}[H]
+\centering
+\scalebox{.79}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[ColecaoClaro!55,rounded corners=7pt] (-.2,-.5) rectangle (13.6,7);
+  \node[font=\bfseries,text=ColecaoTitulo] at (6.7,6.42) {O mesmo termo em dois modelos};
+  \draw[ColecaoAzul!22] (6.7,5.85)--(6.7,2.1);
+  \begin{scope}[shift={(3.3,4.25)}]
+    \draw[eixo] (-2.3,-1.0)--(2.25,-1.0) node[right] {$x$};
+    \draw[eixo] (-2.3,-1.0)--(-2.3,1.35) node[above] {$t$};
+    \foreach \a in {.38,.76,1.14,1.52,1.9}{
+      \draw[curva] (-\a,-1)--(0,{\a-1});
+      \draw[curva] (\a,-1)--(0,{\a-1});
+    }
+    \draw[destaque,line width=1.45pt] (0,-1)--(0,1.2);
+    \node[font=\bfseries,text=ColecaoTitulo] at (0,-1.64) {Escoamento};
+    \node[text=ColecaoCinza] at (0,-2.08) {$u$ representa a velocidade};
+  \end{scope}
+  \begin{scope}[shift={(10.02,4.25)}]
+    \draw[curva] (0,0) ellipse (1.52 and .99);
+    \draw[ColecaoAzul!50] (0,0) ellipse (1.91 and 1.22);
+    \draw[ColecaoAzul!35,dashed] (-2.35,0)--(2.35,0);
+    \fill[DouradoNota] (0,0) circle (2pt);
+    \draw[destaque,-{Stealth}] (.12,0)--(1.18,0) node[above,midway] {$v_s$};
+    \node[font=\bfseries,text=ColecaoTitulo] at (0,-1.64) {Geometria de Alcubierre};
+    \node[text=ColecaoCinza] at (0,-2.08) {$\beta$ é uma função da métrica};
+  \end{scope}
+  \node[draw=ColecaoAzul!36,rounded corners=4pt,fill=white,inner sep=9pt,
+        text=ColecaoTitulo] at (6.7,.73)
+    {$\displaystyle \partial_x\!\left(\frac{u^2}{2}\right)
+        \qquad\longleftrightarrow\qquad
+      \partial_x\!\left(\frac{\beta^2}{2}\right)$};
+\end{tikzpicture}}
+\caption{À esquerda, características que chegam a um choque. À direita,
+corte esquemático da região deformada. O termo quadrático aparece nos
+dois problemas com significados físicos distintos. Na redução da Seção~\ref{sec:alc},
+$\beta=\beta(t,x)$ depende de uma única coordenada espacial (redução planar).}
+\label{fig:trajetoria}
+\end{figure}
+
+Uma semelhança matemática permite transportar técnicas. Se uma equação
+é escrita como uma lei de conservação, pode-se examinar o que atravessa
+a fronteira de um intervalo e como isso muda uma quantidade no seu
+interior. Essa estratégia dá a velocidade de um choque na
+Seção~\ref{sec:burgers}. Na Seção~\ref{sec:alc}, a leitura da mesma
+estrutura exige saber de onde vem $\beta$ e quais hipóteses a
+redução gravitacional impõe.
+
+\FechoNota{Exemplo de aplicação. Transporte em uma direção}{
+Se uma marca de tinta é carregada por uma corrente uniforme de velocidade
+$c_0$, um perfil inicial $u_0(x)$ evolui como $u(x,t)=u_0(x-c_0t)$.
+Derivar em $x$ e $t$ dá $u_t+c_0u_x=0$. Em Burgers invíscida,
+a velocidade é o próprio $u$. A mudança de $c_0$ para $u(x,t)$ explica
+por que partes do perfil podem se alcançar. A $2\,\mathrm{m/s}$, a marca
+se desloca $6\,\mathrm{m}$ em $3\,\mathrm{s}$.}
+
+\clearpage
+\section{Equações ordinárias e parciais}
+\label{sec:edo}
+\paragraph{Ideia central.} O movimento de uma massa presa a uma mola pode ser registrado em um gráfico ao longo do tempo. Para registrar a temperatura de uma barra, precisamos indicar também a posição. Essa diferença indica quantas variáveis entram na equação.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!50,rounded corners=6pt] (-.25,-.25) rectangle (14.38,3.38);
+ \draw[ColecaoAzul!25] (7.05,.13)--(7.05,3.06);
+ \node[font=\bfseries] at (3.38,3.00) {Uma variável};
+ \node[font=\bfseries] at (10.45,3.00) {Duas variáveis};
+ \begin{scope}[shift={(1.25,.93)},x=.83cm,y=.67cm]
+  \draw[eixo] (-.15,0)--(5.15,0) node[right] {$x$};
+  \draw[eixo] (0,-1.02)--(0,1.96) node[above] {$y$};
+  \draw[destaque,domain=0:4.9,samples=65,smooth] plot (\x,{cos(70*\x)});
+ \end{scope}
+ \begin{scope}[shift={(8.18,.56)}]
+  \draw[eixo] (0,0)--(4.65,0) node[right] {$x$};
+  \draw[eixo] (0,0)--(1.53,.78) node[right] {$t$};
+  \draw[eixo] (0,0)--(0,1.73) node[above] {$u$};
+  \foreach \j in {0,...,5}{
+   \begin{scope}[shift={({.27*\j},{.15*\j})}]
+    \draw[ColecaoAzul!65,domain=0:4.15,samples=42,smooth]
+      plot (\x,{1.47*exp(-.11*\j)*sin(180*\x/4.15)});
+   \end{scope}
+  }
+ \end{scope}
+\end{tikzpicture}}
+{Uma equação diferencial ordinária pode descrever uma curva \(y(x)\). Uma equação diferencial parcial pode descrever uma superfície \(u(x,t)\), mostrada aqui em cortes de tempo sucessivos.}{curva-superficie}
+
+Uma equação diferencial ordinária (EDO) relaciona uma função de uma
+variável independente às suas derivadas. Para $y=y(x)$, um exemplo
+linear de segunda ordem é
+\begin{equation}
+  A y''(x)+B y'(x)+C y(x)=f(x),\qquad A\ne 0.
+  \label{eq:edo}
+\end{equation}
+A ordem é determinada por $y''$. A equação é homogênea quando
+$f\equiv0$. Em um problema de valor inicial, dois dados naturais são
+$y(0)=y_0$ e $y'(0)=v_0$. Para o oscilador harmônico
+$y''+\omega^2y=0$, com $\omega>0$, a solução é \cite{openstaxosc}
+\begin{equation}
+ y(x)=y_0\cos(\omega x)+\frac{v_0}{\omega}\sin(\omega x).
+ \label{eq:oscilador}
+\end{equation}
+Em uma massa $m$ presa a uma mola de constante $k$, a variável
+independente é o tempo, $y$ é o deslocamento e $\omega=\sqrt{k/m}$.
+A Fig.~\ref{fig:oscilador} mostra um exemplo sem atrito.
+
+\begin{figure}[H]
+\centering
+\scalebox{.70}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[ColecaoClaro!48,rounded corners=6pt] (-.23,-1.8) rectangle (13.5,2.21);
+  \draw[ColecaoAzul!20] (5.55,-1.45)--(5.55,1.86);
+  \draw[ColecaoTitulo,line width=.8pt] (.45,-.5)--(4.96,-.5);
+  \draw[ColecaoTitulo,line width=1.6pt] (.57,-.50)--(.57,1.04);
+  \foreach \v in {-.43,-.23,-.03,.17,.37,.57,.77,.97}{
+    \draw[ColecaoAzul!65] (.33,{\v-.12})--(.57,\v);
+  }
+  \draw[curva] (.57,.04)--(.93,.04)--(1.09,.26)--(1.25,-.18)
+    --(1.41,.26)--(1.57,-.18)--(1.73,.26)--(1.89,-.18)
+    --(2.05,.26)--(2.21,-.18)--(2.37,.26)--(2.53,.04)--(2.89,.04);
+  \filldraw[fill=ColecaoAzul!18,draw=ColecaoTitulo,rounded corners=2pt]
+    (2.89,-.49) rectangle (4.11,.54);
+  \node at (3.5,.03) {$m$};
+  \node[text=ColecaoAzul] at (1.75,.66) {$k$};
+  \draw[destaque,-{Stealth}] (3.5,1.05)--(4.5,1.05) node[right] {$y$};
+  \node[text=ColecaoTitulo] at (2.68,-1.11) {$m\ddot y=-ky$};
+  \begin{scope}[shift={(6.52,-.1)}]
+    \draw[eixo] (-.12,0)--(6.47,0) node[right] {$t$};
+    \draw[eixo] (0,-1.23)--(0,1.55) node[above] {$y$};
+    \draw[ColecaoAzul!37,dashed] (0,1)--(6,1);
+    \draw[ColecaoAzul!37,dashed] (0,-1)--(6,-1);
+    \draw[destaque,domain=0:6,samples=100,smooth] plot (\x,{cos(120*\x)});
+    \node[left] at (0,1) {$A$};
+    \node[left] at (0,-1) {$-A$};
+    \node[below] at (3,0) {$2\pi/\omega$};
+    \node[anchor=east,text=DouradoNota] at (6.15,1.44) {$y(t)=A\cos(\omega t)$};
+  \end{scope}
+\end{tikzpicture}}
+\caption{Oscilador massa--mola sem atrito. O gráfico corresponde a uma
+massa solta do repouso em $y=A$ e mostra dois períodos.}
+\label{fig:oscilador}
+\end{figure}
+
+Uma equação diferencial parcial (EDP) envolve derivadas de uma
+função de duas ou mais variáveis. Na equação de Schrödinger em uma
+dimensão, $\psi(x,t)$ é uma amplitude complexa, $V(x)$ o potencial,
+$m$ a massa e $\hbar$ a constante de Planck reduzida \cite{openstaxsch}:
+\begin{equation}
+  \mathrm{i}\hbar\,\partial_t\psi
+   =-\frac{\hbar^2}{2m}\,\partial_x^2\psi+V(x)\psi.
+  \label{eq:schrodinger}
+\end{equation}
+Conhecida a função de onda, $\abs{\psi(x,t)}^2$ é a densidade de
+probabilidade da posição. Se $V$ for independente de $t$, a
+substituição $\psi(x,t)=\phi(x)\e^{-\mathrm{i}Et/\hbar}$ transforma
+essa EDP em uma EDO para os estados estacionários $\phi$.
+Aqui, condições de contorno podem selecionar os valores admissíveis
+de $E$, como acontece para uma partícula confinada em um intervalo.
+
+\begin{figure}[H]
+\centering
+\scalebox{.68}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[ColecaoClaro!48,rounded corners=6pt] (-.24,-.3) rectangle (13.54,3.78);
+  \node[font=\bfseries,text=ColecaoTitulo] at (3.65,3.4) {Poço quântico ideal};
+  \begin{scope}[shift={(1.07,.42)},x=4.94cm,y=2.17cm]
+    \fill[ColecaoCinza!22] (-.1,0) rectangle (0,1.21);
+    \fill[ColecaoCinza!22] (1,0) rectangle (1.1,1.21);
+    \draw[eixo] (-.1,0)--(1.15,0) node[right] {$x$};
+    \draw[eixo] (0,0)--(0,1.24) node[above] {$\phi_1/A$};
+    \draw[ColecaoCinza,line width=.65pt] (1,0)--(1,1.21);
+    \draw[destaque,domain=0:1,samples=65,smooth] plot(\x,{sin(180*\x)});
+    \node[below] at (0,0) {$0$};
+    \node[below] at (1,0) {$L$};
+  \end{scope}
+  \draw[ColecaoAzul!24] (7.54,.1)--(7.54,3.42);
+  \node[anchor=west,align=left,text width=5.32cm,text=ColecaoTitulo] at (7.86,2.12)
+    {O primeiro modo se anula nas paredes e tem o perfil
+     $\phi_1(x)=A\sin(\pi x/L)$.};
+  \node[anchor=west,text=DouradoNota] at (7.86,1.0)
+    {$E_1=\hbar^2\pi^2/(2mL^2)$.};
+\end{tikzpicture}}
+\caption{Primeiro modo da equação estacionária de Schrödinger em
+um intervalo com paredes ideais. O seno é o mesmo modo espacial
+que aparece na barra da Seção~\ref{sec:calor}.}
+\label{fig:poco}
+\end{figure}
+
+\clearpage
+\section{Grupos de Lie e simetrias de equações}
+\label{sec:lie}
+\paragraph{Ideia central.} Uma rotação de \(60^\circ\) faz um hexágono regular coincidir consigo mesmo. Um círculo permanece igual sob qualquer ângulo. Nas equações, a ideia é procurar mudanças que conservem a regra satisfeita pelas soluções.
+
+\FiguraNova{%
+\scalebox{.87}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!54,rounded corners=6pt] (-.25,-.23) rectangle (14.36,3.44);
+ \draw[ColecaoAzul!26] (7.05,.04)--(7.05,3.18);
+ \foreach \c/\tipo in {3.65/Hexágono,10.48/Círculo}
+   {\node[font=\bfseries] at (\c,3.1) {\tipo};}
+ \begin{scope}[shift={(3.65,1.52)}]
+  \draw[curva] (0:1.06)\foreach \a in {60,120,...,300}{--(\a:1.06)}--cycle;
+  \foreach \a in {0,60,...,300}{\fill[ColecaoAzul] (\a:1.06) circle (1.8pt);}
+  \draw[destaque,-{Stealth}] (.57,0) arc(0:60:.57);
+  \node[text=DouradoNota] at (30:.84) {$60^\circ$};
+ \end{scope}
+ \begin{scope}[shift={(10.48,1.52)}]
+  \draw[curva] (0,0) circle (1.06);
+  \draw[curva] (0,0)--(0:1.06);
+  \draw[destaque] (0,0)--(42:1.06);
+  \draw[destaque,-{Stealth}] (.54,0) arc(0:42:.54);
+  \node[text=DouradoNota] at (20:.81) {$\theta$};
+ \end{scope}
+ \node at (3.65,.18) {Múltiplos de $60^\circ$};
+ \node at (10.48,.18) {Qualquer ângulo $\theta$};
+\end{tikzpicture}}}
+{O hexágono volta à mesma posição em rotações discretas de \(60^\circ\). O círculo é preservado por uma família contínua de rotações.}{hexagono-circulo}
+
+Sophus Lie (1842--1899), matemático norueguês, desenvolveu métodos para
+estudar famílias contínuas de transformações de equações diferenciais
+\cite{mactutor,olver}. Élie Cartan (1869--1951) desenvolveu essa teoria
+e suas relações com a geometria \cite{cartan}. Um grupo tem uma única
+operação associativa, com elemento neutro e inversos.
+Um grupo de Lie combina uma operação
+de grupo com uma estrutura diferenciável. A composição de rotações soma
+ângulos e a inversa troca $\varepsilon$ por $-\varepsilon$. Uma simetria
+de equação diferencial leva soluções a soluções da mesma equação.
+
+\begin{figure}[H]
+\centering
+\scalebox{.72}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[ColecaoClaro!50,rounded corners=6pt] (-.22,-.45) rectangle (13.55,5.57);
+  \node[inner sep=0pt] at (2.1,2.98) {\RetratoNota{sophus_lie}{3.85cm}};
+  \node[font=\bfseries,text=ColecaoTitulo] at (2.1,.64) {Sophus Lie};
+  \node[text=ColecaoCinza] at (2.1,.14) {1842--1899};
+  \draw[ColecaoAzul!22] (4.4,.07)--(4.4,5.21);
+  \node[text=ColecaoTitulo,font=\bfseries] at (8.95,5.04) {Rotação e translação};
+  \begin{scope}[shift={(6.5,2.8)}]
+    \draw[ColecaoAzul!38,dashed] (0,0) circle (1.13);
+    \draw[eixo] (-1.33,0)--(1.34,0);
+    \draw[eixo] (0,-1.3)--(0,1.37);
+    \draw[curva,-{Stealth}] (0,0)--(1.13,0);
+    \draw[destaque,-{Stealth}] (0,0)--(44:1.13);
+    \draw[destaque,-{Stealth}] (.53,0) arc[start angle=0,end angle=44,radius=.53];
+    \node at (.76,.24) {$\varepsilon$};
+  \end{scope}
+  \begin{scope}[shift={(8.6,2.8)}]
+    \draw[eixo] (-.12,0)--(4.28,0) node[right] {$x$};
+    \draw[eixo] (0,-1.12)--(0,1.14);
+    \draw[curva,domain=0:4,samples=75,smooth] plot(\x,{.72*cos(110*\x)});
+    \draw[destaque,domain=0:4,samples=75,smooth] plot(\x,{.72*cos(110*(\x-.6))});
+    \draw[destaque,-{Stealth}] (0,1.04)--(.6,1.04);
+    \node[above] at (.3,1.04) {$\varepsilon$};
+  \end{scope}
+  \node[text=ColecaoAzul] at (6.5,.83) {$R_\varepsilon$};
+  \node[text=DouradoNota] at (10.65,.84) {$y(x)\ \mapsto\ y(x-\varepsilon)$};
+\end{tikzpicture}}
+\caption{Retrato de Sophus Lie por Ludwik Szaci\'nski
+(\href{https://commons.wikimedia.org/wiki/File:Sophus_Lie.jpg}{Wikimedia Commons}, domínio público).
+Os diagramas mostram uma rotação e a translação do gráfico de uma solução.}
+\label{fig:lie}
+\end{figure}
+
+Para uma transformação $(x,y)\mapsto(\widetilde x,\widetilde y)$,
+as derivadas em relação ao parâmetro $\varepsilon$, tomadas na
+identidade $\varepsilon=0$, definem as componentes do
+\emph{gerador infinitesimal}:
+\begin{equation}
+ X=\xi(x,y)\frac{\partial}{\partial x}+
+   \eta(x,y)\frac{\partial}{\partial y}.
+ \label{eq:gerador}
+\end{equation}
+A translação $x\mapsto x+\varepsilon$ tem gerador $\partial_x$.
+Como os coeficientes da EDO do oscilador são constantes, $y(x)$
+e $y(x-\varepsilon)$ satisfazem a mesma equação, embora tenham
+em geral dados iniciais diferentes em $x=0$.
+
+\paragraph{Para aprofundar.} Em uma equação diferencial parcial (EDP), é
+preciso estender a transformação às derivadas, procedimento
+chamado de \emph{prolongamento}. A própria equação e as
+condições de contorno podem admitir grupos diferentes.
+
+\begin{figure}[H]
+\centering
+\scalebox{.57}{\begin{tikzpicture}[font=\normalsize,x=1cm,y=1cm]
+ \fill[ColecaoClaro!46,rounded corners=6pt] (-.23,-.26) rectangle (13.46,4.49);
+ \begin{scope}[shift={(2.38,1.82)}]
+   \draw[ColecaoAzul!44,dashed] (0,0) circle (1.46);
+   \draw[eixo] (-1.71,0)--(1.75,0);
+   \draw[eixo] (0,-1.56)--(0,1.8);
+   \draw[curva,-{Stealth}] (0,0)--(1.46,0);
+   \draw[curva,-{Stealth}] (0,0)--(35:1.46);
+   \draw[destaque,-{Stealth}] (0,0)--(90:1.46);
+   \draw[curva,-{Stealth}] (.68,0) arc[start angle=0,end angle=35,radius=.68];
+   \draw[destaque,-{Stealth}] (35:.98) arc[start angle=35,end angle=90,radius=.98];
+   \node[below] at (1.26,0) {$v$};
+   \node[right] at (35:1.51) {$R_{35^\circ}v$};
+   \node[above left] at (90:1.49) {$R_{90^\circ}v$};
+ \end{scope}
+ \draw[ColecaoAzul!25] (6.4,.16)--(6.4,4.11);
+ \node[anchor=west,font=\bfseries,text=ColecaoTitulo] at (6.73,3.50)
+   {Composição de duas rotações};
+ \node[anchor=west,align=left,text width=5.8cm,text=ColecaoTitulo] at (6.73,2.34)
+   {Primeiro $35^\circ$, depois $55^\circ$. O resultado é a rotação
+    de $90^\circ$ em torno do mesmo centro.};
+ \node[anchor=west,text=DouradoNota] at (6.73,.94)
+    {$R_{55^\circ}\circ R_{35^\circ}=R_{90^\circ}$.};
+\end{tikzpicture}}
+\caption{A composição soma os dois ângulos. A derivada em ângulo zero aponta na direção tangente ao círculo.}
+\label{fig:rotacoes}
+\end{figure}
+
+\clearpage
+\subsection{Como se calcula uma simetria: a equação do calor}
+\label{sec:simetrias-do-calor}
+\paragraph{Para aprofundar.}
+Escrevemos \(u(x,t)\) para a temperatura, ou para seu excesso em relação a um nível fixo. Na equação do calor, derivar uma transformação em seu parâmetro dá um gerador \(X\). Para verificar que ele preserva a equação, estendemos sua ação às derivadas até ordem dois e testamos se ele é tangente ao conjunto que satisfaz a equação. Se \(\Delta=u_t-\nu u_{xx}\), o critério infinitesimal é \cite{olver}
+\begin{equation}
+ \left.\operatorname{pr}^{(2)}X(\Delta)\right|_{\Delta=0}=0 .
+ \label{eq:criterio-simetria-calor}
+\end{equation}
+Aqui \(\operatorname{pr}^{(2)}X\) é o prolongamento de segunda ordem, isto é, a ação infinitesimal em \(u\) e nas derivadas da equação. Os geradores pontuais locais podem ser escritos como segue, com \(\nu>0\) fixo.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.23}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Gerador & Efeito sobre as soluções\\
+\midrule
+\(\partial_t\) & Desloca a origem do tempo.\\
+\(\partial_x\) & Desloca a origem espacial.\\
+\(u\partial_u\) & Multiplica a amplitude por um fator constante.\\
+\(2t\partial_t+x\partial_x\) & Dilata \(x\) por \(\lambda\) e \(t\) por \(\lambda^2\).\\
+\(2\nu t\partial_x-xu\partial_u\) & Muda para um referencial em movimento e ajusta a amplitude.\\
+\(4\nu t^2\partial_t+4\nu tx\partial_x-(x^2+2\nu t)u\partial_u\) & Faz uma transformação projetiva do tempo, acompanhada de ajustes em \(x\) e \(u\).\\
+\(\alpha(x,t)\partial_u\) & Soma outra solução \(\alpha\) da equação do calor.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+O setor finito tem seis geradores. A liberdade para escolher qualquer solução \(\alpha\) fornece a parte de dimensão infinita.
+
+Uma verificação curta usa \(X=\chi(t)\partial_t+\xi(t,x)\partial_x+(g(t,x)u+\alpha)\partial_u\), em que \(\chi\) denota aqui o coeficiente da componente temporal. Ao usar \(u_t=\nu u_{xx}\) e suas consequências, o critério dá
+\begin{equation}
+ g_t-\nu g_{xx}=0,\qquad
+ -\xi_t+\nu\xi_{xx}-2\nu g_x=0,\qquad
+ 2\xi_x-\chi_t=0,\qquad
+ \alpha_t-\nu\alpha_{xx}=0 .
+ \label{eq:checagem-geradores}
+\end{equation}
+Na mudança de referencial, \((\chi,\xi,g)=(0,2\nu t,-x)\) satisfaz as três primeiras condições. Na transformação projetiva, \((\chi,\xi,g)=(4\nu t^2,4\nu tx,-x^2-2\nu t)\) também as satisfaz. As outras substituições envolvem apenas translações, fatores constantes e a dilatação.
+
+Para visualizar a transformação projetiva, o tempo muda localmente para \(t/(1-4\nu\varepsilon t)\), onde o denominador é positivo para \(\varepsilon\) suficientemente próximo de zero. Cada simetria acima preserva a equação sem imposição de contornos específicos. Para o núcleo \(H\) do calor, adapta-se a amplitude de modo a preservar a integral:
+\begin{equation}
+ H(\lambda x,\lambda^2t)=\lambda^{-1}H(x,t),
+ \qquad \lambda>0 .
+ \label{eq:calor-escala-kernel}
+\end{equation}
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1.50cm,y=3.09cm,font=\small]
+ \draw[eixo] (-3.45,0)--(3.68,0) node[right] {$x$};
+ \draw[eixo] (0,0)--(0,.75) node[above] {$H(x,t)$};
+ \draw[curva,domain=-3.3:3.3,samples=94,smooth] plot(\x,{.564189584*exp(-\x*\x)});
+ \draw[destaque,domain=-3.3:3.3,samples=94,smooth] plot(\x,{.282094792*exp(-.25*\x*\x)});
+ \draw[curva] (1.4,.63)--(1.73,.63) node[right] {$t=1/4$};
+ \draw[destaque] (1.4,.51)--(1.73,.51) node[right] {$t=1$};
+\end{tikzpicture}}
+{Núcleos do calor com \(\nu=1\) e \(\lambda=2\). Quatro vezes mais tempo duplica a largura, reduz a altura à metade e preserva a integral em \(x\).}{escalonamento-kernel}
+
+A transformação de Cole--Hopf depende de uma derivada e envia soluções do calor a soluções de Burgers. Ela pertence às transformações diferenciais entre equações e fica fora das simetrias pontuais da equação do calor.
+
+\clearpage
+\section{Equação do calor}
+\label{sec:calor}
+\paragraph{Ideia central.} Uma colher metálica aquece perto da extremidade mergulhada no café e transmite calor às regiões vizinhas. Na barra desta seção, as pontas são mantidas frias e o centro começa mais quente. O mapa mostra como a diferença de temperatura enfraquece com o tempo.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=10.4cm,y=2.7cm,font=\small]
+ \foreach \i in {0,...,35}{
+  \foreach \j in {0,...,19}{
+   \pgfmathtruncatemacro{\warm}{100*sin(180*(\i+.5)/36)*exp(-3*(\j+.5)/20)}
+   \fill[DouradoNota!\warm!ColecaoAzul]
+      ({\i/36},{\j/20}) rectangle ({(\i+1)/36},{(\j+1)/20});
+  }
+ }
+ \draw[eixo] (0,0)--(1.08,0) node[right] {$x/L$};
+ \draw[eixo] (0,0)--(0,1.16) node[above] {$t/\tau$};
+ \foreach \x/\lab in {0/0,.5/{1/2},1/1}{\node[below] at (\x,0) {$\lab$};}
+ \foreach \y/\lab in {.3333/1,.6667/2,1/3}{\node[left] at (0,\y) {$\lab$};}
+ \shade[bottom color=ColecaoAzul,top color=DouradoNota] (1.11,.13) rectangle (1.135,.91);
+ \node[right] at (1.14,.13) {$0$};
+ \node[right] at (1.14,.91) {$1$};
+ \node[above] at (1.125,.91) {$\theta$};
+\end{tikzpicture}}
+{Mapa do excesso térmico normalizado \(\theta=(T-T_b)/\Delta T\) da barra. O eixo vertical mostra o tempo em unidades de \(\tau\), e a faixa mais quente nasce no centro.}{mapa-calor}
+
+Para uma barra homogênea isolada lateralmente, a temperatura
+$T(x,t)$ evolui ao longo de seu eixo. Com difusividade térmica
+constante $\nu>0$, a equação é
+\begin{equation}
+  T_t=\nu T_{xx}.
+  \label{eq:calor}
+\end{equation}
+Os subscritos indicam derivadas parciais. Em um máximo regular
+do perfil espacial, $T_{xx}\leq0$ e, portanto, $T_t\leq0$.
+A curvatura do perfil determina a taxa local de variação da
+temperatura.
+
+Suponha que as duas pontas de uma barra de comprimento $L$ sejam
+mantidas à mesma temperatura $T_b$, e que inicialmente haja um pico
+de excesso térmico $\Delta T>0$ no centro. Para o perfil inicial
+$T_b+\Delta T\sin(\pi x/L)$, a solução é \cite{fasshauer}
+\begin{equation}
+  T(x,t)=T_b+\Delta T\sin\!\left(\frac{\pi x}{L}\right)
+                  \e^{-t/\tau},
+  \qquad \tau=\frac{L^2}{\pi^2\nu}.
+  \label{eq:barra-calor}
+\end{equation}
+O seno se anula nas extremidades e sua segunda derivada produz
+o fator $-(\pi/L)^2$. Se $T_b=20\,^\circ\mathrm C$ e
+$\Delta T=40\,^\circ\mathrm C$, a temperatura central passa de
+$60\,^\circ\mathrm C$ para aproximadamente $35\,^\circ\mathrm C$
+em um tempo $\tau$. Dobrar o comprimento da barra quadruplica
+$\tau$ se o material for o mesmo.
+
+\begin{figure}[H]
+\centering
+\scalebox{.64}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[ColecaoClaro!46,rounded corners=6pt] (-.32,-.28) rectangle (13.4,5.02);
+  \node[font=\bfseries,text=ColecaoTitulo] at (6.1,4.64) {Resfriamento de uma barra};
+  \begin{scope}[shift={(.5,3.52)}]
+    \shade[left color=ColecaoAzul!40,right color=DouradoNota!65] (0,-.19) rectangle (5.65,.19);
+    \shade[left color=DouradoNota!65,right color=ColecaoAzul!40] (5.65,-.19) rectangle (11.3,.19);
+    \draw[ColecaoTitulo] (0,-.19) rectangle (11.3,.19);
+    \draw[destaque,-{Stealth}] (5.47,.40)--(4.06,.40);
+    \draw[destaque,-{Stealth}] (5.83,.40)--(7.23,.40);
+    \node[below] at (.0,-.24) {$T_b$};
+    \node[below] at (11.3,-.24) {$T_b$};
+  \end{scope}
+  \begin{scope}[shift={(1.1,.28)},x=9.05cm,y=2.02cm]
+    \draw[eixo] (0,0)--(1.09,0) node[right] {$x/L$};
+    \draw[eixo] (0,0)--(0,1.18) node[above] {$\theta$};
+    \draw[DouradoNota,line width=1.15pt,domain=0:1,samples=60,smooth] plot(\x,{sin(180*\x)});
+    \draw[curva,domain=0:1,samples=60,smooth] plot(\x,{exp(-1)*sin(180*\x)});
+    \draw[ColecaoCinza,dashed,domain=0:1,samples=60,smooth] plot(\x,{exp(-2)*sin(180*\x)});
+    \node[below] at (0,0) {$0$};
+    \node[below] at (1,0) {$1$};
+    \draw[destaque] (.94,.92)--(1.01,.92) node[right,text=DouradoNota] {$t=0$};
+    \draw[curva] (.94,.64)--(1.01,.64) node[right,text=ColecaoAzul] {$t=\tau$};
+    \draw[ColecaoCinza,dashed] (.94,.36)--(1.01,.36) node[right,text=ColecaoCinza] {$t=2\tau$};
+  \end{scope}
+\end{tikzpicture}}
+\caption{A barra perde calor pelas extremidades. Os três perfis
+mostram $\theta=(T-T_b)/\Delta T$ segundo a Eq.~\eqref{eq:barra-calor},
+com as mesmas temperaturas de contorno.}
+\label{fig:calor}
+\end{figure}
+
+Com extremidades mantidas a temperaturas diferentes, o regime
+estacionário é um perfil linear. Em uma barra idealmente infinita,
+uma perturbação pontual é descrita por outro perfil, o núcleo
+\begin{equation}
+ H(x,t)=(4\pi\nu t)^{-1/2}
+       \exp\!\left(-\frac{x^2}{4\nu t}\right),\qquad t>0.
+ \label{eq:gauss}
+\end{equation}
+Sua largura cresce como $\sqrt{t}$, e sua integral em $x$ é $1$.
+Em ambos os exemplos, o contorno é parte da descrição física.
+
+\FechoNota{Dois comprimentos, duas escalas de tempo}{
+Para barras do mesmo material com comprimentos $L$ e $2L$, o mesmo
+perfil inicial em coordenadas $x/L$ decai segundo o mesmo gráfico
+quando o tempo é medido em unidades de $\tau$. A barra mais longa
+leva quatro vezes mais tempo físico para alcançar o mesmo excesso
+relativo de temperatura.}
+
+\clearpage
+\section{Equação de Burgers e ondas de choque}
+\label{sec:burgers}
+\paragraph{Ideia central.} Carros que se aproximam de uma fila reduzem o espaço entre eles. Quando a velocidade de propagação depende do próprio perfil, um acúmulo desse tipo pode criar uma frente abrupta. Esse efeito é o ponto de partida da equação de Burgers.
+
+\FiguraNova{%
+\scalebox{.87}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!46,rounded corners=6pt] (-.29,-.22) rectangle (14.38,2.25);
+ \fill[ColecaoCinza!17,rounded corners=2pt] (.22,.68) rectangle (13.90,1.39);
+ \draw[ColecaoCinza,dashed] (.25,1.035)--(13.75,1.035);
+ \foreach \x in {1.14,3.26,5.04,6.40}
+   {\fill[ColecaoAzul,rounded corners=2pt] (\x,.81) rectangle ({\x+.72},1.24);}
+ \foreach \x in {8.09,9.0,9.90,10.80,11.70,12.60}
+   {\fill[DouradoNota,rounded corners=2pt] (\x,.81) rectangle ({\x+.69},1.24);}
+ \draw[curva,-{Stealth}] (1.17,1.67)--(3.01,1.67) node[midway,above]{fluxo mais rápido};
+ \draw[destaque,-{Stealth}] (9.84,1.67)--(10.84,1.67) node[midway,above]{fluxo mais lento};
+ \draw[DouradoNota,thin,dashed] (7.57,.13)--(7.57,1.77);
+ \node[text=ColecaoTitulo,below] at (7.57,.62) {frente de compressão};
+\end{tikzpicture}}}
+{Analogia com o trânsito. Carros rápidos se aproximam dos lentos e o espaçamento diminui junto à região de compressão.}{transito}
+
+Se $u(x,t)$ representa a velocidade em um modelo de escoamento, a equação
+de Burgers com difusividade $\nu\geq0$ é
+\begin{equation}
+ u_t+u\,u_x=\nu u_{xx}
+ \quad\Longleftrightarrow\quad
+ u_t+\partial_x(u^2/2)=\nu u_{xx}.
+ \label{eq:burgers}
+\end{equation}
+O termo $u\,u_x$ significa que o perfil é transportado com
+velocidade dependente do próprio $u$. Para $\nu=0$, tome uma
+curva $x(t)$ com $\dot x=u$. Como
+\begin{equation}
+ \frac{\dd u(x(t),t)}{\dd t}=u_t+\dot x\,u_x=0,
+ \label{eq:derivtotal}
+\end{equation}
+a característica que parte de $a$ é uma reta:
+\begin{equation}
+ x=a+t\,u_0(a),\qquad u(x,t)=u_0(a),\qquad u_0(a)=u(a,0).
+ \label{eq:caracteristicas}
+\end{equation}
+Quando características convergem, a solução suave pode dar lugar a uma
+descontinuidade. Se $u_L>u_R$ são os estados constantes e $F(u)=u^2/2$
+é o fluxo, a condição de Rankine--Hugoniot dá a velocidade da frente:
+\begin{equation}
+ s=\frac{F(u_L)-F(u_R)}{u_L-u_R}=\frac{u_L+u_R}{2}.
+ \label{eq:rankine}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\scalebox{.61}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[ColecaoClaro!48,rounded corners=6pt] (-.2,-.35) rectangle (13.4,4.44);
+  \draw[ColecaoAzul!22] (6.62,-.02)--(6.62,4.13);
+  \node[font=\bfseries,text=ColecaoTitulo] at (3.25,3.98) {Limite invíscido};
+  \node[font=\bfseries,text=ColecaoTitulo] at (10.0,3.98) {Perfil viscoso};
+  \begin{scope}[shift={(3.25,.35)},x=1.2cm,y=1.28cm]
+    \draw[eixo] (-2.2,0)--(2.27,0) node[right] {$x$};
+    \draw[eixo] (-2.2,0)--(-2.2,2.29) node[above] {$t$};
+    \foreach \a in {.42,.82,1.22,1.62,2.02}{
+      \draw[curva] (-\a,0)--(0,\a);
+      \draw[curva] (\a,0)--(0,\a);
+    }
+    \draw[destaque,line width=1.5pt] (0,0)--(0,2.21);
+    \node[text=DouradoNota,above] at (0,2.21) {$x=0$};
+    \node at (-1.47,1.4) {$u_L=1$};
+    \node at (1.49,1.4) {$u_R=-1$};
+  \end{scope}
+  \begin{scope}[shift={(10,.35)},x=1.12cm,y=1.17cm]
+    \draw[eixo] (-2.28,1.2)--(2.4,1.2) node[right] {$x$};
+    \draw[eixo] (0,.05)--(0,2.45) node[above] {$u$};
+    \draw[ColecaoAzul!35,dashed] (-2.2,2.2)--(2.25,2.2);
+    \draw[ColecaoAzul!35,dashed] (-2.2,.2)--(2.25,.2);
+    \draw[curva,domain=-2.2:2.2,samples=80,smooth]
+      plot(\x,{1.2-(exp(2*\x)-1)/(exp(2*\x)+1)});
+    \node[anchor=west,text=ColecaoAzul] at (1.1,2.39) {$\nu=1/2$};
+    \node[anchor=west] at (.07,2.22) {$1$};
+    \node[anchor=east] at (-.07,.2) {$-1$};
+  \end{scope}
+\end{tikzpicture}}
+\caption{Estados $u_L=1$ e $u_R=-1$ em unidades adimensionais.
+À esquerda, choque estacionário. À direita, solução viscosa
+estacionária $u(x)=-\tanh[x/(2\nu)]$ para $\nu=1/2$.}
+\label{fig:choque}
+\end{figure}
+
+A difusão suaviza a frente quando $\nu>0$. Se $\phi>0$ satisfaz
+$\phi_t=\nu\phi_{xx}$, a transformação de Cole--Hopf
+\begin{equation}
+ u=-2\nu\,\partial_x\log\phi
+ \label{eq:cole}
+\end{equation}
+produz uma solução de Burgers \cite{hopf,cole}. Com $w=\log\phi$, a equação
+do calor dá $w_t=\nu(w_{xx}+w_x^2)$. Derivar em $x$ e substituir $u=-2\nu w_x$
+dá a Eq.~\eqref{eq:burgers}.
+
+\FiguraNova{%
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=9mm},
+ width=4.28cm,height=2.60cm,axis lines=left,xmin=-2.75,xmax=3.55,ymin=0,ymax=1.14,
+ xtick={-2,0,2},ytick={0,1},tick label style={font=\scriptsize},title style={font=\small},
+ label style={font=\small},xlabel={$x$}]
+\nextgroupplot[title={$t=0$},ylabel={$u$}]
+ \addplot[ColecaoAzul,thick,no marks] table[x=x,y=u] {figuras/burgers_perfil_0.dat};
+\nextgroupplot[title={$t=0{,}60t_*$}]
+ \addplot[ColecaoAzul,thick,no marks] table[x=x,y=u] {figuras/burgers_perfil_1.dat};
+\nextgroupplot[title={$t=0{,}98t_*$}]
+ \addplot[DouradoNota,thick,no marks] table[x=x,y=u] {figuras/burgers_perfil_2.dat};
+\end{groupplot}
+\end{tikzpicture}}
+{Perfis invíscidos calculados pela solução em características com \(u_0(a)=\e^{-a^2}\). O flanco direito fica mais íngreme antes do primeiro instante de quebra \(t_*=\sqrt{\e/2}\).}{burgers-perfis}
+
+\paragraph{Leitura do choque.} Para $u_L=3$ e $u_R=1$, temos $s=2$. Em relação
+à frente, as velocidades são $3-2=1$ à esquerda e $1-2=-1$ à direita.
+As características chegam à frente dos dois lados.
+
+\clearpage
+\section{Equações de Einstein e geometria de Alcubierre}
+\label{sec:alc}
+\paragraph{Ideia central.} Uma sequência de mapas espaciais pode registrar como as distâncias de um modelo mudam com o tempo. No modelo de Alcubierre, a alteração é concentrada numa região que se desloca. A figura mostra o centro e os níveis dessa alteração.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[ColecaoClaro!49,rounded corners=5pt] (-3.50,-1.26) rectangle (3.56,1.45);
+\draw[eixo] (-3.13,0)--(3.03,0) node[right] {$x$};
+\draw[eixo] (0,-1.07)--(0,1.07) node[above] {$y$};
+\foreach \r/\pol in {.55/dotted,.78/dashed,1/solid}
+  {\draw[ColecaoAzul,\pol] (0,0) circle (\r);}
+\filldraw[fill=DouradoNota!36,draw=DouradoNota] (-.36,-.14)--(.42,0)--(-.36,.14)--cycle;
+\draw[destaque,-{Stealth[length=2.6mm]}] (.57,.28)--(2.25,.28) node[midway,above] {$v_s$};
+\end{tikzpicture}}
+\caption{No plano \(x\)--\(y\), as curvas indicam níveis de \(f(r_s)\). A nave marca o centro neste modelo matemático.}
+\label{fig:bolha-superior}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1.93cm,y=2.05cm,font=\small]
+  \fill[ColecaoClaro!60] (-1,0) rectangle (1,1.08);
+  \draw[eixo] (-2.32,0)--(2.38,0) node[right] {$\xi$};
+  \draw[eixo] (0,0)--(0,1.22) node[above] {$f$};
+  \draw[ColecaoAzul!55,dashed] (-1,0)--(-1,1.08);
+  \draw[ColecaoAzul!55,dashed] (1,0)--(1,1.08);
+  % Amostras do perfil f para sigma*R=3.5.
+  \draw[destaque,smooth] plot coordinates {
+    (-2.25,0.0001587) (-2.20,0.0002252) (-2.15,0.0003196) (-2.10,0.0004534) (-2.05,0.0006434)
+    (-2.00,0.0009127) (-1.95,0.0012947) (-1.90,0.0018363) (-1.85,0.0026038) (-1.80,0.0036910)
+    (-1.75,0.0052297) (-1.70,0.0074050) (-1.65,0.0104758) (-1.60,0.0148010) (-1.55,0.0208744)
+    (-1.50,0.0293657) (-1.45,0.0411663) (-1.40,0.0574288) (-1.35,0.0795835) (-1.30,0.1092959)
+    (-1.25,0.1483173) (-1.20,0.1981770) (-1.15,0.2596980) (-1.10,0.3324175) (-1.05,0.4141364)
+    (-1.00,0.5009119) (-0.95,0.5876872) (-0.90,0.6694058) (-0.85,0.7421248) (-0.80,0.8036448)
+    (-0.75,0.8535032) (-0.70,0.8925227) (-0.65,0.9222322) (-0.60,0.9443829) (-0.55,0.9606397)
+    (-0.50,0.9724321) (-0.45,0.9809119) (-0.40,0.9869689) (-0.35,0.9912708) (-0.30,0.9943085)
+    (-0.25,0.9964370) (-0.20,0.9979092) (-0.15,0.9989020) (-0.10,0.9995357) (-0.05,0.9998874)
+    (0.00,1.0000000) (0.05,0.9998874) (0.10,0.9995357) (0.15,0.9989020) (0.20,0.9979092)
+    (0.25,0.9964370) (0.30,0.9943085) (0.35,0.9912708) (0.40,0.9869689) (0.45,0.9809119)
+    (0.50,0.9724321) (0.55,0.9606397) (0.60,0.9443829) (0.65,0.9222322) (0.70,0.8925227)
+    (0.75,0.8535032) (0.80,0.8036448) (0.85,0.7421248) (0.90,0.6694058) (0.95,0.5876872)
+    (1.00,0.5009119) (1.05,0.4141364) (1.10,0.3324175) (1.15,0.2596980) (1.20,0.1981770)
+    (1.25,0.1483173) (1.30,0.1092959) (1.35,0.0795835) (1.40,0.0574288) (1.45,0.0411663)
+    (1.50,0.0293657) (1.55,0.0208744) (1.60,0.0148010) (1.65,0.0104758) (1.70,0.0074050)
+    (1.75,0.0052297) (1.80,0.0036910) (1.85,0.0026038) (1.90,0.0018363) (1.95,0.0012947)
+    (2.00,0.0009127) (2.05,0.0006434) (2.10,0.0004534) (2.15,0.0003196) (2.20,0.0002252)
+    (2.25,0.0001587)
+  };
+  \foreach \p in {-1,0,1}{\node[below] at (\p,0) {$\p$};}
+  \node[anchor=west,text=ColecaoAzul] at (1.15,.83) {$\sigma R=3{,}5$};
+\end{tikzpicture}}
+\caption{Perfil da Eq.~\eqref{eq:perfil-alc} no eixo $y=z=0$.
+A coordenada adimensional é $\xi=(x-x_s)/R$ e $r_s=R\abs{\xi}$.}
+\label{fig:perfil-alc}
+\end{minipage}
+\end{figure}
+
+\paragraph{Para aprofundar.} Na relatividade geral, a métrica $g_{\mu\nu}$ determina intervalos de
+espaço-tempo. Os índices gregos percorrem as quatro coordenadas.
+O tensor de Einstein $G_{\mu\nu}$ vem da curvatura da métrica e $T_{\mu\nu}$ descreve
+a energia e o momento da matéria. Sem constante cosmológica, as equações são
+\begin{equation}
+  G_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu},
+  \label{eq:einstein}
+\end{equation}
+onde $G$ é a constante gravitacional e $c$ é a velocidade da luz no
+vácuo. No vácuo, $T_{\mu\nu}=0$.
+
+A decomposição do espaço-tempo em espaço mais tempo, chamada formalismo $3+1$, usa fatias espaciais rotuladas por um tempo $t$. Em unidades $c=1$, uma métrica da forma
+proposta por Alcubierre pode ser escrita como \cite{alcubierre}
+\begin{equation}
+  \dd s^2=-\dd t^2+[\dd x-\beta\,\dd t]^2+\dd y^2+\dd z^2,
+  \qquad
+  \beta=v_s(t) f(r_s).
+  \label{eq:warp}
+\end{equation}
+Aqui $x_s(t)$ é a posição do centro no eixo $x$, $v_s=\dd x_s/\dd t$,
+$r_s=\sqrt{(x-x_s)^2+y^2+z^2}$ e $f(r_s)$ é um perfil suave que vale
+$1$ no centro e tende a zero longe dele. Adotamos $\beta$ como a
+função que aparece com o sinal de menos em \eqref{eq:warp}. Na trajetória central, $\dd x=v_s\,\dd t$ e $\dd y=\dd z=0$,
+logo $\dd s^2=-\dd t^2$: a trajetória é localmente temporal.
+O perfil proposto por Alcubierre, com $R>0$ e $\sigma>0$, é
+\begin{equation}
+  f(r_s)=\frac{\tanh[\sigma(r_s+R)]-\tanh[\sigma(r_s-R)]}
+                   {2\tanh(\sigma R)} .
+  \label{eq:perfil-alc}
+\end{equation}
+$R$ indica a escala do raio e $\sigma$ controla a espessura da
+transição. A Fig.~\ref{fig:perfil-alc} mostra um corte axial.
+
+
+
+\paragraph{A redução do tipo Burgers.}
+Na classe estudada em \cite{dust}, a hipótese de matéria sem pressão
+e as restrições do modelo levam a densidade nula e a $\beta(t,x)$.
+A equação remanescente impõe
+$\partial_x[\beta_t+\partial_x(\beta^2/2)]=0$. Integrar em $x$ dá
+\begin{equation}
+  \beta_t+\partial_x\!\left(\frac{\beta^2}{2}\right)=h(t).
+  \label{eq:burgerswarp}
+\end{equation}
+Com $h\equiv0$, obtém-se Burgers invíscida. Como $\beta$ depende só
+de $t$ e $x$, trata-se de uma redução planar. Interpretar uma
+descontinuidade de $\beta$ exige condições de junção para a métrica.
+Na geometria original, que depende das três coordenadas espaciais, há violação de condições
+clássicas de energia \cite{alcubierre}.
+
+\FechoNota{A escala do perfil}{
+No corte da Fig.~\ref{fig:perfil-alc}, $f(0)=1$ e
+$f(R)\approx0{,}50$ para $\sigma R=3{,}5$. Longe do centro,
+$f$ se aproxima de zero e o termo $\beta\,\dd t$ na métrica
+se torna desprezível.}
+
+\clearpage
+\section{Equação de Black--Scholes}
+\label{sec:bs}
+\begingroup
+% Local spacing for the taller price-path plot.
+\setlength{\intextsep}{2pt}
+\captionsetup{skip=3pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{1pt plus 1pt}
+\setlength{\belowdisplayshortskip}{2pt plus 1pt}
+\setlength{\skip\footins}{6pt plus 3pt minus 2pt}
+\paragraph{Ideia central.} Um contrato pode dar o direito de comprar uma ação por um preço já fixado. Na data combinada, esse direito tem valor positivo se a ação custar mais do que o preço do contrato. Antes dessa data, o valor depende de como o preço do ativo pode evoluir.
+
+\FiguraNova{%
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.8cm,axis lines=left,
+ ymin=.52,ymax=1.75,ytick={.75,1,1.25,1.5},
+ xmin=0,xmax=1.02,xtick={0,.2,.4,.6,.8,1},
+ xlabel={$t/T$},ylabel={$S/E$},
+ tick label style={font=\scriptsize},label style={font=\small}]
+ \addplot[ColecaoAzul!42,densely dotted,forget plot] coordinates{(0,1)(1,1)};
+ \addplot[ColecaoAzul,thick,no marks] table[x=t,y=s1] {figuras/trajetorias_ativo.dat};
+ \addplot[DouradoNota,thick,dashed,no marks] table[x=t,y=s2] {figuras/trajetorias_ativo.dat};
+ \addplot[ColecaoCinza,thick,dotted,no marks] table[x=t,y=s3] {figuras/trajetorias_ativo.dat};
+\end{axis}
+\end{tikzpicture}}
+{Três trajetórias geométricas ilustrativas do preço do ativo em escala normalizada, geradas com semente fixa. A Figura~\ref{fig:bs} mostra o pagamento da opção em função do preço no vencimento.}{trajetorias-preco}
+
+Uma opção europeia de compra dá ao titular o direito de adquirir um
+ativo ao preço de exercício $E$ na data $T$. Seja $V(S,t)$ o preço
+da opção quando o ativo vale $S>0$ no instante $t$, $\sigma>0$ a
+volatilidade constante\footnote{Nesta seção, $\sigma$ é a volatilidade. Na
+Seção~\ref{sec:alc}, a mesma letra parametriza a espessura do perfil.}
+e $r$ a taxa constante livre de risco. No modelo
+clássico, com ativo sem dividendos, a equação é \cite{blackscholes}
+\begin{equation}
+  V_t+\frac{\sigma^2 S^2}{2}V_{SS}+rSV_S-rV=0,
+  \qquad V(S,T)=\max(S-E,0).
+  \label{eq:bs}
+\end{equation}
+O modelo para a trajetória do ativo é estocástico. Sua hipótese de
+não arbitragem conduz a uma EDP determinística para a função de preço.
+
+Para ver a relação com o calor, use o tempo restante $\vartheta=T-t$ e
+a coordenada $x=\log(S/E)$. Defina $W(x,\vartheta)=V(E\e^x,T-\vartheta)$ e
+$a=\sigma^2/2$, $b=r-a$. Como $SV_S=W_x$ e
+$S^2V_{SS}=W_{xx}-W_x$, segue que
+\begin{equation}
+  W_\vartheta=aW_{xx}+bW_x-rW.
+  \label{eq:bs-log}
+\end{equation}
+Finalmente, escreva $W(x,\vartheta)=\e^{-r\vartheta}u(x+b\vartheta,\vartheta)$.
+Então $u_\vartheta=a u_{yy}$ na variável $y=x+b\vartheta$. O termo de primeira
+derivada é absorvido pela translação e o termo em $W$ pelo fator
+exponencial. A condição em $t=T$ passa a ser um dado inicial em
+$\vartheta=0$. Gazizov e Ibragimov estudaram as simetrias de Lie da equação
+unidimensional e a transformação para o calor \cite{gazizov}.
+O resultado estabelece um isomorfismo entre as álgebras de simetrias
+pontuais dos dois modelos, com seis geradores no setor finito e uma
+parte de dimensão infinita.
+
+\begin{figure}[H]
+\centering
+\scalebox{.66}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!46,rounded corners=6pt] (-.25,-.39) rectangle (13.55,5.39);
+ \node[font=\bfseries,text=ColecaoTitulo] at (6.7,4.94) {O contrato no vencimento};
+ \begin{scope}[shift={(1.05,.55)},x=4.45cm,y=3.1cm]
+   \draw[eixo] (0,0)--(1.89,0) node[right] {$S/E$};
+   \draw[eixo] (0,0)--(0,1.11) node[above] {$V(S,T)/E$};
+   \draw[curva,line width=1.55pt] (0,0)--(1,0)--(1.81,.81);
+   \draw[ColecaoAzul!50,dashed] (1,0)--(1,.97);
+   \draw[destaque,thin,dashed] (0,.5)--(1.5,.5)--(1.5,0);
+   \fill[DouradoNota] (1.5,.5) circle[radius=2pt];
+   \node[below] at (1,0) {$1$};
+   \node[below] at (1.5,0) {$1{,}5$};
+   \node[left] at (0,.5) {$0{,}5$};
+ \end{scope}
+ \draw[ColecaoAzul!22] (10.1,.29)--(10.1,4.46);
+ \node[align=left,anchor=west,text width=2.82cm,text=ColecaoTitulo] at (10.39,2.52)
+   {$S\leq E$: valor nulo.\\[6pt]
+    $S>E$: cada real a mais no ativo soma um real ao valor da opção.};
+\end{tikzpicture}}
+\caption{A condição terminal da Eq.~\eqref{eq:bs} para uma opção europeia
+de compra, em unidades de $E$. O ponto marcado corresponde a $S=1{,}5E$.}
+\label{fig:bs}
+\end{figure}
+
+A equação do calor propaga para $\vartheta>0$ o pagamento que tem um canto
+em $S=E$. A difusão no logaritmo do preço do ativo suaviza esse canto.
+
+\FechoNota{Da condição final ao dado inicial}{
+Se $E=100$ e o ativo termina em $S=150$, a opção de compra vale
+$50$ no vencimento. Se termina em $S=80$, vale zero. Esses são pontos
+do gráfico da Fig.~\ref{fig:bs}. Ao calcular o preço antes de $T$,
+a transformação para a equação do calor parte desse gráfico inteiro,
+e a difusão depende da volatilidade $\sigma$.}
+
+\clearpage
+\endgroup
+\section{O primeiro teorema de Noether}
+\label{sec:noether}
+\paragraph{Ideia central.} Uma criança no balanço alterna altura e velocidade. Em um pêndulo ideal, a energia muda de forma, enquanto o total permanece constante. O teorema de Noether relaciona uma conservação desse tipo a uma simetria das leis que governam o movimento.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!51,rounded corners=6pt] (-.25,-.18) rectangle (14.35,3.70);
+ \begin{scope}[shift={(3.65,2.96)}]
+  \fill[ColecaoTitulo] (0,0) circle(1.5pt);
+  \draw[ColecaoAzul!40,dashed] (-45:2.04) arc(-45:-135:2.04);
+  \foreach \a/\col in {-130/ColecaoAzul,-90/DouradoNota,-50/ColecaoAzul}{
+   \draw[\col] (0,0)--(\a:2.04);
+   \fill[\col] (\a:2.04) circle(2.85pt);
+  }
+  \node at (0,.34) {Pêndulo ideal};
+ \end{scope}
+ \begin{scope}[shift={(7.33,.48)},x=1cm,y=1.81cm]
+  \draw[eixo] (-.28,0)--(5.68,0);
+  \draw[eixo] (-.26,0)--(-.26,1.36) node[above] {$E/E_0$};
+  \draw[ColecaoAzul!45,dashed] (-.23,1)--(5.48,1);
+  \foreach \x/\U/\n in {.35/1/A,2.15/0/B,3.95/1/C}{
+   \fill[DouradoNota!75] (\x,0) rectangle ({\x+.85},{1-\U});
+   \fill[ColecaoAzul!68] (\x,{1-\U}) rectangle ({\x+.85},1);
+   \node[below] at ({\x+.425},0) {$\n$};}
+ \end{scope}
+ \node[text=ColecaoAzul] at (8.7,3.16) {potencial};
+ \node[text=DouradoNota] at (11.46,3.16) {cinética};
+ \node at (1.83,1.50) {$A$};
+ \node[ below] at (3.65,.82) {$B$};
+ \node at (5.47,1.50) {$C$};
+\end{tikzpicture}}
+{Em um pêndulo ideal, a energia potencial, medida a partir do ponto mais baixo, é máxima nos extremos \(A,C\). Em \(B\), a energia é cinética e o total vale \(E_0\) nos três instantes.}{pendulo-energia}
+
+Emmy Noether demonstrou que simetrias contínuas variacionais
+implicam leis de conservação \cite{noether}. Para coordenadas
+generalizadas $q_i(t)$, escrevemos $\dot q_i$ para suas velocidades
+e $L(q,\dot q,t)$ para o lagrangiano. A ação é
+\begin{equation}
+ \mathcal S[q]=\int_{t_1}^{t_2}L(q,\dot q,t)\,\dd t.
+ \label{eq:acao}
+\end{equation}
+Se $L$ não depende explicitamente de $q_j$, a equação de
+Euler--Lagrange para essa coordenada dá
+$\dd p_j/\dd t=0$, com $p_j=\partial L/\partial\dot q_j$.
+A conservação de energia lagrangiana decorre de outra simetria.
+Definindo $E=\sum_i p_i\dot q_i-L$, temos
+\begin{equation}
+ \frac{\dd E}{\dd t}=-\frac{\partial L}{\partial t}.
+ \label{eq:noether}
+\end{equation}
+Se $L$ é independente do tempo, essa derivada é nula
+nas soluções das equações do movimento.
+
+\begin{figure}[H]
+\centering
+\scalebox{.74}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[ColecaoClaro!47,rounded corners=6pt] (-.23,-.33) rectangle (13.48,5.4);
+  \node[inner sep=0pt] at (2.12,2.98) {\RetratoNota{emmy_noether}{3.88cm}};
+  \node[font=\bfseries,text=ColecaoTitulo] at (2.12,.68) {Emmy Noether};
+  \node[text=ColecaoCinza] at (2.12,.16) {1882--1935};
+  \draw[ColecaoAzul!22] (4.27,-.07)--(4.27,5.13);
+  \node[anchor=west,font=\bfseries,text=ColecaoTitulo] at (4.74,4.79) {Partícula em um potencial $U(y)$};
+  \draw[eixo] (5.28,1.34)--(12.53,1.34) node[right] {$x$};
+  \draw[eixo] (5.28,1.34)--(5.28,3.92) node[above] {$y$};
+  \foreach \r in {1.75,2.25,2.75,3.25}{
+    \draw[ColecaoAzul!36] (5.65,\r)--(12.24,\r);
+  }
+  \fill[DouradoNota] (7.1,2.48) circle (2.4pt);
+  \fill[DouradoNota] (10.22,2.48) circle (2.4pt);
+  \draw[destaque,-{Stealth[length=3mm]}] (7.28,2.48)--(10.04,2.48)
+    node[above,midway] {translação em $x$};
+  \node[text=ColecaoTitulo,anchor=west] at (4.77,.64)
+    {$x\mapsto x+\varepsilon\ :\ p_x$ constante};
+  \node[text=ColecaoTitulo,anchor=west] at (9.2,.64)
+    {$t\mapsto t+\varepsilon\ :\ E$ constante};
+\end{tikzpicture}}
+\caption{Emmy Noether, fotografia anterior a 1910 (cerca de 1900), autor desconhecido
+(\href{https://commons.wikimedia.org/wiki/File:Noether.jpg}{Wikimedia Commons}, domínio público).
+No painel, transladar o sistema na direção $x$ não altera o lagrangiano.}
+\label{fig:noether}
+\end{figure}
+
+Por exemplo, para uma partícula de massa $m$ no plano com
+potencial $U(y)$, temos $L=m(\dot x^2+\dot y^2)/2-U(y)$.
+A translação em $x$ conserva $p_x=m\dot x$. A invariância sob
+translação temporal conserva
+$E=m(\dot x^2+\dot y^2)/2+U(y)$. Uma força na direção $y$
+pode alterar $p_y$. O segundo teorema de Noether trata de
+simetrias parametrizadas por funções arbitrárias, como ocorre
+em teorias de calibre.
+
+\begin{figure}[H]
+\centering
+\scalebox{.66}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!47,rounded corners=6pt] (-.21,-.23) rectangle (13.48,4.19);
+ \node[font=\bfseries,text=ColecaoTitulo] at (6.66,3.81) {Troca entre energia cinética e potencial};
+ \begin{scope}[shift={(1.22,.58)},x=2.57cm,y=.97cm]
+   \draw[eixo] (0,0)--(3.54,0);
+   \draw[eixo] (0,0)--(0,2.84) node[above] {energia};
+   \draw[ColecaoAzul!56,dashed] (0,2.5)--(3.08,2.5);
+   \node[left] at (0,2.5) {$2{,}5$};
+   \fill[DouradoNota!65] (.64,0) rectangle (1.17,.5);
+   \fill[ColecaoAzul!59] (.64,.5) rectangle (1.17,2.5);
+   \fill[DouradoNota!65] (1.74,0) rectangle (2.27,1);
+   \fill[ColecaoAzul!59] (1.74,1) rectangle (2.27,2.5);
+   \node[below] at (.905,0) {$t=0$};
+   \node[below] at (2.005,0) {$t=1$};
+   \node[text=white] at (.905,1.52) {$2$};
+   \node[text=ColecaoTitulo] at (.905,.25) {$0{,}5$};
+   \node[text=white] at (2.005,1.79) {$1{,}5$};
+   \node[text=ColecaoTitulo] at (2.005,.5) {$1$};
+ \end{scope}
+ \draw[ColecaoAzul!22] (9.86,.15)--(9.86,3.36);
+ \fill[ColecaoAzul!59] (10.22,2.47) rectangle (10.54,2.68);
+ \node[anchor=west] at (10.69,2.57) {potencial};
+ \fill[DouradoNota!65] (10.22,1.59) rectangle (10.54,1.8);
+ \node[anchor=west] at (10.69,1.69) {cinética};
+\end{tikzpicture}}
+\caption{Exemplo em unidades tais que $m=g=1$, com $U(y)=y$,
+$y(0)=2$, $\dot y(0)=0$ e $\dot x(0)=1$. A energia total permanece
+$2{,}5$, embora suas duas parcelas mudem.}
+\label{fig:energia}
+\end{figure}
+
+\clearpage
+\section{Vetores de Killing}
+\label{sec:killing}
+\paragraph{Ideia central.} Girar um cilindro em torno do próprio eixo conserva as distâncias medidas em sua superfície. Um vetor de Killing descreve a direção infinitesimal de uma simetria geométrica assim. A figura mostra também o que acontece com uma hélice quando o cilindro é desenrolado.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!46,rounded corners=6pt] (-.20,-.20) rectangle (14.32,3.91);
+ \node[font=\bfseries] at (3.43,3.52) {Cilindro};
+ \node[font=\bfseries] at (10.35,3.52) {Superfície desenrolada};
+ \def\alturacilindro{2.36}
+ \def\alturainicial{.26}
+ \def\passohelice{1.20}
+ \begin{scope}[shift={(3.43,.53)}]
+  \draw[curva] (0,\alturacilindro) ellipse (1 and .17);
+  \draw[curva] (-1,0)--(-1,\alturacilindro) (1,0)--(1,\alturacilindro);
+  \draw[curva] (-1,0) arc (180:360:1 and .17);
+  \draw[ColecaoAzul!54,dashed] (1,0) arc (0:180:1 and .17);
+  \draw[ColecaoAzul!45] (-1,1.20) arc (180:360:1 and .17);
+  \draw[ColecaoAzul!30,dashed] (1,1.20) arc (0:180:1 and .17);
+  % The lower half of each projected circle is the visible half.
+  \draw[destaque,dashed,domain=360:540,samples=45,smooth]
+    plot ({cos(\x)},{\alturainicial+\passohelice*(\x-180)/360+.17*sin(\x)});
+  \draw[destaque,domain=180:360,samples=45,smooth]
+    plot ({cos(\x)},{\alturainicial+\passohelice*(\x-180)/360+.17*sin(\x)});
+  \draw[destaque,domain=540:720,samples=45,smooth]
+    plot ({cos(\x)},{\alturainicial+\passohelice*(\x-180)/360+.17*sin(\x)});
+  % Tangent at the frontmost point of the horizontal circle at height 1.20.
+  \draw[curva,-{Stealth[length=2.2mm]}]
+    (0,{1.20-.17})--(.52,{1.20-.17}) node[midway,below=1pt] {$K$};
+ \end{scope}
+ \draw[eixo] (5.34,1.80)--(6.72,1.80);
+ % One turn spans 2*pi for radius 1. Both unrolled axes use the same scale.
+ \begin{scope}[shift={(7.50,1.12)},x=.61cm,y=.61cm]
+  \draw[ColecaoAzul] (0,0) rectangle ({3*pi},\alturacilindro);
+  \draw[ColecaoAzul!48,dashed] ({2*pi},0)--({2*pi},\alturacilindro);
+  \draw[destaque] (0,\alturainicial)--({3*pi},{\alturainicial+1.5*\passohelice});
+  \draw[curva,-{Stealth[length=2.2mm]}] (2.28,1.76)--(3.90,1.76) node[right] {$K$};
+  \node[below] at ({pi},0) {Uma volta};
+  \node[below] at ({2.5*pi},0) {Meia volta};
+ \end{scope}
+\end{tikzpicture}}
+{Ao cortar e desenrolar lateralmente o cilindro, uma hélice de passo constante se torna uma reta. A hélice é uma geodésica do cilindro, e o campo de rotação \(K\) é um vetor de Killing da sua superfície.}{cilindro-geodesica}
+
+Uma isometria preserva a métrica. Um campo vetorial $K$ que gera
+uma família contínua de isometrias chama-se \emph{vetor de Killing}.
+\paragraph{Para aprofundar.} A derivada de Lie $\mathcal L_Kg$ mede a variação infinitesimal da
+métrica ao longo do fluxo de $K$. A condição é \cite{tong}
+\begin{equation}
+  \mathcal L_K g=0
+  \quad\Longleftrightarrow\quad
+  \nabla_\mu K_\nu+\nabla_\nu K_\mu=0,
+  \label{eq:killing}
+\end{equation}
+em que $\nabla$ é a derivada covariante associada à métrica. Para uma
+geodésica com vetor tangente $U^\mu=\dd x^\mu/\dd\lambda$
+e parâmetro afim $\lambda$, vale
+\begin{equation}
+  \frac{\dd}{\dd\lambda}(K_\mu U^\mu)
+  = U^\nu U^\mu\nabla_\nu K_\mu=0.
+  \label{eq:killingcharge}
+\end{equation}
+A equação da geodésica elimina a derivada covariante de $U$ ao longo
+da própria curva. O produto $U^\mu U^\nu$ é simétrico e seleciona a
+parte simétrica de $\nabla_\nu K_\mu$, que é nula em \eqref{eq:killing}.
+Por exemplo, no plano com métrica polar
+$\dd r^2+r^2\dd\theta^2$, os coeficientes são independentes de
+$\theta$. O campo $K=\partial_\theta$ gera rotações e a quantidade
+$r^2\dd\theta/\dd\lambda$ permanece constante ao longo de uma
+geodésica afim.
+
+\begin{figure}[H]
+\centering
+\scalebox{.68}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!45,rounded corners=7pt] (-.25,-.39) rectangle (13.55,6.07);
+ \node[font=\bfseries,text=ColecaoTitulo] at (6.7,5.62) {Simetria de rotação e momento angular};
+ \begin{scope}[shift={(4.18,2.52)}]
+   \draw[ColecaoAzul!36,dashed] (0,0) circle (1.54);
+   \draw[ColecaoAzul!22,dashed] (0,0) circle (2.21);
+   \draw[eixo] (-2.65,0)--(2.79,0) node[right] {$x$};
+   \draw[eixo] (0,-2.07)--(0,2.53) node[above] {$y$};
+   \draw[destaque,line width=1.35pt,-{Stealth[length=2.8mm]}]
+     (-2.45,1.05)--(2.32,1.05) node[right] {$U$};
+   \draw[curva] (0,0)--(1.126,1.05) node[below right,midway] {$r$};
+   \draw[curva,-{Stealth[length=2.6mm]}] (1.126,1.05)--(.42,1.807)
+     node[above left] {$K$};
+   \fill[ColecaoTitulo] (1.126,1.05) circle (1.55pt);
+   \node[below right] at (0,0) {$O$};
+ \end{scope}
+ \draw[ColecaoAzul!26] (8.12,.3)--(8.12,5.2);
+ \node[anchor=west,align=left,text width=4.68cm,text=ColecaoTitulo] at (8.48,3.31)
+   {A linha ocre é uma geodésica retilínea.\\[10pt]
+    $U$ é tangente à geodésica. O campo $K$ é tangente à órbita de rotação.};
+ \node[anchor=west,text=DouradoNota] at (8.48,1.43)
+   {$K\cdot U=x\dot y-y\dot x$.};
+\end{tikzpicture}}
+\caption{No plano, o campo $K=-y\partial_x+x\partial_y$ gera
+rotações. Seu produto escalar com $U$ permanece constante
+ao longo da geodésica. Os círculos tracejados são órbitas da rotação.}
+\label{fig:killing}
+\end{figure}
+
+Para uma versão concreta, tome $x=\lambda$ e $y=b$, com $b$
+constante. Então $U=(1,0)$ e $K=(-b,\lambda)$, de modo
+que $K\cdot U=-b$. A Fig.~\ref{fig:killing} permite
+distinguir a curva ao longo da qual se conserva a quantidade
+da família de curvas gerada pela simetria que a produz.
+
+\FechoNota{A coordenada ausente}{
+Ao escrever a métrica do plano em coordenadas polares, o ângulo
+$\theta$ está ausente dos coeficientes, embora $\dd\theta$ apareça.
+Por isso, deslocar $\theta$ por uma constante preserva a métrica.
+A mesma ideia, aplicada a uma métrica independente de $t$, ajuda
+a procurar uma quantidade conservada associada a translações no tempo.}
+
+\clearpage
+\section{Projeção estereográfica e esfera de Riemann}
+\label{sec:estereo}
+\paragraph{Ideia central.} Uma sombra produzida por uma fonte pontual mostra como uma reta pode ligar um ponto de um objeto à sua imagem num plano. Aqui as retas saem do polo norte de uma esfera. A posição de cada imagem depende da altura do ponto em relação ao plano equatorial.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!47,rounded corners=6pt] (-.23,-.21) rectangle (14.34,4.82);
+ \begin{scope}[shift={(4.02,2.30)},scale=1.50]
+  \fill[ColecaoAzul!9] (-1.68,-.30)--(2.58,-.30)--(3.07,.30)--(-1.18,.30)--cycle;
+  \draw[ColecaoAzul!41] (-1.68,-.30)--(2.58,-.30)--(3.07,.30)--(-1.18,.30)--cycle;
+  \draw[ColecaoAzul!56] (0,0) ellipse (1 and .24);
+  \draw[curva] (0,0) circle (1);
+  \draw[destaque] (0,1)--(-1,0) (0,1)--(2,0);
+  \draw[destaque,densely dashed] (0,1)--(0,-1);
+  \foreach \x/\y in {0/1,-1/0,.8/.6,2/0,0/0,0/-1}{\fill[DouradoNota] (\x,\y) circle (1.6pt);}
+  \node[above] at (0,1) {$N$}; \node[below] at (0,-1) {$S$};
+  \node[left] at (-1,0) {$Q$}; \node[above right] at (.8,.6) {$P$};
+  \node[below right] at (0,0) {$0$}; \node[below right] at (2,0) {$z_P$};
+ \end{scope}
+ \node[anchor=west,text width=4.1cm,align=left] at (9.15,3.33) {$S$ vai para a origem do plano.};
+ \node[anchor=west,text width=4.1cm,align=left] at (9.15,2.38) {$Q$ já está no equador, no círculo unitário.};
+ \node[anchor=west,text width=4.1cm,align=left] at (9.15,1.33) {$P$ tem altura $3/5$ e sua imagem tem módulo $2$.};
+\end{tikzpicture}}
+{Perspectiva esquemática da esfera e do plano equatorial, com raios que partem de \(N\). A altura maior de \(P\) afasta sua projeção da origem.}{projecao-raios}
+
+Considere a esfera unitária $X^2+Y^2+Z^2=1$ em $\RR^3$ e o polo
+norte $N=(0,0,1)$. Para um ponto $P=(X,Y,Z)\ne N$, a reta que
+passa por $N$ e $P$ cruza o plano $Z=0$ no ponto de coordenadas
+$(X/(1-Z),Y/(1-Z),0)$. Identificando esse plano com $\CC$, temos
+\cite{estereo}
+\begin{equation}
+  z=\frac{X+\mathrm{i}Y}{1-Z},\qquad
+  (X,Y,Z)=\frac{(2\RePart z,\,2\ImPart z,\,\abs{z}^2-1)}
+                  {1+\abs{z}^2}.
+  \label{eq:estereo}
+\end{equation}
+Para verificar a primeira igualdade, parametrize a reta por
+$N+\lambda(P-N)$. A terceira coordenada se anula para
+$\lambda=1/(1-Z)$. Quando $P$ tende ao polo norte, $\abs{z}$ cresce
+sem limite. Acrescentar um único ponto $\infty$ ao plano complexo
+permite representar toda a esfera, a \emph{esfera de Riemann}.
+A projeção preserva localmente ângulos, propriedade chamada de
+conformidade. A Fig.~\ref{fig:estereo} mostra a construção em um
+corte que contém a reta de projeção.
+
+\begin{figure}[H]
+\centering
+\scalebox{.74}{\begin{tikzpicture}[x=2.15cm,y=2.15cm,font=\small]
+  \fill[ColecaoClaro!52] (0,0) circle[radius=1];
+  \draw[curva] (0,0) circle[radius=1];
+  \draw[eixo] (-1.37,0)--(3.35,0) node[below right] {plano $Z=0$};
+  \draw[eixo] (0,-1.15)--(0,1.26) node[above] {$Z$};
+  \draw[destaque] (0,1)--(3,0);
+  \fill[ColecaoTitulo] (0,1) circle[radius=1.6pt] node[above left] {$N$};
+  \fill[DouradoNota] (.6,.8) circle[radius=1.65pt] node[above right] {$P$};
+  \fill[DouradoNota] (3,0) circle[radius=1.65pt] node[above right] {$z$};
+  \node[below left,text=ColecaoCinza] at (0,0) {$0$};
+\end{tikzpicture}}
+\caption{Corte meridiano da projeção estereográfica. O ponto complexo
+$z$ é a interseção da reta $NP$ com o plano equatorial.}
+\label{fig:estereo}
+\end{figure}
+
+A relação entre o raio no plano complexo e a altura na esfera é
+\begin{equation}
+  \abs{z}^2
+  =\frac{X^2+Y^2}{(1-Z)^2}
+  =\frac{1+Z}{1-Z}.
+  \label{eq:raio-estereo}
+\end{equation}
+O polo sul vai para a origem e o equador vai para o círculo
+unitário. Se $Z$ é fixo, cada círculo de latitude vai para
+um círculo centrado na origem. Por exemplo, a latitude $Z=3/5$
+vai para $\abs{z}=2$. Esses exemplos dão uma maneira simples de
+verificar a escala do desenho e da fórmula de projeção.
+
+\FechoNota{Três verificações no mapa}{
+Para $P=(0,0,-1)$, a projeção dá $z=0$. Para $P=(1,0,0)$, dá
+$z=1$. Para $P=(0,1,0)$, dá $z=\mathrm i$. Os dois últimos casos
+mostram como os eixos do plano equatorial correspondem às direções
+real e imaginária do plano complexo.}
+
+\clearpage
+\section{Série geométrica e o problema de Aquiles}
+\label{sec:geometrica}
+\paragraph{Ideia central.} Uma corrida pode ser descrita dividindo a perseguição em etapas cada vez mais curtas. Se cada etapa leva metade do tempo da anterior, os tempos formam uma série geométrica. O desenho indica por que é possível somar infinitas etapas e obter um tempo finito.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!50,rounded corners=6pt] (-.24,-.20) rectangle (14.36,3.13);
+ \begin{scope}[shift={(1.29,1.23)}]
+  \draw[eixo] (0,0)--(11.90,0) node[right] {$x$};
+  \foreach \x in {0,5.5,8.25,9.625,10.3125,11}{\draw[ColecaoAzul] (\x,.10)--(\x,-.10);}
+  \draw[curva,{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}] (0,.42)--(5.5,.42) node[above,midway] {$a$};
+  \draw[curva,{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}] (5.5,.65)--(8.25,.65) node[above,midway] {$a/2$};
+  \draw[curva,{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}] (8.25,.90)--(9.625,.90) node[above,midway] {$a/4$};
+  \draw[curva,{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}] (9.625,1.14)--(10.31,1.14) node[above,midway] {$a/8$};
+  \draw[destaque,dashed] (11,-.44)--(11,1.45);
+  \node[below,text=DouradoNota] at (11,-.41) {encontro};
+  \node[below] at (0,-.13) {Aquiles};
+  \node[below] at (5.5,-.13) {tartaruga no início};
+ \end{scope}
+\end{tikzpicture}}
+{No caso \(v_T/v_A=1/2\), Aquiles percorre \(a,a/2,a/4,\ldots\) para alcançar sucessivas posições anteriores da tartaruga. O ponto de encontro está a \(2a\) da origem.}{passos-aquiles}
+
+Se $q$ é uma razão real ou complexa e $q\ne1$, multiplicar a soma
+finita $S_n=\sum_{j=0}^n q^j$ por $1-q$ cancela os termos intermediários:
+\begin{equation}
+  S_n=\frac{1-q^{n+1}}{1-q},\qquad
+  \sum_{j=0}^{\infty}q^j=\frac{1}{1-q}\quad(\abs{q}<1).
+  \label{eq:geom}
+\end{equation}
+A condição $\abs{q}<1$ garante que $q^{n+1}\to0$. Se $\abs{q}\geq1$,
+os termos da série não tendem a zero. Em particular, os comprimentos
+$a,a/2,a/4,\ldots$, com $a>0$, somam $2a$.
+
+No problema de Aquiles e a tartaruga, suponha que a tartaruga comece
+com vantagem $d>0$, que Aquiles corra com velocidade constante $v_A$
+e que a tartaruga tenha velocidade $v_T<v_A$, ambas na mesma direção.
+O tempo inicial para Aquiles atingir o ponto de partida da tartaruga é
+$d/v_A$. Cada intervalo subsequente é multiplicado por $q=v_T/v_A$.
+Somando os tempos, obtém-se
+\begin{equation}
+  t_{\mathrm{encontro}}
+  =\frac{d}{v_A}\sum_{j=0}^{\infty}
+       \left(\frac{v_T}{v_A}\right)^j
+  =\frac{d}{v_A-v_T}.
+  \label{eq:aquiles}
+\end{equation}
+O mesmo resultado segue de igualar as posições $v_A t$ e $d+v_Tt$.
+A decomposição em infinitas etapas é compatível com um tempo total
+finito. No disco de Poincaré, a distância até a borda diverge por uma
+razão métrica, descrita a seguir.
+
+\begin{figure}[H]
+\centering
+\scalebox{.81}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!44,rounded corners=6pt] (-.24,-.43) rectangle (13.48,5.7);
+ \draw[ColecaoAzul!23] (6.53,.01)--(6.53,5.39);
+ \node[font=\bfseries,text=ColecaoTitulo] at (3.1,5.26) {Posições ao longo do tempo};
+ \node[font=\bfseries,text=ColecaoTitulo] at (9.98,5.26) {Somas dos intervalos};
+ \begin{scope}[shift={(.54,.53)},x=3.9cm,y=1.63cm]
+   \draw[eixo] (0,0)--(1.37,0) node[right] {$t$};
+   \draw[eixo] (0,0)--(0,2.6) node[above] {$x$};
+   \draw[curva] (0,0)--(1.23,2.46);
+   \draw[destaque] (0,1)--(1.23,2.23);
+   \draw[ColecaoAzul!54,dashed] (1,0)--(1,2)--(0,2);
+   \fill[DouradoNota] (1,2) circle (1.8pt);
+   \node[below] at (1,0) {$1$};
+   \node[left] at (0,2) {$2$};
+   \node[anchor=west,text=ColecaoAzul] at (.4,.46) {Aquiles};
+   \node[anchor=west,text=DouradoNota] at (.06,1.46) {Tartaruga};
+ \end{scope}
+ \begin{scope}[shift={(7.04,.53)},x=.89cm,y=3.52cm]
+   \draw[eixo] (0,0)--(6.62,0) node[right] {$n$};
+   \draw[eixo] (0,0)--(0,1.19) node[above] {$t_n$};
+   \draw[ColecaoAzul!58,dashed] (0,1)--(6.29,1);
+   \draw[curva] (0,0)--(1,.5)--(2,.75)--(3,.875)--(4,.9375)--(5,.96875)--(6,.984375);
+   \foreach \n/\t in {1/.5,2/.75,3/.875,4/.9375,5/.96875,6/.984375}{
+     \fill[DouradoNota] (\n,\t) circle (1.5pt);
+     \node[below] at (\n,0) {$\n$};
+   }
+   \node[left] at (0,1) {$1$};
+ \end{scope}
+\end{tikzpicture}}
+\caption{Exemplo com $d=1$, $v_A=2$ e $v_T=1$. À direita, a soma após
+$n$ etapas é $t_n=1-2^{-n}$, e o encontro ocorre em $t=1$.}
+\label{fig:aquiles}
+\end{figure}
+
+\FechoNota{Quanto tempo ainda falta?}{
+No exemplo da Fig.~\ref{fig:aquiles}, após seis etapas faltam
+$1-t_6=2^{-6}=1/64$ de unidade de tempo para o encontro.
+Em geral, o resto após $n$ etapas vale $2^{-n}$.
+A sequência de restos fornece uma estimativa do erro ao
+substituir a soma infinita por um número finito de parcelas.}
+
+\clearpage
+\section{Disco de Poincaré}
+\label{sec:poincare}
+\paragraph{Ideia central.} Em um mapa, duas distâncias iguais no papel podem representar distâncias diferentes no terreno. No disco de Poincaré, o fator de escala cresce perto da borda. O desenho permite comparar medidas euclidianas no papel com medidas hiperbólicas no modelo.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!46,rounded corners=6pt] (-.21,-.22) rectangle (14.30,4.27);
+ \node[inner sep=0] at (2.06,2.18) {\RetratoNota{henri_poincare}{3.23cm}};
+ \node at (2.06,.32) {Henri Poincaré};
+ \draw[ColecaoAzul!24] (4.06,.02)--(4.06,4.03);
+ \begin{scope}[shift={(6.33,1.99)}]
+  \fill[ColecaoAzul!10] (0,0) circle (1.72);
+  \draw[curva] (0,0) circle (1.72);
+  \foreach \a in {0,60,...,300}
+    {\begin{scope}[rotate=\a]
+      \draw[ColecaoAzul] (30:1.72) arc[start angle=120,end angle=240,radius={1.72*tan(30)}];
+    \end{scope}}
+  \foreach \a in {15,45,...,345}
+    {\begin{scope}[rotate=\a]
+      \draw[DouradoNota] (15:1.72) arc[start angle=105,end angle=255,radius={1.72*tan(15)}];
+    \end{scope}}
+  \foreach \a in {7.5,22.5,...,352.5}
+    {\begin{scope}[rotate=\a]
+      \draw[ColecaoAzul!48] (7.5:1.72) arc[start angle=97.5,end angle=262.5,radius={1.72*tan(7.5)}];
+    \end{scope}}
+ \end{scope}
+ \node[anchor=west,align=left,text width=4.8cm] at (8.64,2.19)
+   {Os arcos encontram a circunferência em ângulo reto. No desenho, arcos próximos à borda podem ocupar uma região euclidiana pequena.};
+\end{tikzpicture}}
+{Henri Poincaré, fotografia de Eugène Pirou, 1887 (\href{https://commons.wikimedia.org/wiki/File:Poincare.jpg}{Wikimedia Commons}, domínio público). O disco mostra um esquema de famílias de arcos geodésicos, com arcos menores junto à circunferência.}{poincare-esquema}
+
+O disco de Poincaré é o conjunto aberto $\abs{z}<1$ com a métrica
+hiperbólica de curvatura $-1$. Se $z=x+\mathrm{i}y$, seu elemento
+de comprimento é \cite{calegari}
+\begin{equation}
+  \dd s_{\mathrm{hip}}^2
+  =\frac{4(\dd x^2+\dd y^2)}{(1-x^2-y^2)^2}.
+  \label{eq:metrica-disco}
+\end{equation}
+Na coordenada radial \(\rho=\abs{z}\), qualquer caminho de \(0\) até um
+ponto de raio \(r\) tem comprimento pelo menos
+\(\int 2\abs{\dd\rho}/(1-\rho^2)\). A desigualdade usa \(\sqrt{\dd x^2+\dd y^2}\geq\abs{\dd\rho}\). O fator depende só de \(\rho\).
+Percursos que recuam radialmente acrescentam comprimento, de modo
+que essa integral é maior ou igual a \(\int_0^r2\,\dd\rho/(1-\rho^2)\).
+O segmento radial atinge o limite, pois segue sempre para fora e tem
+variação angular nula. A mesma estimativa vale para dois pontos de um
+raio. A extensão suave do raio pelo centro ao longo do raio oposto dá
+uma geodésica em cada diâmetro. A distância radial é
+\begin{equation}
+  d_{\mathrm{hip}}(0,r)=\int_0^r\frac{2\,\dd\rho}{1-\rho^2}
+  =\log\left(\frac{1+r}{1-r}\right)
+  \underset{r\to1^-}{\longrightarrow}+\infty.
+  \label{eq:poincare}
+\end{equation}
+O plano hiperbólico é homogêneo e isotrópico. Isometrias levam um ponto a outro e, fixado um ponto,
+levam uma direção a outra. O fator variável em
+\eqref{eq:metrica-disco} pertence à representação por coordenadas.
+
+Segmentos de diâmetro e arcos de círculos ortogonais à
+circunferência de borda representam geodésicas
+(Fig.~\ref{fig:disco}). A circunferência $\abs{z}=1$ não pertence ao plano hiperbólico. Ela
+fica a uma distância infinita de qualquer ponto interior e é um
+artefato da representação. A esfera de Riemann da
+Seção~\ref{sec:estereo} é a compactificação usual do plano complexo
+por um ponto e pode receber a métrica redonda de curvatura positiva.
+A preservação de ângulos nos dois modelos facilita comparar suas
+coordenadas e suas métricas.
+
+\begin{figure}[H]
+\centering
+\scalebox{.60}{\begin{tikzpicture}[x=2.2cm,y=2.2cm,font=\small]
+  \fill[ColecaoClaro!55] (0,0) circle[radius=1];
+  \draw[curva] (0,0) circle[radius=1];
+  \draw[ColecaoAzul!78,dashed] (-1,0)--(1,0);
+  \draw[destaque] (.8,.6) arc[start angle=126.8699,end angle=233.1301,radius=.75];
+  \fill[ColecaoTitulo] (0,0) circle[radius=1.3pt] node[below left] {$0$};
+  \fill[DouradoNota] ({1.25-sqrt(.75^2-.27^2)},.27) circle[radius=1.4pt] node[left] {$P$};
+  \fill[DouradoNota] ({1.25-sqrt(.75^2-.27^2)},-.27) circle[radius=1.4pt] node[left] {$Q$};
+  \begin{scope}[shift={(2.0,-.81)},x=.92cm,y=.405cm]
+    \draw[eixo] (0,0)--(3.15,0) node[right] {$r$};
+    \draw[eixo] (0,0)--(0,8.35) node[above] {$d_{\mathrm{hip}}(0,r)$};
+    \draw[ColecaoAzul!60,dashed] (2.76,0)--(2.76,7.65);
+    \draw[curva,domain=0:.997,samples=95,smooth]
+      plot ({2.76*\x},{ln((1+\x)/(1-\x))});
+    \node[below] at (0,0) {$0$};
+    \node[below] at (2.76,0) {$1$};
+  \end{scope}
+\end{tikzpicture}}
+\caption{À esquerda, duas geodésicas no disco: um diâmetro e o arco que
+passa por $P$ e $Q$. À direita, a distância radial da Eq.~\eqref{eq:poincare}.}
+\label{fig:disco}
+\end{figure}
+
+A dependência logarítmica é visível no gráfico. Em particular,
+$d_{\mathrm{hip}}(0,1/2)=\log3$ e $d_{\mathrm{hip}}(0,9/10)=\log19$.
+Um pequeno avanço radial perto da borda pode acrescentar
+mais comprimento hiperbólico do que um avanço euclidiano
+maior realizado perto do centro.
+
+\FechoNota{Pontos próximos no desenho}{
+No mesmo raio, passar de $r=0{,}9$ para $r=0{,}99$ acrescenta
+$\log(199/19)\approx2{,}35$ ao comprimento hiperbólico, embora
+a separação euclidiana no desenho seja $0{,}09$.
+De $r=0$ a $r=0{,}09$, o comprimento hiperbólico é apenas
+$\log(109/91)\approx0{,}18$.}
+
+\clearpage
+\section{Escoamento transônico}
+\label{sec:transonico}
+\paragraph{Ideia central.} O som de uma fonte móvel forma frentes de onda. Quando a fonte se move mais depressa que essas ondas, as frentes ficam limitadas por um cone. A velocidade local do som fornece a escala para classificar esse movimento.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!47,rounded corners=6pt] (-.22,-.22) rectangle (14.37,4.22);
+ \draw[ColecaoAzul!24] (7.05,0)--(7.05,3.99);
+ \node[font=\bfseries] at (3.30,3.87) {Fonte subsônica};
+ \node[font=\bfseries] at (10.71,3.87) {Fonte supersônica};
+ \begin{scope}[shift={(4.03,1.96)}]
+  \foreach \r in {.42,.85,1.28,1.67}
+    {\draw[ColecaoAzul!78] ({-.58*\r},0) circle (\r);}
+  \fill[DouradoNota] (0,0) circle (2pt);
+  \draw[destaque,-{Stealth}] (.1,0)--(1.35,0) node[right] {$v$};
+ \end{scope}
+ \begin{scope}[shift={(12.41,1.96)}]
+  \foreach \r in {.25,.49,.73,.97,1.21}
+    {\draw[ColecaoAzul!78] ({-2*\r},0) circle (\r);}
+  \fill[DouradoNota] (0,0) circle (2pt);
+  \draw[destaque,-{Stealth}] (.1,0)--(1,0) node[right] {$v$};
+  \draw[destaque] (-2.70,1.5588)--(0,0)--(-2.70,-1.5588);
+  \draw[ColecaoCinza,densely dashed] (-3.15,0)--(0,0);
+  \draw[destaque] (-1.14,0) arc(180:150:1.14);
+  \node[text=DouradoNota] at (-1.43,.48) {$\mu$};
+  \node[text=DouradoNota] at (-2.17,-1.69) {$\sin\mu=1/M$};
+ \end{scope}
+\end{tikzpicture}}
+{Em regime subsônico, as frentes circulares emitidas pela fonte móvel ficam aninhadas. Em regime supersônico, as tangentes delimitam o cone de Mach em três dimensões.}{cone-mach}
+
+O número de Mach é a razão $M=v/c_s$ entre o módulo $v$ da velocidade
+do fluido e a velocidade local do som $c_s$. Próximo de $M=1$,
+o escoamento é transônico. Em certas situações, regiões subsônicas
+e supersônicas coexistem, e choques podem aparecer \cite{nasa}.
+A compressibilidade é relevante nesse regime.
+
+Um modelo potencial transônico não estacionário estudado por
+Nail H. Ibragimov (1939--2018)~\cite{ibragimovbio} usa uma função
+$\Phi(x,y,t)$ e admite a forma \cite[Eq.~(7.1)]{ibragimov}
+\begin{equation}
+  2\Phi_{xt}+\Phi_x\Phi_{xx}+\Phi_{yy}=0.
+  \label{eq:trans}
+\end{equation}
+As variáveis são as do modelo reduzido. Para um perfil independente
+de $y$, coloque $u=\Phi_x/2$. Os dois termos restantes tornam-se
+$4u_t$ e $4u u_x$. A equação resultante é $u_t+u u_x=0$, a versão
+invíscida de Burgers. Aqui a correspondência vem de uma restrição
+explícita sobre o potencial. O cálculo complementa a redução
+gravitacional da Seção~\ref{sec:alc}: em cada caso, o termo não
+linear é o mesmo e a interpretação da função desconhecida vem
+do modelo de origem.
+
+\begin{figure}[H]
+\centering
+\scalebox{.72}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!42,rounded corners=7pt] (-.24,-.25) rectangle (13.47,6.06);
+ \node[font=\bfseries,text=ColecaoTitulo] at (6.62,5.64) {Escoamento acelerado em um bocal};
+ \fill[ColecaoAzul!12] (1,4.51) .. controls (3.45,4.54) and (4.06,3.61) .. (6.1,3.61)
+   .. controls (8.44,3.61) and (9.68,4.7) .. (12.11,4.72)
+   --(12.11,1.25) .. controls (9.68,1.27) and (8.44,2.36) .. (6.1,2.36)
+   .. controls (4.06,2.36) and (3.45,1.43) .. (1,1.46)--cycle;
+ \draw[curva,line width=1.25pt] (1,4.51) .. controls (3.45,4.54) and (4.06,3.61) .. (6.1,3.61)
+   .. controls (8.44,3.61) and (9.68,4.7) .. (12.11,4.72);
+ \draw[curva,line width=1.25pt] (1,1.46) .. controls (3.45,1.43) and (4.06,2.36) .. (6.1,2.36)
+   .. controls (8.44,2.36) and (9.68,1.27) .. (12.11,1.25);
+ \draw[DouradoNota,dashed,line width=1pt] (6.1,1.53)--(6.1,4.46)
+    node[above] {garganta};
+ \foreach \a/\b in {1.65/2.75,4.13/5.18,6.84/8.03,9.05/11.53}
+    {\draw[destaque,-{Stealth[length=2.9mm]}] (\a,2.98)--(\b,2.98);}
+ \node[text=ColecaoTitulo] at (2.66,.66) {Subsônico: $M<1$};
+ \node[text=DouradoNota] at (6.1,1.02) {$M=1$};
+ \node[text=ColecaoTitulo] at (10.48,.66) {Supersônico: $M>1$};
+\end{tikzpicture}}
+\caption{Esquema de um bocal convergente--divergente operando \cite{nasabocal} em um
+regime com garganta sônica e expansão supersônica. As setas indicam
+o sentido do escoamento.}
+\label{fig:transonico}
+\end{figure}
+
+O formato do bocal, por si só, não fixa o regime de operação. O
+esquema da Fig.~\ref{fig:transonico} pressupõe condições de pressão
+compatíveis com a garganta sônica. O objetivo do desenho é
+localizar a transição entre regimes. A Eq.~\eqref{eq:trans}
+descreve uma aproximação potencial em que se podem estudar
+matematicamente certas perturbações desse tipo de escoamento.
+
+\FechoNota{O som como escala local}{
+Se a velocidade do gás é $300\,\mathrm{m/s}$ e a velocidade local do
+som vale $340\,\mathrm{m/s}$, então $M\approx0{,}88$. Se ambas valem
+$300\,\mathrm{m/s}$, então $M=1$. O número de Mach depende
+da velocidade do escoamento e do estado local do gás,
+que determina $c_s$.}
+
+\clearpage
+\section{O problema de Basileia}
+\label{sec:basileia}
+\paragraph{Ideia central.} Considere quadrados com lados \(1,1/2,1/3,\ldots\). Suas áreas ficam pequenas o bastante para ter uma soma finita. O problema de Basileia é determinar o valor exato dessa soma.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!49,rounded corners=6pt] (-.22,-.23) rectangle (14.30,4.18);
+ \node[inner sep=0] at (2.05,2.08) {\RetratoNota{leonhard_euler}{3.16cm}};
+ \node at (2.05,.23) {Leonhard Euler};
+ \draw[ColecaoAzul!25] (4.02,.06)--(4.02,3.93);
+ \node[font=\bfseries] at (8.89,3.80) {Quadrados de lados \(1/n\)};
+ \pgfmathsetmacro{\posicaoBloco}{4.46}
+ \foreach \n in {1,...,6}{
+   \pgfmathsetmacro{\side}{2.6/\n}
+   \pgfmathsetmacro{\next}{\posicaoBloco+\side}
+   \filldraw[fill=ColecaoAzul!25,draw=ColecaoAzul]
+       (\posicaoBloco,.67) rectangle (\next,{.67+\side});
+   \node[font=\scriptsize,below] at ({\posicaoBloco+.5*\side},.64) {$1/\n^2$};
+   \pgfmathparse{\next+.26}\global\let\posicaoBloco\pgfmathresult
+ }
+\end{tikzpicture}}
+{Leonhard Euler, retrato de Jakob Emanuel Handmann, 1753, Kunstmuseum Basel (\href{https://commons.wikimedia.org/wiki/File:Leonhard_Euler_by_Handmann.png}{Wikimedia Commons}, domínio público). Cada quadrado contribui com área \(1/n^2\) para a soma de Basileia.}{euler-areas}
+
+O problema de Basileia pede o valor exato da soma dos inversos dos
+quadrados dos inteiros positivos. A identificação do problema
+corrige o trecho final da apresentação em vídeo. O resultado de
+Euler é \cite{euler,gangl,nistval}
+\begin{equation}
+  \zeta(2)=\sum_{n=1}^{\infty}\frac{1}{n^2}
+  =1+\frac{1}{2^2}+\frac{1}{3^2}+\cdots
+  =\frac{\pi^2}{6}.
+  \label{eq:basileia}
+\end{equation}
+A convergência segue da comparação com a integral de $x^{-2}$.
+Se $S_N=\sum_{n=1}^N 1/n^2$, a cauda é positiva e satisfaz
+\begin{equation}
+  0<\zeta(2)-S_N\leq\int_N^\infty x^{-2}\,\dd x=\frac{1}{N}.
+  \label{eq:cauda}
+\end{equation}
+Essa estimativa controla o erro, enquanto a Eq.~\eqref{eq:basileia}
+identifica a soma.
+
+\paragraph{Para aprofundar.} Uma prova por séries de Fourier usa
+$f(x)=x$ em $(-\pi,\pi)$, estendida periodicamente.
+Como $f$ é ímpar, só há coeficientes de seno. Por integração
+por partes, o coeficiente de $\sin(nx)$ é
+\begin{equation}
+  b_n=\frac{2}{\pi}\int_0^\pi x\sin(nx)\,\dd x
+      =\frac{2(-1)^{n+1}}{n}.
+  \label{eq:bn}
+\end{equation}
+A identidade de Parseval diz que a integral quadrática da função,
+com normalização $1/\pi$, é a soma dos quadrados desses
+coeficientes. Assim,
+\begin{equation}
+  \frac{1}{\pi}\int_{-\pi}^{\pi}x^2\,\dd x
+  =\frac{2\pi^2}{3}
+  =\sum_{n=1}^{\infty}b_n^2
+  =4\sum_{n=1}^{\infty}\frac{1}{n^2}.
+  \label{eq:parseval}
+\end{equation}
+Esta é uma demonstração por Fourier. A referência \cite{gangl}
+apresenta o contexto histórico e indica leituras sobre o resultado de Euler.
+
+\begin{figure}[H]
+\centering
+\scalebox{.62}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!45,rounded corners=6pt] (-.22,-.38) rectangle (13.52,4.86);
+ \draw[ColecaoAzul!23] (6.47,0)--(6.47,4.55);
+ \node[font=\bfseries,text=ColecaoTitulo] at (3.05,4.44) {Comparação com a integral};
+ \node[font=\bfseries,text=ColecaoTitulo] at (10,4.44) {Somas parciais};
+ \begin{scope}[shift={(.65,.41)},x=.94cm,y=3.07cm]
+   \draw[eixo] (.87,0)--(5.57,0) node[right] {$x$};
+   \draw[eixo] (1,0)--(1,1.14);
+   \foreach \n in {2,3,4,5}{
+     \pgfmathsetmacro{\yval}{1/(\n*\n)}
+     \filldraw[fill=DouradoNota!22,draw=DouradoNota] ({\n-1},0) rectangle (\n,\yval);
+     \node[below] at (\n,0) {$\n$};
+   }
+   \node[below] at (1,0) {$1$};
+   \draw[curva,domain=1:5.42,samples=85,smooth] plot (\x,{1/(\x*\x)});
+   \node[text=ColecaoAzul] at (3.56,.76) {$x^{-2}$};
+ \end{scope}
+ \begin{scope}[shift={(7.2,.41)},x=.85cm,y=1.95cm]
+   \draw[eixo] (0,0)--(6.27,0) node[right] {$N$};
+   \draw[eixo] (0,0)--(0,1.92) node[above] {$S_N$};
+   \draw[DouradoNota,dashed] (0,1.644934)--(6.08,1.644934);
+   \node[text=DouradoNota,below left] at (6.1,1.644934) {$\pi^2/6$};
+   \draw[curva] (1,1)--(2,1.25)--(3,1.361111)--(4,1.423611)
+     --(5,1.463611)--(6,1.491389);
+   \foreach \n/\v in {1/1,2/1.25,3/1.361111,4/1.423611,5/1.463611,6/1.491389}
+     {\fill[ColecaoAzul] (\n,\v) circle[radius=1.35pt];\node[below] at (\n,0) {$\n$};}
+ \end{scope}
+\end{tikzpicture}}
+\caption{As áreas $1/n^2$ dos retângulos à esquerda ficam abaixo de
+$x^{-2}$ entre $n-1$ e $n$. À direita, os primeiros valores de $S_N$
+se aproximam de $\pi^2/6$ por baixo.}
+\label{fig:basileia}
+\end{figure}
+
+\FechoNota{Lendo o erro no gráfico}{
+A soma até $N=6$ é aproximadamente $1{,}4914$.
+A Eq.~\eqref{eq:cauda} garante que ainda falta menos de $1/6$.
+Na Fig.~\ref{fig:basileia}, a diferença até o limite é a distância vertical
+entre o último ponto e a linha tracejada.}
+
+\clearpage
+\section{Números de Bernoulli}
+\label{sec:bernoulli}
+\paragraph{Ideia central.} Multiplicar duas expressões organizadas por potências faz cada coeficiente depender de poucos termos anteriores. Os números de Bernoulli podem ser construídos assim. A tabela mostra os primeiros passos e a ligação com os valores pares da função zeta.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!52,rounded corners=6pt] (-.24,-.25) rectangle (14.35,4.37);
+ \node[inner sep=0] at (2.14,2.18) {\RetratoNota{jacob_bernoulli}{3.20cm}};
+ \node at (2.14,.31) {Jacob Bernoulli};
+ \draw[ColecaoAzul!28] (4.15,0)--(4.15,4.10);
+ \node[inner sep=0,text=ColecaoTitulo] at (9.07,2.16)
+ {%
+ \renewcommand{\arraystretch}{1.23}
+ \begin{tabular}{@{}rll@{}}
+ \toprule
+ $n$ & Igualdade após multiplicar as séries & Resultado\\
+ \midrule
+ 0 & $B_0=1$ & $1$\\
+ 1 & $B_0+2B_1=0$ & $-1/2$\\
+ 2 & $B_0+3B_1+3B_2=0$ & $1/6$\\
+ 4 & $\sum_{k=0}^{4}\binom5k B_k=0$ & $-1/30$\\
+ 6 & $\sum_{k=0}^{6}\binom7k B_k=0$ & $1/42$\\
+ \bottomrule
+ \end{tabular}};
+\end{tikzpicture}}
+{Jacob Bernoulli, retrato de autor desconhecido, cerca de 1700 (\href{https://commons.wikimedia.org/wiki/File:JakobBernoulli.jpg}{Wikimedia Commons}, domínio público). Cada linha usa coeficientes anteriores para determinar o próximo valor indicado.}{bernoulli-coeficientes}
+
+Os números de Bernoulli $B_n$ são definidos pelos coeficientes
+da expansão em torno de $z=0$
+\begin{equation}
+  \frac{z}{\e^z-1}=\sum_{n=0}^{\infty}B_n\frac{z^n}{n!}
+  =1-\frac{z}{2}+\frac{z^2}{12}-\frac{z^4}{720}+\cdots .
+  \label{eq:bernoulli}
+\end{equation}
+O valor em $z=0$ é definido pelo limite. Na convenção da
+Eq.~\eqref{eq:bernoulli}, $B_1=-1/2$, $B_2=1/6$ e $B_4=-1/30$.
+Multiplicar a série por $\e^z-1$ e igualar os coeficientes aos de $z$
+dá $B_0=1$ e, para $n\geq1$, $\sum_{k=0}^{n}\binom{n+1}{k}B_k=0$.
+
+O resultado de Basileia é o primeiro da família de fórmulas
+para argumentos pares positivos \cite{nistber,nistval}
+\begin{equation}
+  \zeta(2m)=(-1)^{m+1}
+      \frac{B_{2m}(2\pi)^{2m}}{2(2m)!},
+  \qquad m=1,2,3,\ldots .
+  \label{eq:zetapares}
+\end{equation}
+Por exemplo, substituindo $m=2$ e $B_4=-1/30$, obtemos
+$\zeta(4)=\pi^4/90$. A fórmula dá valores exatos em pontos
+isolados da reta real. A questão de Riemann envolve zeros
+no plano complexo.
+
+\begin{figure}[H]
+\centering
+\scalebox{.73}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!45,rounded corners=6pt] (-.25,-.35) rectangle (13.55,6.65);
+ \node[font=\bfseries,text=ColecaoTitulo] at (6.65,6.19) {Dos coeficientes aos valores pares da zeta};
+ \begin{scope}[shift={(1.21,2.82)},x=1.68cm,y=2.61cm]
+   \draw[eixo] (-.19,0)--(6.6,0) node[right] {$n$};
+   \draw[eixo] (-.32,-.64)--(-.32,1.1) node[above left] {$B_n$};
+   \foreach \n/\v/\f in {0/1/1,1/-.5/{-1/2},2/.1666667/{1/6},3/0/0,4/-.0333333/{-1/30},5/0/0,6/.0238095/{1/42}}{
+     \ifdim\v pt=0pt
+       \fill[ColecaoAzul] (\n,0) circle[radius=1.5pt];
+       \node[above,text=ColecaoAzul] at (\n,.04) {$\f$};
+     \else
+       \filldraw[fill=DouradoNota!48,draw=DouradoNota] ({\n-.1},0) rectangle ({\n+.1},\v);
+       \node[anchor=south,text=ColecaoTitulo] at (\n,{max(\v,0)+.08}) {$\f$};
+     \fi
+     \node[anchor=north,text=ColecaoCinza] at (\n,-.76) {$\n$};
+   }
+ \end{scope}
+ \node[draw=ColecaoAzul!38,fill=white,rounded corners=3pt,text width=11.8cm,
+        align=center,inner sep=8pt,text=ColecaoTitulo] at (6.66,.36)
+   {$B_2=\frac16\ \Rightarrow\ \zeta(2)=\frac{\pi^2}{6}
+    \qquad B_4=-\frac1{30}\ \Rightarrow\ \zeta(4)=\frac{\pi^4}{90}$.};
+\end{tikzpicture}}
+\caption{Os primeiros números de Bernoulli na convenção da
+Eq.~\eqref{eq:bernoulli}. A potência de $\pi$ e a presença do
+fatorial na Eq.~\eqref{eq:zetapares} completam a relação com a zeta.}
+\label{fig:bernoulli}
+\end{figure}
+
+O padrão dos índices ímpares também se lê na função geradora:
+$z/(\e^z-1)+z/2$ é par. Assim, o único termo de potência ímpar na
+Eq.~\eqref{eq:bernoulli} é o termo linear. Em particular,
+$B_3=B_5=0$, como indicado no gráfico.
+
+\FechoNota{Por que os sinais se alternam na fórmula?}{
+Como cada parcela de $\zeta(2m)$ é positiva, a Eq.~\eqref{eq:zetapares}
+mostra que $(-1)^{m+1}B_{2m}>0$. Por isso $B_2$ e $B_6$ são positivos,
+enquanto $B_4$ é negativo. A escala das barras mostra o valor de
+$B_n$, antes da divisão por $n!$ na série geradora.}
+
+\clearpage
+\section{Séries de Dirichlet, função zeta e hipótese de Riemann}
+\label{sec:riemann}
+\paragraph{Ideia central.} Uma função pode ser estudada procurando os pontos em que seu valor se anula. No gráfico, cada marca corresponde a um zero encontrado na reta crítica da zeta. A hipótese de Riemann faz uma afirmação sobre todos os zeros não triviais no plano complexo.
+
+\FiguraNova{%
+\begin{minipage}[c]{.21\linewidth}\centering
+\RetratoNota{bernhard_riemann}{3.47cm}\\[3pt]\small Bernhard Riemann
+\end{minipage}\hfill
+\begin{minipage}[c]{.76\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=3.75cm,axis lines=left,xmin=0,xmax=35,
+ ymin=0,xtick={0,5,...,35},xlabel={$t$},ylabel={$\abs{\zeta(1/2+\mathrm{i}t)}$},
+ tick label style={font=\scriptsize},label style={font=\small},clip=false]
+ \addplot[ColecaoAzul,thick,no marks] table[x=t,y=valor] {figuras/zeta_reta_critica.dat};
+ \addplot[only marks,mark=*,DouradoNota,mark size=1.55pt] table[x=t,y=valor] {figuras/zeros_zeta.dat};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}}
+{Bernhard Riemann, fotografia de 1863, autor desconhecido (\href{https://commons.wikimedia.org/wiki/File:Georg_Friedrich_Bernhard_Riemann.jpeg}{Wikimedia Commons}, domínio público). Valores de \(\abs{\zeta(1/2+\mathrm{i}t)}\) calculados com \texttt{mpmath} a 35 dígitos de trabalho e passo \(0{,}05\), com os primeiros zeros marcados separadamente.}{zeta-grafico}
+
+Uma série de Dirichlet ordinária é uma expressão da forma
+$\sum_{n\geq1}a_n n^{-s}$, em que $s\in\CC$ e $(a_n)$ é uma
+sequência de coeficientes. Definimos $n^{-s}=\e^{-s\log n}$, com
+o logaritmo real de $n$. Quando $a_n=1$ para todo $n$, obtemos
+a função zeta de Riemann no seu semiplano de convergência
+absoluta \cite{nistdef}:
+\begin{equation}
+  \zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^{s}},
+  \qquad \RePart(s)>1.
+  \label{eq:dirichlet}
+\end{equation}
+De fato, $\abs{n^{-s}}=n^{-\RePart(s)}$ e a série de módulos
+converge quando $\RePart(s)>1$.
+
+\paragraph{Para aprofundar.} A função tem continuação
+meromorfa a $\CC$, com um polo simples em $s=1$. Uma
+continuação meromorfa estende a função de forma analítica,
+admitindo polos isolados. Usamos a mesma notação $\zeta$
+para essa extensão.
+
+Os zeros nos inteiros pares negativos são chamados de
+triviais. Os zeros não triviais estão na \emph{faixa
+crítica} $0<\RePart(s)<1$. A hipótese de Riemann afirma
+que todos eles estão na \emph{reta crítica}
+$\RePart(s)=1/2$ \cite{clay}. Em termos lógicos,
+\begin{equation}
+  \zeta(s)=0\ \text{e}\ 0<\RePart(s)<1
+  \qquad\Longrightarrow\qquad
+  \RePart(s)=\tfrac12 .
+  \label{eq:rh}
+\end{equation}
+A implicação é a conjectura. Os cinco primeiros zeros positivos marcados na figura têm partes imaginárias próximas de \(14{,}13\), \(21{,}02\), \(25{,}01\), \(30{,}42\) e \(32{,}94\). O cálculo mostra somente esses pontos da reta crítica. A Fig.~\ref{fig:riemann} distingue
+a faixa, a reta e o polo. A hipótese de Riemann generalizada,
+em sua formulação para caracteres de Dirichlet, transfere a
+pergunta sobre a reta crítica para as funções $L$ de
+Dirichlet \cite{nistL}.
+
+\begin{figure}[H]
+\centering
+\scalebox{.66}{\begin{tikzpicture}[x=1.36cm,y=1.0cm,font=\small]
+  \fill[ColecaoClaro!85] (0,-1.36) rectangle (1,1.36);
+  \draw[ColecaoAzul!65,densely dashed] (1,-1.36)--(1,1.36);
+  \draw[destaque,densely dashed] (.5,-1.36)--(.5,1.36);
+  \draw[eixo] (-4.45,0)--(2,0) node[right] {$\RePart(s)$};
+  \draw[eixo] (0,-1.41)--(0,1.62) node[above] {$\ImPart(s)$};
+  \foreach \p in {-4,-2} {
+    \fill[ColecaoAzul] (\p,0) circle[radius=1.7pt];
+    \node[below] at (\p,-.06) {$\p$};
+  }
+  \node[below left] at (0,0) {$0$};
+  \draw[DouradoNota,fill=white,line width=.9pt] (1,0) circle[radius=2.5pt];
+  \node[below right] at (1,0) {$1$};
+  \node[text=ColecaoAzul] at (-3,1.01) {zeros triviais};
+  \node[text=DouradoNota,anchor=west] (critical) at (1.21,1.16) {reta $\RePart(s)=1/2$};
+  \draw[DouradoNota,thin] (.5,1.05)--(critical.west);
+\end{tikzpicture}}
+\caption{Faixa crítica sombreada, reta crítica tracejada em ocre
+e polo em $s=1$ indicado pelo círculo aberto. Os pontos preenchidos
+mostram dois zeros triviais.}
+\label{fig:riemann}
+\end{figure}
+
+A comparação entre $s=1$ e $s=2$ é instrutiva. Em $s=2$,
+a série é convergente e dá a soma de Basileia. Em $s=1$,
+a série harmônica diverge e a continuação meromorfa tem
+um polo. A Figura~\ref{fig:riemann} distingue visualmente
+o polo de um zero.
+
+\FechoNota{O que pode ser lido no plano complexo}{
+Para $s=2+\mathrm i t$, cada termo da série de Dirichlet tem módulo
+$1/n^2$, independentemente de $t$. A convergência absoluta nesse
+caso se verifica pela série de Basileia. Já na reta
+$\RePart(s)=1/2$, a formulação da hipótese usa a continuação
+meromorfa da função.}
+
+\clearpage
+\section{Econofísica e distribuições de renda}
+\label{sec:econo}
+\paragraph{Ideia central.} Para comparar rendas, podemos separar uma população ordenada em cinco partes com o mesmo número de pessoas. Depois verificamos que fração da renda cada parte recebe. A curva acumulada mostra como essas parcelas se concentram.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!47,rounded corners=6pt] (-.24,-.25) rectangle (14.34,4.10);
+ \draw[ColecaoAzul!25] (7.04,.06)--(7.04,3.91);
+ \node[font=\bfseries] at (3.36,3.75) {Fatia da renda por quintil};
+ \node[font=\bfseries] at (10.67,3.75) {Fatia acumulada da renda};
+ \begin{scope}[shift={(1.02,.55)},x=.93cm,y=.056cm]
+  \draw[eixo] (0,0)--(5.56,0);
+  \draw[eixo] (0,0)--(0,49) node[left=1pt] {\%};
+  \foreach \g/\v/\col in {1/5/ColecaoAzul!42,2/10/ColecaoAzul!58,3/15/ColecaoAzul!73,4/25/DouradoNota!68,5/45/DouradoNota}{
+   \fill[\col] ({\g-.27},0) rectangle ({\g+.27},\v);
+   \node[above,font=\scriptsize] at (\g,\v) {$\v$};
+   \node[below,font=\scriptsize] at (\g,0) {$Q_{\g}$};
+  }
+ \end{scope}
+ \begin{scope}[shift={(7.98,.55)},x=5.05cm,y=2.62cm]
+  \draw[eixo] (0,0)--(1.1,0) node[right] {$p$};
+  \draw[eixo] (0,0)--(0,1.14) node[left=1pt] {$L(p)$};
+  \draw[ColecaoCinza,dashed] (0,0)--(1,1);
+  \foreach \a/\b/\x/\y/\col in {0/0/.2/.05/ColecaoAzul!42,.2/.05/.4/.15/ColecaoAzul!58,.4/.15/.6/.30/ColecaoAzul!73,.6/.30/.8/.55/DouradoNota!68,.8/.55/1/1/DouradoNota}{
+   \draw[\col,line width=1.7pt] (\a,\b)--(\x,\y);
+   \fill[\col] (\x,\y) circle (1.45pt);
+  }
+  \node[below] at (1,0) {$1$};
+ \end{scope}
+\end{tikzpicture}}
+{Em um exemplo hipotético, os cinco quintis recebem \(5\%,10\%,15\%,25\%,45\%\) da renda. À direita, cada segmento acrescenta a parcela do quintil de mesma cor.}{quintis-lorenz}
+
+Uma das linhas de pesquisa mencionadas no vídeo é o estudo de
+distribuições de renda e riqueza. Seja $X$ uma variável aleatória
+que representa renda. Uma maneira de examinar a cauda da
+distribuição é usar $\overline F(x)=\Pr(X>x)$. Em uma amostra
+de $N$ observações de mesmo peso, com rendas $x_1,\ldots,x_N$,
+a estimativa empírica é
+\begin{equation}
+  \widehat{\overline F}(x)=\frac{1}{N}
+    \sum_{j=1}^N\mathbf{1}_{\{x_j>x\}},
+  \label{eq:ccdf}
+\end{equation}
+em que $\mathbf{1}_{A}$ vale $1$ quando a condição $A$ é
+satisfeita e $0$ em caso contrário. Por exemplo, na amostra
+$(1,1,2,6)$, a fração acima de $x=1$ é $1/2$. Essa informação
+diz respeito a um limiar específico.
+
+A curva de Lorenz descreve a concentração ao longo da
+distribuição inteira \cite{lorenz}. Para rendas não
+negativas e renda total positiva, ordene as observações
+da menor à maior. A curva $L(p)$ fornece a fração da renda
+atribuída aos $p$ mais pobres da população, com
+$p\in[0,1]$. Para uma amostra, pode-se ligar por segmentos
+os pontos de participação acumulada. O índice de Gini é
+duas vezes a área entre essa curva e a diagonal de igualdade:
+\begin{equation}
+  G=1-2\int_0^1L(p)\,\dd p.
+  \label{eq:gini}
+\end{equation}
+No exemplo, a renda total é $10$ e as frações acumuladas são
+$0$, $0{,}1$, $0{,}2$, $0{,}4$ e $1$. A área sob a curva,
+calculada por trapézios, é $0{,}30$. Logo,
+$G=0{,}40$ (Fig.~\ref{fig:lorenz}).
+
+\begin{figure}[H]
+\centering
+\scalebox{.66}{\begin{tikzpicture}[x=5.6cm,y=3.9cm,font=\small]
+  \fill[ColecaoClaro] (0,0)--(1,1)--(.75,.4)--(.5,.2)--(.25,.1)--cycle;
+  \draw[eixo] (0,0)--(1.13,0) node[right] {$p$};
+  \draw[eixo] (0,0)--(0,1.13) node[above] {$L(p)$};
+  \draw[ColecaoAzul!65,densely dashed] (0,0)--(1,1);
+  \draw[destaque] (0,0)--(.25,.1)--(.5,.2)--(.75,.4)--(1,1);
+  \foreach \p/\q in {.25/.1,.5/.2,.75/.4,1/1}{
+    \fill[DouradoNota] (\p,\q) circle[radius=1.35pt];
+  }
+  \node[below left] at (0,0) {$0$};
+  \node[below] at (1,0) {$1$};
+  \node[left] at (0,1) {$1$};
+  \node[text=ColecaoAzul] at (.31,.53) {igualdade};
+  \node[text=DouradoNota] at (.90,.28) {Lorenz};
+\end{tikzpicture}}
+\caption{Curva de Lorenz para quatro rendas fictícias, $(1,1,2,6)$.
+A região sombreada tem área $0{,}20$.}
+\label{fig:lorenz}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\scalebox{.62}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!47,rounded corners=6pt] (-.22,-.28) rectangle (13.47,4.0);
+ \begin{scope}[shift={(1.29,.55)},x=1.17cm,y=2.59cm]
+   \draw[eixo] (0,0)--(6.6,0) node[right] {$x$};
+   \draw[eixo] (0,0)--(0,1.14) node[above] {$\widehat{\overline F}(x)$};
+   \draw[curva,line width=1.2pt] (0,1)--(1,1) (1,.5)--(2,.5) (2,.25)--(6,.25) (6,0)--(6.43,0);
+   \foreach \a/\b in {1/1,2/.5,6/.25}{\draw[ColecaoAzul,fill=ColecaoClaro!47] (\a,\b) circle (1.7pt);}
+   \foreach \a/\b in {1/.5,2/.25,6/0}{\fill[ColecaoAzul] (\a,\b) circle (1.7pt);}
+   \foreach \a in {1,2,6}{\node[below] at (\a,0) {$\a$};}
+   \node[left] at (0,1) {$1$};
+   \node[left] at (0,.5) {$1/2$};
+   \node[left] at (0,.25) {$1/4$};
+ \end{scope}
+ \draw[ColecaoAzul!22] (9.64,.23)--(9.64,3.53);
+ \node[align=left,anchor=west,text width=3.37cm,text=ColecaoTitulo] at (9.94,2.05)
+  {Em $x=1$, saem da contagem duas observações iguais a $1$.
+   A fração acima do limiar cai de $1$ para $1/2$.};
+\end{tikzpicture}}
+\caption{Fração empírica de rendas estritamente acima de $x$ para
+a mesma amostra da curva de Lorenz, $(1,1,2,6)$.}
+\label{fig:ccdf}
+\end{figure}
+
+\clearpage
+\section{Agrupamento e visualização de dados}
+\label{sec:agrupamento}
+\paragraph{Ideia central.} Ao organizar pontos de um gráfico em grupos, é possível começar com centros aproximados. Cada ponto é atribuído a um centro, e em seguida os centros são recalculados. As três etapas da figura mostram uma rodada desse procedimento.
+
+\FiguraNova{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!46,rounded corners=6pt] (-.24,-.20) rectangle (14.37,3.47);
+ \draw[ColecaoAzul!23] (4.61,.08)--(4.61,3.22) (9.37,.08)--(9.37,3.22);
+ \foreach \s/\ttl in {0/Centros iniciais,1/Atribuição,2/Centros atualizados}{
+  \begin{scope}[shift={({.41+4.76*\s},.52)},x=.87cm,y=1.04cm]
+   \node[font=\bfseries] at (2.1,2.40) {\ttl};
+   \draw[eixo] (0,0)--(4.32,0);
+   \draw[eixo] (0,0)--(0,1.98);
+   \ifnum\s=0
+    \foreach \p in {(.6,.8),(1,1.6),(1.4,1.0),(3,1.0),(3.4,1.75),(3.8,1.15)}
+       {\fill[ColecaoCinza] \p circle (1.9pt);}
+   \else
+    \foreach \p in {(.6,.8),(1,1.6),(1.4,1.0)}{\fill[ColecaoAzul] \p circle (1.9pt);}
+    \foreach \p in {(3,1.0),(3.4,1.75),(3.8,1.15)}{\fill[DouradoNota] \p circle (1.9pt);}
+   \fi
+   \ifnum\s=2
+     \draw[curva,-{Stealth}] (.6,.8)--(1,1.13333);
+     \draw[destaque,-{Stealth}] (3.8,1.15)--(3.4,1.3);
+     \node[draw=ColecaoAzul,fill=white,inner sep=2pt] at (1,1.13333) {};
+     \node[draw=DouradoNota,fill=white,inner sep=2pt] at (3.4,1.3) {};
+   \else
+     \node[draw=ColecaoAzul,fill=white,inner sep=2pt] at (.6,.8) {};
+     \node[draw=DouradoNota,fill=white,inner sep=2pt] at (3.8,1.15) {};
+   \fi
+  \end{scope}
+ }
+\end{tikzpicture}}
+{Uma iteração de \(k\)-means começa com dois centros marcados por quadrados. Depois da atribuição por distância, cada centro passa à média dos pontos do seu grupo.}{kmeans-iteracao}
+
+O vídeo também menciona duas técnicas de ciência de dados.
+O método $k$-means agrupa observações $x_i\in\RR^d$ em
+$k$ conjuntos $C_1,\ldots,C_k$, usando a distância
+euclidiana \cite{lloyd}. Para cada grupo $C_j$, denote por
+$\mu_j$ seu centro. A função a minimizar é
+\begin{equation}
+  J=\sum_{j=1}^k\sum_{i\in C_j}\norm{x_i-\mu_j}^2.
+  \label{eq:kmeans}
+\end{equation}
+Fixadas as atribuições, o centro de um grupo não vazio que
+minimiza sua contribuição é a média das observações no
+grupo. O algoritmo de Lloyd alterna essa atualização com
+a atribuição de cada ponto ao centro mais próximo.
+
+A incorporação estocástica de vizinhos com distribuição \(t\)
+(\textit{t-distributed Stochastic Neighbor Embedding}, t-SNE),
+proposta por Laurens van der Maaten e Geoffrey Hinton, procura coordenadas de visualização $y_i$ em duas
+ou três dimensões \cite{tsne}. O método compara probabilidades
+$p_{ij}$ de vizinhança calculadas no espaço original com
+afinidades $q_{ij}$ obtidas no espaço da visualização. Para
+$i\ne j$, as afinidades são proporcionais a
+$(1+\norm{y_i-y_j}^2)^{-1}$ e normalizadas de modo que
+$\sum_{i\ne j}q_{ij}=1$. O objetivo é minimizar a divergência de
+Kullback--Leibler \(D_{\mathrm{KL}}\):
+\begin{equation}
+  D_{\mathrm{KL}}(P\mathbin{\|}Q)=
+  \sum_{i\ne j}p_{ij}\log\left(\frac{p_{ij}}{q_{ij}}\right),
+  \label{eq:tsne}
+\end{equation}
+com a convenção de que um termo com $p_{ij}=0$ vale zero.
+O critério de \eqref{eq:kmeans} usa distâncias aos centros, e o de
+\eqref{eq:tsne} usa afinidades de pares. A conexão sugerida no vídeo é uma
+pergunta de pesquisa sobre as hipóteses, as variáveis e os objetivos dos
+métodos.
+
+\begin{figure}[H]
+\centering
+\scalebox{.64}{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[ColecaoClaro!47,rounded corners=6pt] (-.25,-.32) rectangle (13.51,5.51);
+ \draw[ColecaoAzul!21] (6.61,0)--(6.61,5.2);
+ \node[font=\bfseries,text=ColecaoTitulo] at (3.24,5.06) {$k$-means: pontos e centros};
+ \node[font=\bfseries,text=ColecaoTitulo] at (10.06,5.06) {t-SNE: afinidades de pares};
+ \begin{scope}[shift={(.56,.52)}]
+   \draw[eixo] (0,0)--(5.55,0);
+   \draw[eixo] (0,0)--(0,3.65);
+   \foreach \p in {(1,1),(2,1),(1.5,1.9)}{\draw[ColecaoAzul!68] \p--(1.5,1.3);\fill[ColecaoAzul] \p circle (2pt);}
+   \foreach \p in {(3.6,2),(4.6,2),(4.1,2.9)}{\draw[DouradoNota!72] \p--(4.1,2.3);\fill[DouradoNota] \p circle (2pt);}
+   \node[draw=ColecaoAzul,fill=white,inner sep=2.1pt] at (1.5,1.3) {};
+   \node[draw=DouradoNota,fill=white,inner sep=2.1pt] at (4.1,2.3) {};
+ \end{scope}
+ \begin{scope}[shift={(7.08,.52)}]
+   \draw[eixo] (0,0)--(5.55,0);
+   \draw[eixo] (0,0)--(0,3.65);
+   \draw[ColecaoAzul,line width=1.1pt] (1.05,2.66)--(1.7,2.87)--(1.84,2.27)--cycle;
+   \draw[DouradoNota,line width=1.1pt] (3.55,1.12)--(4.26,1.04)--(4.09,1.7)--cycle;
+   \draw[ColecaoCinza!65,dotted] (1.84,2.27)--(3.55,1.12);
+   \foreach \p in {(1.05,2.66),(1.7,2.87),(1.84,2.27)}{\fill[ColecaoAzul] \p circle (2pt);}
+   \foreach \p in {(3.55,1.12),(4.26,1.04),(4.09,1.7)}{\fill[DouradoNota] \p circle (2pt);}
+ \end{scope}
+\end{tikzpicture}}
+\caption{À esquerda, seis pontos ilustrativos e seus dois centros, marcados
+por quadrados. À direita, um esquema de vizinhanças em uma visualização
+bidimensional pelo método de incorporação estocástica de vizinhos com distribuição \(t\) (t-SNE).}
+\label{fig:agrupamento}
+\end{figure}
+
+\FechoNota{Dois grupos no exemplo à esquerda}{
+Os três pontos azuis da Fig.~\ref{fig:agrupamento} têm centro
+$(1{,}5,1{,}3)$. Esse ponto é a média das três coordenadas em
+cada eixo. Um mapa de vizinhanças do t-SNE pode ajudar a ver
+se os pontos ficam próximos, mas seu objetivo não envolve
+localizar esse centro.}
+
+\clearpage
+\phantomsection
+\section*{Glossário}
+\addcontentsline{toc}{section}{Glossário}
+\begingroup
+\small
+\setlength{\columnsep}{18pt}
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\textbf{Derivada.} Taxa instantânea de variação de uma função em relação à sua variável.
+
+\textbf{Derivada parcial.} Taxa de variação em uma das variáveis de uma função, mantendo as demais fixas.
+
+\textbf{Equação diferencial.} Igualdade que relaciona uma função desconhecida às suas derivadas. Pode incluir condições iniciais e de contorno.
+
+\textbf{Simetria.} Transformação que preserva uma estrutura, como as distâncias de uma superfície ou o conjunto de soluções de uma equação.
+
+\textbf{Grupo.} Conjunto com uma operação associativa, elemento neutro e inverso para cada elemento.
+
+\textbf{Gerador infinitesimal.} Descrição da mudança inicial de uma transformação que varia continuamente com um parâmetro.
+
+\textbf{Isometria.} Transformação que conserva as distâncias definidas pela métrica.
+
+\textbf{Vetor de Killing.} Campo vetorial que descreve a direção e a intensidade infinitesimais de uma família de isometrias.
+
+\textbf{Lei de conservação.} Relação que mantém constante uma quantidade ou descreve como sua variação local se liga ao fluxo através de uma fronteira.
+
+\textbf{Lagrangiano.} Função cuja integral no tempo define a ação. Na mecânica usual, pode ser escrito como a energia cinética menos a energia potencial.
+
+\textbf{Característica.} Curva ao longo da qual uma equação diferencial parcial pode ser acompanhada por equações ordinárias.
+
+\textbf{Onda de choque.} Frente em que uma grandeza varia bruscamente. Modelos ideais podem descrevê-la como uma descontinuidade.
+
+\textbf{Difusividade.} Parâmetro que mede a rapidez com que uma diferença de temperatura se espalha por condução. Na equação de Burgers, o mesmo símbolo \(\nu\) representa o coeficiente de viscosidade.
+
+\textbf{Núcleo do calor.} Resposta da equação do calor a uma unidade de calor concentrada inicialmente em um ponto da barra infinita.
+
+\textbf{Métrica.} Regra que atribui comprimentos a pequenos deslocamentos. No espaço-tempo, a métrica permite classificar intervalos do tipo tempo, do tipo luz e do tipo espaço.
+
+\textbf{Geodésica.} Curva que segue a direção mais reta compatível com a métrica. Trechos suficientemente curtos de uma geodésica minimizam a distância entre seus extremos.
+
+\textbf{Curvatura.} Grandeza que mede como a geometria se afasta localmente da geometria plana.
+
+\textbf{Série.} Soma representada pelo limite de uma sequência de somas parciais.
+
+\textbf{Convergência.} Existência de um limite finito para uma sequência ou para as somas parciais de uma série.
+
+\textbf{Função geradora.} Função escrita como uma série cujos coeficientes codificam uma sequência de números.
+
+\textbf{Número complexo.} Número da forma \(a+\mathrm{i}b\), com \(a,b\) reais e \(\mathrm{i}^{\,2}=-1\). Pode ser representado por um ponto do plano.
+
+\textbf{Plano complexo.} Plano em que os eixos horizontal e vertical representam as partes real e imaginária de um número complexo.
+
+\textbf{Esfera de Riemann.} Plano complexo acrescido de um ponto no infinito. A projeção estereográfica representa esse conjunto como uma esfera.
+
+\textbf{Polo.} Ponto isolado em que o módulo de uma função cresce sem limite, como \(1/(s-1)\) perto de \(s=1\).
+
+\textbf{Zero de uma função.} Valor da variável que faz a função resultar em zero.
+
+\textbf{Opção financeira.} Contrato que dá o direito de comprar ou vender um ativo por um preço fixado, segundo condições de vencimento.
+
+\textbf{Volatilidade.} Parâmetro que mede a intensidade típica das oscilações do preço em um modelo financeiro.
+
+\textbf{Número de Mach.} Razão entre uma velocidade e a velocidade local do som.
+
+\textbf{Curva de Lorenz.} Gráfico da fração acumulada da renda dos indivíduos, ordenados da menor para a maior renda.
+
+\textbf{Índice de Gini.} Medida de concentração que vale duas vezes a área entre a curva de Lorenz e a diagonal de igualdade.
+\end{multicols}
+\endgroup
+
+\clearpage
+\renewcommand{\refname}{Referências}
+\phantomsection
+\addcontentsline{toc}{section}{Referências}
+\section*{Referências}
+\begingroup
+\small\raggedright
+\setlength{\columnsep}{16pt}
+\setlength{\multicolsep}{6pt}
+\patchcmd{\thebibliography}{\section*{\refname}}{}{}{}
+\begin{multicols}{2}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{video}
+O. L. Santos-Pereira.
+\textit{Larguei um doutorado em matemática, mas fiz um segundo doutorado em física (Sem IA!)}.
+YouTube, 2 de dezembro de 2026.
+\href{https://www.youtube.com/watch?v=mPumeaIeY6M}{Assistir ao vídeo}.
+
+\bibitem{openstaxosc}
+S. J. Ling, J. Sanny e W. Moebs.
+\textit{University Physics}, vol.~1, \S{}15.1, Simple Harmonic Motion.
+OpenStax.
+\href{https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion}{Capítulo}.
+
+\bibitem{openstaxsch}
+S. J. Ling, J. Sanny e W. Moebs.
+\textit{University Physics}, vol.~3, \S{}7.3, The Schrödinger Equation.
+OpenStax.
+\href{https://openstax.org/books/university-physics-volume-3/pages/7-3-the-schrodinger-equation}{Capítulo}.
+
+\bibitem{mactutor}
+J. J. O'Connor e E. F. Robertson.
+\textit{Sophus Lie}. MacTutor History of Mathematics,
+University of St Andrews.
+\href{https://mathshistory.st-andrews.ac.uk/Biographies/Lie/}{Biografia}.
+
+\bibitem{olver}
+P. J. Olver.
+\textit{Applications of Lie Groups to Differential Equations}.
+2.\ ed., Springer, 1993.
+\href{https://doi.org/10.1007/978-1-4612-4350-2}{DOI}.
+
+\bibitem{cartan}
+J. J. O'Connor e E. F. Robertson.
+Élie Cartan (1869--1951). MacTutor History of Mathematics.
+\href{https://mathshistory.st-andrews.ac.uk/Biographies/Cartan/}{Perfil biográfico}.
+
+\bibitem{fasshauer}
+G. E. Fasshauer.
+\textit{Fourier Series and Boundary Value Problems}, cap.~II.
+Illinois Institute of Technology.
+\href{https://www.math.iit.edu/~fass/Notes461_Ch2Print.pdf#page=20}{Notas de aula}.
+
+\bibitem{hopf}
+E. Hopf.
+The partial differential equation $u_t+uu_x=\mu u_{xx}$.
+\textit{Communications on Pure and Applied Mathematics}
+\textbf{3}, 201--230 (1950).
+\href{https://doi.org/10.1002/cpa.3160030302}{DOI}.
+
+\bibitem{cole}
+J. D. Cole.
+On a quasi-linear parabolic equation occurring in aerodynamics.
+\textit{Quarterly of Applied Mathematics} \textbf{9}, 225--236 (1951).
+\href{https://doi.org/10.1090/qam/42889}{DOI}.
+
+\bibitem{alcubierre}
+M. Alcubierre.
+The warp drive: hyper-fast travel within general relativity.
+\textit{Classical and Quantum Gravity} \textbf{11}, L73--L77 (1994).
+\href{https://doi.org/10.1088/0264-9381/11/5/001}{DOI}.
+
+\bibitem{dust}
+O. L. Santos-Pereira, E. M. C. Abreu e M. B. Ribeiro.
+Dust content solutions for the Alcubierre warp drive spacetime.
+\textit{European Physical Journal C} \textbf{80}, 786 (2020).
+\href{https://doi.org/10.1140/epjc/s10052-020-8355-2}{DOI}.
+Ver também a Eq.~(3.12) da \href{https://arxiv.org/abs/2008.06560v1}{versão em arXiv}.
+
+\bibitem{blackscholes}
+F. Black e M. Scholes.
+The pricing of options and corporate liabilities.
+\textit{Journal of Political Economy} \textbf{81}, 637--654 (1973).
+\href{https://doi.org/10.1086/260062}{DOI}.
+
+\bibitem{gazizov}
+R. K. Gazizov e N. H. Ibragimov.
+Lie symmetry analysis of differential equations in finance.
+\textit{Nonlinear Dynamics} \textbf{17}, 387--407 (1998).
+\href{https://doi.org/10.1023/A:1008304132308}{DOI}.
+
+\bibitem{noether}
+E. Noether.
+\textit{Invariant Variation Problems} (1918).
+Tradução inglesa de M. A. Tavel.
+\href{https://arxiv.org/abs/physics/0503066}{arXiv:physics/0503066}.
+
+\bibitem{tong}
+D. Tong.
+\textit{General Relativity}. University of Cambridge, \S{}4.3.
+\href{https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html}{Notas de aula}.
+
+\bibitem{estereo}
+O. L. Santos-Pereira.
+\textit{Stereographic Projection and Conformal Models of Constant-Curvature Geometry}.
+Preprint, Social Science Research Network (SSRN), n.~7758458.
+\href{https://ssrn.com/abstract=7758458}{Registro no SSRN}.
+
+\bibitem{calegari}
+D. Calegari.
+\textit{Hyperbolic Geometry}. Cap.~2 de \textit{3-Manifolds},
+University of Chicago, \S{}1.2.6, eq.~(1.16).
+\href{https://math.uchicago.edu/~dannyc/books/3manifolds/3_manifolds_chapter_2.pdf}{Notas de aula}.
+
+\bibitem{nasa}
+National Aeronautics and Space Administration (NASA), Glenn Research Center.
+\textit{Compressible Aerodynamics}. Seção sobre regimes de voo.
+\href{https://www.grc.nasa.gov/www/k-12/airplane/bgc.html}{Texto de referência}.
+
+\bibitem{ibragimovbio}
+Math-Net.Ru. Ibragimov, Nail Hairullovich (1939--2018).
+\href{https://www.mathnet.ru/eng/person22634}{Registro biográfico}.
+
+\bibitem{ibragimov}
+N. H. Ibragimov.
+\textit{Selected Works}, vol.~I.
+Unsteady transonic gas motion equation, \S{}7, eq.~(7.1), p.~104.
+\href{https://www.diva-portal.org/smash/get/diva2:837132/FULLTEXT01.pdf#page=117}{Texto em PDF}.
+
+\bibitem{nasabocal}
+NASA Glenn Research Center.
+\textit{Nozzle Design}.
+\href{https://www.grc.nasa.gov/www/k-12/airplane/nozzled.html}{Texto de referência}.
+
+\bibitem{euler}
+L. Euler.
+De summis serierum reciprocarum.
+\textit{Commentarii Academiae Scientiarum Petropolitanae}
+\textbf{7}, 123--134 (1740).
+\href{https://scholarlycommons.pacific.edu/euler-works/41/}{Euler Archive, E41}.
+
+\bibitem{gangl}
+H. Gangl.
+\textit{The Algebra of Multiple Zeta Values}. Durham University.
+\href{https://www.maths.dur.ac.uk/users/herbert.gangl/mzv.html}{Material introdutório}.
+
+\bibitem{nistval}
+National Institute of Standards and Technology (NIST).
+\textit{Digital Library of Mathematical Functions}.
+\S{}25.6, Integer Arguments.
+\href{https://dlmf.nist.gov/25.6}{Texto e fórmulas}.
+
+\bibitem{nistber}
+NIST.
+\textit{Digital Library of Mathematical Functions}.
+\S{}24.2, Definitions and Generating Functions.
+\href{https://dlmf.nist.gov/24.2}{Texto e fórmulas}.
+
+\bibitem{nistdef}
+NIST.
+\textit{Digital Library of Mathematical Functions}.
+\S{}25.2, Definition and Expansions.
+\href{https://dlmf.nist.gov/25.2}{Texto e fórmulas}.
+
+\bibitem{clay}
+E. Bombieri.
+\textit{The Riemann Hypothesis}. Clay Mathematics Institute.
+\href{https://www.claymath.org/millennium/riemann-hypothesis/}{Enunciado e texto do problema}.
+
+\bibitem{nistL}
+NIST.
+\textit{Digital Library of Mathematical Functions}.
+\S{}25.15, Dirichlet $L$-functions.
+\href{https://dlmf.nist.gov/25.15}{Texto e fórmulas}.
+
+\bibitem{lorenz}
+M. O. Lorenz.
+Methods of measuring the concentration of wealth.
+\textit{Publications of the American Statistical Association}
+\textbf{9}, 209--219 (1905).
+\href{https://doi.org/10.2307/2276207}{DOI}.
+
+\bibitem{lloyd}
+S. P. Lloyd.
+Least squares quantization in PCM.
+\textit{IEEE Transactions on Information Theory}
+\textbf{28}, 129--137 (1982).
+\href{https://doi.org/10.1109/TIT.1982.1056489}{DOI}.
+
+\bibitem{tsne}
+L. van der Maaten e G. Hinton.
+Visualizing data using t-SNE.
+\textit{Journal of Machine Learning Research}
+\textbf{9}, 2579--2605 (2008).
+\href{https://www.jmlr.org/papers/v9/vandermaaten08a.html}{Artigo}.
+\end{thebibliography}
+\end{multicols}
+\endgroup
+
+\end{document}
