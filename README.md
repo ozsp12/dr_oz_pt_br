@@ -82,6 +82,7 @@ Os materiais estão organizados em pastas temáticas, que podem reunir notas de 
 
 ### Teoria dos Números
 
+- [Tipos de números — number_types](number_types/) — Código Python, animações e imagens de 34 classes de números inteiros de 1 a 100, com exemplos de uso e referências.
 - [Constante de Kaprekar](%5BTeoria%20dos%20N%C3%BAmeros%5D%20Constante%20de%20Kaprekar/) — Apresentação do algoritmo que conduz à constante 6174 nos casos não triviais de quatro algarismos.
 - [Demonstração de paridade – p, q e pq](%5BTeoria%20dos%20N%C3%BAmeros%5D%20Demonstra%C3%A7%C3%A3o%20de%20paridade%20%E2%80%93%20p%2C%20q%20e%20pq/) — Resolução de uma questão de paridade envolvendo p, q e o produto pq.
 
